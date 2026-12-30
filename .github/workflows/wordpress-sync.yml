@@ -35,7 +35,7 @@ jobs:
         run: |
           python -m pip install --disable-pip-version-check requests==2.32.5 lxml==6.0.2
           batches=1
-          if [ "$BACKFILL" = true ]; then batches=5; fi
+          if [ "$BACKFILL" = true ]; then batches=10; fi
           for ((i=1; i<=batches; i++)); do
             python scripts/sync_wordpress.py
             git add -- data index.html tin-tuc/index.html assets/uploads

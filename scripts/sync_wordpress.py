@@ -27,7 +27,7 @@ PATH_RE = re.compile(r"\d{4}/\d{2}/\d{2}/[a-z0-9][a-z0-9-]*/index\.html")
 TZ = ZoneInfo("Asia/Ho_Chi_Minh")
 SESSION = requests.Session()
 SESSION.headers["User-Agent"] = "LTLSKT-public-mirror/1.0"
-MAX_FILE = 25 * 1024 * 1024
+MAX_FILE = 90 * 1024 * 1024
 FIELDS = "id,date,modified_gmt,slug,status,link,title,content,excerpt,categories"
 
 def read_json(path):
@@ -112,7 +112,7 @@ def download(u,root,staged):
             data=bytearray()
             for chunk in r.iter_content(131072):
                 data.extend(chunk)
-                if len(data)>MAX_FILE: raise ValueError("Attachment exceeds 25 MB")
+                if len(data)>MAX_FILE: raise ValueError("Attachment exceeds 90 MB")
             if not data: raise ValueError("Empty attachment")
             if ext=="pdf" and not data.startswith(b"%PDF"): raise ValueError("Invalid PDF")
             if ext in IMAGE_EXT:
@@ -227,7 +227,7 @@ def sync(root, wp, now, fetch=download):
     if len({p["path"] for p in posts})!=len(posts) or any(not PATH_RE.fullmatch(p["path"]) for p in posts): raise ValueError("Invalid posts manifest")
     if len(by_id)!=sum(isinstance(p.get("wpId"),int) for p in posts):raise ValueError("Duplicate WordPress ID")
     staged={};counts={"new":0,"updated":0,"locked":0,"missing":0,"errors":0,"remaining":0}; warnings=[]
-    max_new=int(settings.get("batchSize",25)); byte_budget=75*1024*1024; used=0
+    max_new=int(settings.get("batchSize",25)); byte_budget=100*1024*1024; used=0
     repo_size=sum(p.stat().st_size for p in (root/"assets").rglob("*") if p.is_file())
     public={w["id"]:w for w in wp if w.get("status")=="publish" and not w.get("content",{}).get("protected")}
     known_paths={p["path"]:p["path"] for p in posts}; reserved=set(known_paths)
