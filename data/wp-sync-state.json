@@ -1571,19 +1571,21 @@
     "5798": {
       "modified": "2019-11-06T06:25:00",
       "localBlob": "361e372b702cfd5005a1c5ea3f325836ddd78b34"
+    },
+    "6346": {
+      "modified": "2019-11-06T06:08:04",
+      "localBlob": "5a86b5261a743967f3a28b08ecef1bb18798d6e5"
     }
   },
   "heartbeatMonth": "2026-12",
   "lastResult": {
-    "at": "2026-12-30T10:20:34+07:00",
-    "new": 8,
+    "at": "2026-12-30T10:23:27+07:00",
+    "new": 1,
     "updated": 0,
     "locked": 0,
     "missing": 0,
-    "errors": 1,
-    "remaining": 1,
-    "warnings": [
-      "ID 6346: 400 Client Error: Bad Request for url: https://i0.wp.com/www.brucebrooks.com/wp-content/uploads/2016/07/Penn-Richards.Int4_.72W.jpg"
-    ]
+    "errors": 0,
+    "remaining": 0,
+    "warnings": []
   }
 }
