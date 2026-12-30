@@ -1,4 +1,5 @@
 {
   "enabled": true,
-  "cutoff": "2025-12-30"
+  "cutoff": "2019-01-01",
+  "batchSize": 30
 }
