@@ -1,0 +1,20 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {webcrypto} from 'node:crypto';
+globalThis.crypto ??= webcrypto;
+import worker,{verifyIdentity} from './worker.mjs';
+const pair=await crypto.subtle.generateKey({name:'RSASSA-PKCS1-v1_5',modulusLength:2048,publicExponent:new Uint8Array([1,0,1]),hash:'SHA-256'},true,['sign','verify']);
+const jwk=await crypto.subtle.exportKey('jwk',pair.publicKey), now=Math.floor(Date.now()/1000);
+const base={iss:'https://accounts.google.com',aud:'test-client',sub:'123',hd:'huce.edu.vn',email:'test@huce.edu.vn',email_verified:true,iat:now-10,exp:now+3500};
+const env={GOOGLE_CLIENT_ID:'test-client',AUTHORIZED_USERS_JSON:JSON.stringify({'test@huce.edu.vn':{role:'admin',sub:'123'}}),SITE_ORIGIN:'https://example.github.io'};
+const b64=x=>Buffer.from(JSON.stringify(x)).toString('base64url');
+async function token(claims={},header={}){const data=b64({alg:'RS256',kid:'test-key',...header})+'.'+b64({...base,...claims});return data+'.'+Buffer.from(await crypto.subtle.sign('RSASSA-PKCS1-v1_5',pair.privateKey,new TextEncoder().encode(data))).toString('base64url');}
+const check=async (claims={},e=env,header={})=>verifyIdentity(await token(claims,header),e,async kid=>kid==='test-key'?jwk:undefined,now);
+test('verified authorized admin',async()=>assert.equal((await check()).role,'admin'));
+test('verified authorized editor',async()=>assert.equal((await check({}, {...env,AUTHORIZED_USERS_JSON:JSON.stringify({'test@huce.edu.vn':{role:'editor',sub:'123'}})})).role,'editor'));
+for(const [name,claims,status] of [['external domain',{hd:'gmail.com'},403],['unverified email',{email_verified:false},403],['wrong email suffix',{email:'test@gmail.com'},403],['unlisted user',{email:'other@huce.edu.vn'},403],['reassigned email',{sub:'999'},403],['wrong audience',{aud:'wrong'},401],['wrong issuer',{iss:'https://fake.example'},401],['expired',{exp:now-1},401],['future issuance',{iat:now+500},401]])test(name,async()=>assert.rejects(check(claims),{status}));
+test('missing configuration',async()=>assert.rejects(check({},{}),{status:503}));
+test('disallowed signing algorithm',async()=>assert.rejects(check({},env,{alg:'none'}),{status:401}));
+test('forged signature',async()=>{const t=await token();const [h,p,s]=t.split('.');await assert.rejects(verifyIdentity(h+'.'+p+'.'+(s[0]==='A'?'B':'A')+s.slice(1),env,async()=>jwk,now),{status:401});});
+test('wrong origin and no credentials fail closed',async()=>{assert.equal((await worker.fetch(new Request('https://worker.example/session',{method:'POST',headers:{Origin:'https://evil.example'}}),env)).status,403);assert.equal((await worker.fetch(new Request('https://worker.example/session',{method:'POST',headers:{Origin:env.SITE_ORIGIN}}),env)).status,401);});
+test('no publishing route',async()=>assert.equal((await worker.fetch(new Request('https://worker.example/publish',{method:'POST',headers:{Origin:env.SITE_ORIGIN}}),env)).status,404));
