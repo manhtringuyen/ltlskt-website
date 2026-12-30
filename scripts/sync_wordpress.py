@@ -91,6 +91,8 @@ def media_url(u):
         if actual.startswith(("ltlskt.wordpress.com/","ltlskt.files.wordpress.com/","ltlskt-dhxd.com/")):
             u="https://"+actual
             p=urlsplit(u);host=p.hostname
+        else:
+            return None  # third-party image proxied by WordPress; preserve external URL
     if host not in MEDIA_HOSTS: return None
     if not ("/wp-content/uploads/" in p.path or host=="ltlskt.files.wordpress.com"): return None
     return "https://"+p.netloc+p.path

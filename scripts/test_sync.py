@@ -13,6 +13,9 @@ class SyncTests(unittest.TestCase):
         self.assertNotIn("onclick",a);self.assertNotIn("javascript:",a);self.assertNotIn("<script",a)
         self.assertIn("https://drive.google.com/file/d/abc/view",a)
         self.assertIn('src="../../../../assets/uploads/a.pdf#view=FitH"',a)
+    def test_external_proxy(self):
+        self.assertIsNone(s.media_url("https://i0.wp.com/example.org/wp-content/uploads/test.jpg"))
+        self.assertEqual(s.media_url("https://i0.wp.com/ltlskt.wordpress.com/wp-content/uploads/test.jpg"),"https://ltlskt.wordpress.com/wp-content/uploads/test.jpg")
     def test_manifest_hash(self):
         self.assertEqual(s.blobsha(b"hello\n"),"ce013625030ba8dba906f756967f9e9ca394464a")
 if __name__=="__main__":unittest.main()
