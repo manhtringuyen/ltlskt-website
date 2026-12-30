@@ -1,0 +1,17 @@
+# HUCE Google sign-in — authentication pilot (not production)
+
+This isolated branch is intentionally not deployed. It does not change the existing private-token CMS, article archive, public Pages site, or WordPress synchronization. The Worker exposes only POST /session; it does not issue GitHub credentials or accept publishing operations.
+
+## Configuration (owner / authorized Google Workspace administrator)
+1. Create/select a Google Cloud project for the departmental website. Configure Google Auth branding and audience; use Internal if the project belongs to HUCE's Workspace and institutional policy permits. Request only basic Google Sign-In identity (openid, email, profile). If internal access is unavailable, obtain HUCE's approval and configure the appropriately limited audience.
+2. Create a Web application OAuth client, with exact authorized JavaScript origin `https://manhtringuyen.github.io`. A Google client ID is public configuration; no client secret is needed for Google Identity Services ID-token mode. Do not put a client secret in Git.
+3. Deploy the Worker on an authorized Cloudflare account (no DNS change necessary for the pilot). Set GOOGLE_CLIENT_ID to the issued Web client ID; SITE_ORIGIN to the exact Pages origin; set AUTHORIZED_USERS_JSON as a secret in the Worker account. Format: `{"<approved HUCE email>":{"role":"admin","sub":"<verified immutable Google subject>"}}`. Obtain the subject by securely verifying the first Google ID token from the specifically approved user against the Google public keys, audience, issuer, expiry, verified email and hosted domain, on an operator-controlled environment; never accept an unverified claim or request tokens by chat. Each additional colleague needs a verified subject and an explicit role.
+4. Configure pilot.js with the issued public client ID and exact HTTPS Worker endpoint; serve the pilot page only after review (with HTTPS). Clicking Google Sign-In passes the short-lived ID token to the Worker, where it is independently verified. The token is kept only transiently in memory; no persistent browser storage.
+5. Verify real HUCE admin identity, a permitted editor and an unlisted HUCE identity; verify non-HUCE rejection and expiry. Remove the pilot when testing is complete.
+
+## Remaining production work
+- Register a private GitHub App and install on only `manhtringuyen/ltlskt-website`, with Contents read/write and minimal Metadata read, no workflows/organization/admin access; store signing key only in protected Worker secret. Owner must authorize the installation.
+- Implement narrow server-side publishing operations, never an unrestricted GitHub proxy. Check role and Google identity on every request, validate post metadata and attachment types and limits, generate sanitized HTML and index changes server-side, preserve WP locking semantics, and commit atomically with an expected-head conflict check. Reserve sync configuration for admin. Do not let editors directly replace arbitrary site code, workflow files, or lists. Record the actor and changes safely.
+- Integrate the tested endpoints into the existing admin UI. Test publishing, authorization, concurrent WordPress sync, and rollback on a staging branch. Keep the existing PAT mode operational until end-to-end verified.
+
+Run the local authentication tests: `node --test huce-auth-pilot/test.mjs`. Test keys are generated locally and are not Google's production keys.
