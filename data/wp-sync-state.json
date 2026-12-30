@@ -1299,17 +1299,139 @@
     "6875": {
       "modified": "2020-05-04T07:29:25",
       "localBlob": "fda082c523596ac08078ebb4913f513504424efb"
+    },
+    "6862": {
+      "modified": "2020-04-29T03:52:21",
+      "localBlob": "a7359fe6430cee6d6d9d416ce2c4a5945efa5af3"
+    },
+    "6850": {
+      "modified": "2020-05-08T01:36:19",
+      "localBlob": "f34af74dcbf81b7f459daaa0abeecb594954f252"
+    },
+    "6842": {
+      "modified": "2020-04-28T13:57:15",
+      "localBlob": "29fe5be4470ca38d68f75e9daef2185df2d39f5b"
+    },
+    "6821": {
+      "modified": "2020-03-31T13:03:26",
+      "localBlob": "245687b7d57254c8af023dbde7245b3e2beb400c"
+    },
+    "6808": {
+      "modified": "2020-03-31T02:26:42",
+      "localBlob": "db21a06bb01de63ee819b5f89bfc4f2c9decb84e"
+    },
+    "6803": {
+      "modified": "2020-03-26T02:33:36",
+      "localBlob": "97bb7a36bda2e1d0e24d2177914d2d205c1d0782"
+    },
+    "6776": {
+      "modified": "2020-03-21T00:49:01",
+      "localBlob": "2a7198f46851135e32ae675d1a15ab6206f78278"
+    },
+    "6760": {
+      "modified": "2020-03-21T00:49:45",
+      "localBlob": "2d6e243a240d53747f2d1bbc330d0b2fa0484417"
+    },
+    "6735": {
+      "modified": "2020-02-02T16:58:51",
+      "localBlob": "e8cd8004df622825c9bbf94e856295fc5f46ed77"
+    },
+    "6731": {
+      "modified": "2020-01-10T09:03:17",
+      "localBlob": "ed7fe88ed93a8d40028edf7f347d6ddf15160fda"
+    },
+    "6724": {
+      "modified": "2020-01-09T19:02:09",
+      "localBlob": "fea87d79e8d09b5a95826a08c0c84f9be3345e06"
+    },
+    "6720": {
+      "modified": "2020-01-06T02:22:35",
+      "localBlob": "e1e895b2d37c98bbbabdfab5db6bcdaa1c703d7e"
+    },
+    "6708": {
+      "modified": "2019-12-23T02:42:58",
+      "localBlob": "4e2d82a940ffb47eeb1945dbd12e5c659fc8ea18"
+    },
+    "6694": {
+      "modified": "2019-12-16T03:45:12",
+      "localBlob": "63d4d816750d7634fc8bf309bd1fca2fa626450b"
+    },
+    "6689": {
+      "modified": "2019-12-18T06:16:53",
+      "localBlob": "e77d91a19767147fff58a8b5552f72918d606a14"
+    },
+    "6680": {
+      "modified": "2019-12-11T17:39:13",
+      "localBlob": "561f23612a479d3df041d60313f0532d4bfbab21"
+    },
+    "6673": {
+      "modified": "2019-11-26T07:42:24",
+      "localBlob": "ca963d90f1a5549d2c15c44e3cea592de91294e4"
+    },
+    "6661": {
+      "modified": "2019-11-22T04:14:05",
+      "localBlob": "903e0b5b3d7e5496c75b39c537ccbfeeed49eb6d"
+    },
+    "6592": {
+      "modified": "2019-11-21T03:11:26",
+      "localBlob": "5bc163c7582a6e913eb5c92230eff593ad9c8b54"
+    },
+    "6573": {
+      "modified": "2019-11-16T02:33:53",
+      "localBlob": "10a8016f7425e3cda73244a3014903a3a36dc908"
+    },
+    "6567": {
+      "modified": "2019-11-12T21:48:23",
+      "localBlob": "44f3279daa90f59a1efcc4edc6b4bf009bb311ce"
+    },
+    "6455": {
+      "modified": "2019-11-06T06:04:38",
+      "localBlob": "57f6efbd927faf83eb1440692945fe03608d250f"
+    },
+    "6449": {
+      "modified": "2019-11-06T05:32:17",
+      "localBlob": "2041a720293e0d019bc71b9069ff531df519d704"
+    },
+    "6437": {
+      "modified": "2019-10-25T15:30:05",
+      "localBlob": "1198f0e329691ef0c6f08199e7dfe22d5aa63b69"
+    },
+    "6433": {
+      "modified": "2019-12-17T08:10:36",
+      "localBlob": "e754644f0131ce74c40c33045782ca4fb5119f94"
+    },
+    "6425": {
+      "modified": "2019-10-24T03:49:25",
+      "localBlob": "7a94c5c8e671ba4a144bffbce5bb3b52614eac15"
+    },
+    "6330": {
+      "modified": "2019-10-16T08:18:58",
+      "localBlob": "dfa86939273037a8ec7af16a275644a0d767d0a1"
+    },
+    "6327": {
+      "modified": "2019-10-16T07:22:35",
+      "localBlob": "256d6f26e63c1b06d0aa54f5602c022ef78967c8"
+    },
+    "6323": {
+      "modified": "2019-11-06T05:08:53",
+      "localBlob": "77daf86a4c0037b4721bdda3aca138d000d47d22"
+    },
+    "6290": {
+      "modified": "2019-10-19T23:04:27",
+      "localBlob": "dad880cd9e4df797d5d013504f1785ce340f3f4a"
     }
   },
   "heartbeatMonth": "2026-12",
   "lastResult": {
-    "at": "2026-12-30T10:19:14+07:00",
+    "at": "2026-12-30T10:19:20+07:00",
     "new": 30,
     "updated": 0,
     "locked": 0,
     "missing": 0,
-    "errors": 0,
-    "remaining": 69,
-    "warnings": []
+    "errors": 1,
+    "remaining": 39,
+    "warnings": [
+      "ID 6346: 400 Client Error: Bad Request for url: https://i0.wp.com/www.brucebrooks.com/wp-content/uploads/2016/07/Penn-Richards.Int4_.72W.jpg"
+    ]
   }
 }
