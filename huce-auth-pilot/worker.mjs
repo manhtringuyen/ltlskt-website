@@ -1,0 +1,72 @@
+// Pilot only: identity and role verification. No GitHub write endpoint.
+const GOOGLE_KEYS = 'https://www.googleapis.com/oauth2/v3/certs';
+const DOMAIN = 'huce.edu.vn';
+const enc = new TextEncoder();
+function fail(status, message) { throw Object.assign(new Error(message), {status}); }
+function decode(s) {
+  if (!/^[A-Za-z0-9_-]+$/.test(s) || s.length % 4 === 1) fail(401, 'Mã đăng nhập không hợp lệ.');
+  return Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/').padEnd(Math.ceil(s.length/4)*4,'=')), c=>c.charCodeAt(0));
+}
+function parse(s) { try { return JSON.parse(new TextDecoder().decode(decode(s))); } catch { fail(401,'Mã đăng nhập không hợp lệ.'); } }
+let cache = {keys: [], expires: 0};
+async function googleKeys(kid) {
+  const now = Date.now();
+  if (cache.expires <= now) {
+    const r=await fetch(GOOGLE_KEYS, {redirect:'error'});
+    if (!r.ok) fail(503,'Google chưa phản hồi.');
+    const data=await r.json();
+    if (!Array.isArray(data.keys)) fail(503,'Không đọc được khóa Google.');
+    const maxAge=Number(/max-age=(\d+)/i.exec(r.headers.get('cache-control')||'')?.[1]||60);
+    cache={keys:data.keys,expires:now+Math.min(maxAge,3600)*1000};
+  }
+  return cache.keys.find(k=>k.kid===kid && k.kty==='RSA' && (!k.alg||k.alg==='RS256') && (!k.use||k.use==='sig'));
+}
+export async function verifyIdentity(token, env, getKey=googleKeys, now=Math.floor(Date.now()/1000)) {
+  if (!env.GOOGLE_CLIENT_ID || !env.AUTHORIZED_USERS_JSON) fail(503,'Xác thực chưa được cấu hình.');
+  if(typeof token!=='string'||token.length>8000) fail(401,'Mã đăng nhập không hợp lệ.');
+  const parts=token.split('.');
+  if(parts.length!==3) fail(401,'Mã đăng nhập không hợp lệ.');
+  const [header,payload,sig]=parts;
+  const h=parse(header), p=parse(payload);
+  if(h?.alg!=='RS256'||typeof h.kid!=='string'||h.kid.length>256) fail(401,'Chữ ký không hợp lệ.');
+  const jwk=await getKey(h.kid);
+  if(!jwk) fail(401,'Không tìm thấy khóa xác minh.');
+  const key=await crypto.subtle.importKey('jwk',jwk,{name:'RSASSA-PKCS1-v1_5',hash:'SHA-256'},false,['verify']);
+  if(!await crypto.subtle.verify('RSASSA-PKCS1-v1_5',key,decode(sig),enc.encode(header+'.'+payload))) fail(401,'Chữ ký không hợp lệ.');
+  if(!p||!['accounts.google.com','https://accounts.google.com'].includes(p.iss)||
+    p.aud!==env.GOOGLE_CLIENT_ID||(p.azp!==undefined&&p.azp!==env.GOOGLE_CLIENT_ID)||
+    !Number.isInteger(p.exp)||p.exp<=now||!Number.isInteger(p.iat)||p.iat>now+60||
+    p.iat<now-3600||p.exp-p.iat>3700||
+    (p.nbf!==undefined&&(!Number.isInteger(p.nbf)||p.nbf>now+60))||
+    typeof p.sub!=='string'||!p.sub) fail(401,'Phiên Google không hợp lệ hoặc đã hết hạn.');
+  if(p.email_verified!==true||p.hd!==DOMAIN||typeof p.email!=='string'||
+    !/^[^@\s]+@huce\.edu\.vn$/i.test(p.email)) fail(403,'Chỉ tài khoản Google Workspace HUCE đã xác minh.');
+  let allow;
+  try {allow=JSON.parse(env.AUTHORIZED_USERS_JSON);} catch {fail(503,'Danh sách phân quyền chưa hợp lệ.');}
+  const email=p.email.toLowerCase();
+  if(!allow||typeof allow!=='object'||Array.isArray(allow)) fail(503,'Danh sách phân quyền chưa hợp lệ.');
+  const entry=Object.hasOwn(allow,email)?allow[email]:null;
+  // Pin Google's immutable subject as well as the verified email to protect against reassignments.
+  if(!entry||!['admin','editor'].includes(entry.role)||entry.sub!==p.sub) fail(403,'Tài khoản chưa được cấp quyền quản trị.');
+  return {email,role:entry.role,sub:p.sub,expires:p.exp};
+}
+export default {
+  async fetch(req,env) {
+    const origin=req.headers.get('Origin');
+    const headers={'Cache-Control':'no-store','Content-Type':'application/json; charset=utf-8','X-Content-Type-Options':'nosniff','Vary':'Origin'};
+    const respond=(status,data)=>new Response(JSON.stringify(data),{status,headers});
+    if(!env.SITE_ORIGIN||origin!==env.SITE_ORIGIN) return respond(403,{error:'Nguồn truy cập không được phép.'});
+    Object.assign(headers,{'Access-Control-Allow-Origin':origin,'Access-Control-Allow-Methods':'POST, OPTIONS','Access-Control-Allow-Headers':'Authorization, Content-Type'});
+    if(new URL(req.url).pathname!=='/session') return respond(404,{error:'Không tìm thấy.'});
+    if(req.method==='OPTIONS') return new Response(null,{status:204,headers});
+    if(req.method!=='POST') return respond(405,{error:'Phương thức không hợp lệ.'});
+    try {
+      const auth=req.headers.get('Authorization')||'';
+      if(!auth.startsWith('Bearer ')) fail(401,'Hãy đăng nhập Google.');
+      const {email,role,expires}=await verifyIdentity(auth.slice(7),env);
+      return respond(200,{email,role,expires,publishingAvailable:false});
+    } catch(e) {
+      return respond(e.status||503,{error:e.status?e.message:'Không thể xác minh danh tính lúc này.'});
+    }
+  }
+};
