@@ -72,6 +72,35 @@
           "alt": "IMG_1747536623457_1747579607312"
         }
       ]
+    },
+    "dao-tao": {
+      "mode": "slideshow",
+      "height": 350,
+      "opacity": 60,
+      "interval": 5,
+      "position": "center",
+      "transition": "fade",
+      "autoplay": true,
+      "fixedTitle": true,
+      "start": "",
+      "end": "",
+      "images": [
+        {
+          "path": "assets/banners/a293d95b4f0e453c920c62e9a1b12b86.webp",
+          "title": "",
+          "alt": "20260206_103612"
+        },
+        {
+          "path": "assets/banners/b8dfcdd1452e44cdab2d879c606e1987.webp",
+          "title": "",
+          "alt": "20260206_092730"
+        },
+        {
+          "path": "assets/banners/9e3705f828634a419352a3d19948341b.webp",
+          "title": "",
+          "alt": "20260521_171442"
+        }
+      ]
     }
   },
   "previous": {
@@ -89,7 +118,8 @@
       "images": []
     },
     "doi-ngu": null,
-    "gioithieu": null
+    "gioithieu": null,
+    "dao-tao": null
   },
   "library": [
     "assets/banners/492019b2633342c58e74db40ccfb6f40.webp",
@@ -98,6 +128,9 @@
     "assets/banners/1d7ab12674f14e2bacfb3998dd814619.webp",
     "assets/banners/1309e42434fd42598be51ae522a110b1.webp",
     "assets/banners/f111ea15d0fb4a599ddb5cae49b91e61.webp",
-    "assets/banners/1fe14fffc6234196bcad978b07e32da1.webp"
+    "assets/banners/1fe14fffc6234196bcad978b07e32da1.webp",
+    "assets/banners/a293d95b4f0e453c920c62e9a1b12b86.webp",
+    "assets/banners/b8dfcdd1452e44cdab2d879c606e1987.webp",
+    "assets/banners/9e3705f828634a419352a3d19948341b.webp"
   ]
 }
