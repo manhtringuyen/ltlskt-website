@@ -28,3 +28,14 @@ print(f'Themed {count} legacy articles; {len(files)} total archive pages.')
 # Build the public index from explicit article classification links.
 import runpy
 runpy.run_path(str(Path(__file__).with_name('apply_route_index.py')),run_name='__main__')
+
+# All archive URLs retain their original content, with current section navigation.
+for p in files:
+    html=p.read_text(encoding='utf-8')
+    if 'class="layout"' not in html or 'article class="body"' not in html:
+        continue
+    prefix='../' * (len(p.relative_to(root).parts)-1)
+    html=re.sub(r'(assets/site-theme\.css)\?v=\d+',r'\g<1>?v=8',html)
+    if 'assets/article-context.js' not in html:
+        html=html.replace('</head>',f'<script defer src="{prefix}assets/taxonomy.js?v=1"></script><script defer src="{prefix}assets/article-context.js?v=1"></script></head>',1)
+    p.write_text(html,encoding='utf-8')
