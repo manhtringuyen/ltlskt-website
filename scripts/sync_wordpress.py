@@ -138,11 +138,11 @@ def sanitize(w, path, root, source_map, staged, fetch=download):
             except requests.HTTPError as exc:
                 # A verified legacy WordPress image URL returns 404. Try the canonical
                 # media hostname, and mark the image unavailable only if it is gone there too.
-                legacy_missing=(w.get("id")==1124 and media=="https://ltlskt.wordpress.com/wp-content/uploads/2013/09/4.jpg")
+                legacy_missing=(w.get("id")==1124 and bool(re.fullmatch(r"https://ltlskt\.wordpress\.com/wp-content/uploads/2013/09/[^/]+\.(?:jpe?g|png|gif|webp)",media,re.I)))
                 if not legacy_missing or exc.response is None or exc.response.status_code not in (404,410):
                     raise
                 try:
-                    cache[media]=fetch("https://ltlskt.files.wordpress.com/2013/09/4.jpg",root,staged)
+                    cache[media]=fetch("https://ltlskt.files.wordpress.com/"+urlsplit(media).path.removeprefix("/wp-content/uploads/"),root,staged)
                 except requests.HTTPError as fallback:
                     if fallback.response is None or fallback.response.status_code not in (404,410):
                         raise
@@ -185,7 +185,7 @@ def sanitize(w, path, root, source_map, staged, fetch=download):
             u=url_safe(attrs.get("src"),base)
             if not u:e.drop_tree();continue
             local=localize(u)
-            if not local and w.get("id")==1124 and media_url(u)=="https://ltlskt.wordpress.com/wp-content/uploads/2013/09/4.jpg" and media_url(u) in cache and cache[media_url(u)] is None:
+            if not local and w.get("id")==1124 and media_url(u) in cache and cache[media_url(u)] is None:
                 e.tag="span"
                 e.text="[Ảnh gốc không còn truy cập được từ WordPress"+(": "+attrs["alt"] if attrs.get("alt") else "")+"]"
                 continue
