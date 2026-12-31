@@ -18,3 +18,43 @@ html,body,body *{font-family:Tahoma,Verdana,Arial,sans-serif!important}.hero h1{
 @media(max-width:1150px){.nav .wrap{gap:15px}.nav a{font-size:14px}.nav .admin-login{margin-left:0}.nav .searchbtn{margin-left:0}}
 @media(max-width:850px){.works-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.portal .detail-content .photo-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:650px){.portal .sidebar{display:grid;grid-template-columns:1fr;gap:0}.portal .sidebar .vertical-tab{padding:10px 12px}.portal .pagehead{min-height:180px}.horizontal-tabs a{font-size:13px;padding:8px}.horizontal-tabs a[aria-current]{padding-top:6px;padding-bottom:9px}.detail-content{padding:12px}.works-grid{gap:10px}.work-card h3{padding:10px;font-size:14px}}
+
+/* Compact section navigation: primary groups across the page; optional topics in a narrow column. */
+.portal .section-page .wrap{max-width:1680px;padding-inline:clamp(18px,3.2vw,50px)}
+.portal .section-page .pagehead{min-height:0;padding:16px 0;background-position:center 47%}
+.portal .section-page .pagehead h1{font-size:clamp(28px,3.2vw,42px);line-height:1.2;margin:0!important}
+.section-tabs-band{background:white;border-bottom:1px solid var(--line)}
+.portal .section-tabs{display:flex;gap:0;flex-wrap:wrap;align-items:stretch;margin:0;padding:0;border:0;background:transparent;position:static}
+.portal .section-tabs a{display:flex;align-items:center;justify-content:center;min-height:48px;padding:10px clamp(12px,1.5vw,24px);border:0;border-bottom:3px solid transparent;color:var(--muted);font-size:14px;font-weight:normal;text-decoration:none;line-height:1.35;background:transparent}
+.portal .section-tabs a:hover{color:var(--tone);background:#f5f3ed}
+.portal .section-tabs a[aria-current=page]{color:var(--tone);font-weight:700;border-color:var(--tone);background:#f1efe8}
+.portal .section-shell{display:grid;grid-template-columns:minmax(0,1fr);gap:0;padding-block:20px 46px;min-height:360px;align-items:start}
+.portal .section-shell.has-topics{grid-template-columns:clamp(136px,12vw,176px) minmax(0,1fr);gap:clamp(16px,2.5vw,34px)}
+.portal .topic-menu{display:flex;flex-direction:column;align-items:stretch;gap:0;border:0;border-top:2px solid var(--tone);background:transparent;padding:0;position:static;align-self:start}
+.portal .topic-menu a{display:block;padding:11px 10px;border:0;border-bottom:1px solid var(--line);border-left:2px solid transparent;font-size:13px;font-weight:normal;color:var(--muted);text-decoration:none;line-height:1.45;overflow-wrap:anywhere}
+.portal .topic-menu a:hover{background:#f1efe8;color:var(--tone)}
+.portal .topic-menu a[aria-current=page]{background:#eae7dd;border-left-color:var(--tone);color:var(--tone);font-weight:700}
+.portal .section-shell .content{min-width:0;max-width:none;margin:0;padding:0;border:0;background:none}
+.portal .section-shell .tab-content{min-height:200px}
+.portal .section-shell .detail-content{padding:0;border:0;background:transparent;margin:0;max-width:none}
+.portal .section-shell .detail-content p:first-child{margin-top:0}
+.portal .section-shell .post{padding-block:12px}
+.portal .section-shell .post h3{margin-top:0!important}
+.portal .section-shell .works-grid{grid-template-columns:repeat(auto-fill,minmax(min(225px,100%),1fr));gap:16px}
+.portal .section-shell .loading-content{color:var(--muted);font-size:14px}
+@media(max-width:800px){
+ .portal .section-page .pagehead{padding:13px 0}
+ .portal .section-tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin}
+ .portal .section-tabs a{flex:0 0 auto;min-height:44px;padding:10px 14px}
+ .portal .section-shell.has-topics{grid-template-columns:136px minmax(0,1fr);gap:16px}
+}
+@media(max-width:600px){
+ .portal .section-page .wrap{padding-inline:14px}
+ .portal .section-shell.has-topics{grid-template-columns:minmax(0,1fr);gap:14px}
+ .portal .section-shell{padding-top:12px}
+ .portal .topic-menu{flex-direction:row;border-top:0;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:thin}
+ .portal .topic-menu a{flex:0 0 auto;border-left:0;border-bottom:2px solid transparent;padding:9px 12px;white-space:nowrap}
+ .portal .topic-menu a[aria-current=page]{border-bottom-color:var(--tone);border-left:0}
+ .portal .section-shell .works-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .portal .section-shell .post{grid-template-columns:minmax(0,1fr);gap:4px}
+}
