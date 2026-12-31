@@ -29,7 +29,7 @@ test('enrollment cannot bypass pinned subject',async()=>assert.rejects(checkSess
 
 test('JWKS network error is explicit and no token is returned',async()=>{const old=globalThis.fetch;globalThis.fetch=async()=>{throw new Error('network')};try{const req=new Request('https://worker.example/session',{method:'POST',headers:{Origin:env.SITE_ORIGIN,Authorization:'Bearer '+await token()}});const r=await worker.fetch(req,enrollmentEnv);const body=await r.json();assert.equal(r.status,503);assert.equal(body.code,'JWKS_FETCH');assert.equal(body.token,undefined);}finally{globalThis.fetch=old;}});
 test('bad JWKS response fails closed',async()=>{const old=globalThis.fetch;globalThis.fetch=async()=>new Response('not-json');try{const req=new Request('https://worker.example/session',{method:'POST',headers:{Origin:env.SITE_ORIGIN,Authorization:'Bearer '+await token()}});const r=await worker.fetch(req,enrollmentEnv);assert.equal((await r.json()).code,'JWKS_JSON');assert.equal(r.status,503);}finally{globalThis.fetch=old;}});
-test('health identifies version without configuration values',async()=>{const r=await worker.fetch(new Request('https://worker.example/health'),env);assert.deepEqual(await r.json(),{service:'huce-auth-pilot',version:'6',publishingAvailable:false});});
+test('health identifies version without configuration values',async()=>{const r=await worker.fetch(new Request('https://worker.example/health'),env);assert.deepEqual(await r.json(),{service:'huce-auth-pilot',version:'7',publishingAvailable:false});});
 
 test('Google key fetch uses compatible manual redirect mode and rejects redirects',async()=>{const old=globalThis.fetch;globalThis.fetch=async (url,opts)=>{assert.equal(url,'https://www.googleapis.com/oauth2/v3/certs');assert.equal(opts.redirect,'manual');return new Response(null,{status:302,headers:{Location:'https://untrusted.example'}});};try{const req=new Request('https://worker.example/session',{method:'POST',headers:{Origin:env.SITE_ORIGIN,Authorization:'Bearer '+await token()}});const r=await worker.fetch(req,enrollmentEnv);assert.equal((await r.json()).code,'JWKS_HTTP');assert.equal(r.status,503);}finally{globalThis.fetch=old;}});
 test('successful official JWKS fetch verifies enrollment',async()=>{const old=globalThis.fetch;globalThis.fetch=async (url,opts)=>{assert.equal(url,'https://www.googleapis.com/oauth2/v3/certs');assert.equal(opts.redirect,'manual');return Response.json({keys:[{...jwk,kid:'test-key',alg:'RS256',use:'sig'}]},{headers:{'cache-control':'max-age=60'}});};try{const req=new Request('https://worker.example/session',{method:'POST',headers:{Origin:env.SITE_ORIGIN,Authorization:'Bearer '+await token()}});const r=await worker.fetch(req,enrollmentEnv);assert.equal(r.status,200);assert.equal((await r.json()).enrollmentOnly,true);}finally{globalThis.fetch=old;}});
@@ -45,3 +45,19 @@ test('GitHub check cannot run without Google credentials',async()=>{const r=awai
 
 test('PEM pasted with literal escaped newlines or JSON wrapping still verifies',async()=>{for(const pem of [githubEnv.GITHUB_PRIVATE_KEY.replace(/\n/g,'\\n'),JSON.stringify(githubEnv.GITHUB_PRIVATE_KEY),githubEnv.GITHUB_PRIVATE_KEY.replace(/\n/g,''),'\uFEFF'+githubEnv.GITHUB_PRIVATE_KEY]){const jwt=await makeAppJWT({...githubEnv,GITHUB_PRIVATE_KEY:pem},now);const [h,p,s]=jwt.split('.');const v=createVerify('RSA-SHA256');v.update(h+'.'+p);assert.equal(v.verify(githubPair.publicKey,Buffer.from(s,'base64url')),true);}});
 test('malformed private key is rejected without echoing',async()=>{await assert.rejects(makeAppJWT({...githubEnv,GITHUB_PRIVATE_KEY:'file.pem'}),{code:'GH_KEY_HEADER'});await assert.rejects(makeAppJWT({...githubEnv,GITHUB_PRIVATE_KEY:'-----BEGIN RSA PRIVATE KEY-----\nabc'}),{code:'GH_KEY_FOOTER'});});
+
+
+const pendingEditorEnv={...env,AUTHORIZED_USERS_JSON:JSON.stringify({'test@huce.edu.vn':{role:'admin',sub:'123'},'pending-editor@huce.edu.vn':{role:'editor',sub:null}})};
+test('explicit pending editor can obtain own subject but no privileges',async()=>{
+ const signed=await token({email:'pending-editor@huce.edu.vn',sub:'456'});
+ const r=await checkSession(signed,pendingEditorEnv,getKey,now);
+ assert.equal(r.enrollmentOnly,true);assert.equal(r.enrollmentRole,'editor');assert.equal(r.sub,'456');assert.equal(r.role,undefined);
+ await assert.rejects(verifyIdentity(signed,pendingEditorEnv,getKey,now),{status:403});
+});
+test('unlisted HUCE user cannot enroll',async()=>assert.rejects(checkSession(await token({email:'unlisted@huce.edu.vn',sub:'456'}),pendingEditorEnv,getKey,now),{status:403}));
+test('pending editor cannot verify unverified Google email',async()=>assert.rejects(checkSession(await token({email:'pending-editor@huce.edu.vn',sub:'456',email_verified:false}),pendingEditorEnv,getKey,now),{status:403}));
+test('pinned editor receives role and a different subject is rejected',async()=>{
+ const e={...env,AUTHORIZED_USERS_JSON:JSON.stringify({'pending-editor@huce.edu.vn':{role:'editor',sub:'456'}})};
+ assert.equal((await checkSession(await token({email:'pending-editor@huce.edu.vn',sub:'456'}),e,getKey,now)).role,'editor');
+ await assert.rejects(checkSession(await token({email:'pending-editor@huce.edu.vn',sub:'789'}),e,getKey,now),{status:403});
+});
