@@ -41,3 +41,11 @@ html,body,body *{font-family:Tahoma,Verdana,Arial,sans-serif!important}
 
 /* Alignment is applied per paragraph by the editor, not only on publish. */
 #editor .cms-text-left{text-align:left!important}#editor .cms-text-center{text-align:center!important}#editor .cms-text-right{text-align:right!important}#editor .cms-text-justify{text-align:justify!important}
+
+
+.schedule-editor{border:1px solid #d9d7cf;border-top:3px solid #9a6c33;padding:16px;margin:22px 0;min-width:0}
+.schedule-editor legend{font-weight:bold;font-size:16px;padding:0 7px}.schedule-editor .schedule-check{display:flex;gap:8px;align-items:center}.schedule-editor .schedule-check input{width:auto;margin:0}
+.schedule-editor .schedule-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;border:1px solid #d9d7cf;padding:12px;margin:12px 0;background:#faf9f5}.schedule-editor .schedule-row label:first-child{grid-column:1/-1}.schedule-editor input,.schedule-editor textarea{min-width:0;width:100%}.schedule-editor button{margin:6px 0}.schedule-editor [hidden]{display:none!important}
+@media(max-width:600px){.schedule-editor .schedule-row{grid-template-columns:1fr}}
+
+.schedule-editor .schedule-check input{width:auto!important}

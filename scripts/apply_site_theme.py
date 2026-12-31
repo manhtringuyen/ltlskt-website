@@ -12,7 +12,7 @@ for p in files:
     if '#ltlskt-video' in html and 'assets/youtube.js' not in html:
         html=html.replace('</head>',f'<script defer src="{prefix}assets/youtube.js?v=1"></script></head>',1)
         p.write_text(html,encoding='utf-8')
-    if 'assets/site-theme.css?v=6' in html and 'kien-truc-muon-noi/' in html:
+    if 'assets/site-theme.css?v=learning-2' in html and 'kien-truc-muon-noi/' in html:
         continue
     html,n=re.subn(r'<div class="utility">[\s\S]*?</nav>',lambda m:headers['archive'].replace('__ROOT__',prefix),html,count=1)
     if n!=1:
@@ -20,7 +20,7 @@ for p in files:
         continue
     html=re.sub(r'<footer(?:\s[^>]*)?>[\s\S]*?</footer>',lambda m:footer.replace('__ROOT__',prefix),html,count=1)
     html=re.sub(r'<link rel="stylesheet" href="[^"]*assets/site-theme\.css[^\"]*">','',html)
-    html=html.replace('</head>',f'<link rel="stylesheet" href="{prefix}assets/site-theme.css?v=6"></head>',1)
+    html=html.replace('</head>',f'<link rel="stylesheet" href="{prefix}assets/site-theme.css?v=learning-2"></head>',1)
     p.write_text(html,encoding='utf-8')
     count+=1
 print(f'Themed {count} legacy articles; {len(files)} total archive pages.')
@@ -35,8 +35,22 @@ for p in files:
     if 'class="layout"' not in html or 'article class="body"' not in html:
         continue
     prefix='../' * (len(p.relative_to(root).parts)-1)
-    html=re.sub(r'(assets/site-theme\.css)\?v=\d+',r'\g<1>?v=10',html)
+    html=re.sub(r'(assets/site-theme\.css)\?v=[\w.-]+',r'\g<1>?v=learning-2',html)
     html=re.sub(r'<a class="admin-login"[^>]*>[^<]*</a>','',html,count=1)
     if 'assets/article-context.js' not in html:
-        html=html.replace('</head>',f'<script defer src="{prefix}assets/taxonomy.js?v=1"></script><script defer src="{prefix}assets/student-info.js?v=1"></script><script defer src="{prefix}assets/article-context.js?v=2"></script></head>',1)
+        html=html.replace('</head>',f'<script defer src="{prefix}assets/taxonomy.js?v=learning-2"></script><script defer src="{prefix}assets/student-info.js?v=learning-2"></script><script defer src="{prefix}assets/article-context.js?v=learning-2"></script></head>',1)
+    for asset in ('taxonomy.js','student-info.js','article-context.js'):
+        html=re.sub(r'(assets/'+re.escape(asset)+r')\?v=[\w.-]+',r'\g<1>?v=learning-2',html)
+    if 'assets/student-info.js' not in html:
+        html=html.replace('</head>',f'<script defer src="{prefix}assets/student-info.js?v=learning-2"></script></head>',1)
     p.write_text(html,encoding='utf-8')
+
+
+# Refresh public metadata/navigation assets without rewriting the source archive index.
+for rel in ('tin-tuc/index.html','gioithieu/index.html','doi-ngu/index.html','giao-trinh/index.html'):
+    file=root/rel
+    if not file.is_file(): continue
+    html=file.read_text(encoding='utf-8')
+    for asset in ('site-theme.css','taxonomy.js','student-info.js'):
+        html=re.sub(r'(assets/'+re.escape(asset)+r')\?v=[\w.-]+',r'\g<1>?v=learning-2',html)
+    file.write_text(html,encoding='utf-8')

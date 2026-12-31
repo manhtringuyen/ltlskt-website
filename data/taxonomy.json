@@ -55,6 +55,29 @@
     "desc": "Học phần, tài liệu giảng dạy và hoạt động học tập.",
     "items": [
       [
+        "tong-quan",
+        "Tổng quan",
+        "Thông tin mới, mốc thời gian và tiến độ học tập.",
+        [
+          "Tổng quan"
+        ]
+      ],
+      [
+        "thong-tin-hoc-tap",
+        "Thông tin học tập",
+        "Thông báo và các hoạt động học tập.",
+        [
+          "Tất cả",
+          "Lịch học và thi",
+          "Lịch chấm",
+          "Thực tập và tốt nghiệp",
+          "Tham quan và khảo sát",
+          "Workshop",
+          "Thực hành",
+          "Thông tin khác"
+        ]
+      ],
+      [
         "hoc-phan",
         "Hệ thống học phần",
         "Tra cứu nội dung theo học phần.",
@@ -86,29 +109,6 @@
           "Bài tập",
           "Đồ án",
           "Đồ án tốt nghiệp"
-        ]
-      ],
-      [
-        "hoat-dong",
-        "Hoạt động học tập",
-        "Tham quan, khảo sát, thực hành và workshop.",
-        [
-          "Tất cả",
-          "Tham quan và khảo sát",
-          "Workshop",
-          "Thực hành"
-        ]
-      ],
-      [
-        "sinh-vien",
-        "Thông tin dành cho sinh viên",
-        "Kế hoạch và hướng dẫn học tập.",
-        [
-          "Tất cả",
-          "Lịch học và thi",
-          "Lịch chấm",
-          "Thực tập và tốt nghiệp",
-          "Thông tin khác"
         ]
       ]
     ]

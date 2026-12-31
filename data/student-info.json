@@ -4,21 +4,52 @@
     "2026/12/29/thong-bao-ke-hoach-danh-sach-sinh-vien-ttcbkt-va-lam-do-an-tot-nghiep-dot-2-nam-hoc-2026-2027/index.html": {
       "pinnedUntil": "2027-02-22",
       "facts": [
-        ["Bắt đầu thực tập", "Tuần 1 – 28/12/2026"],
-        ["Hệ Cử nhân nộp báo cáo", "25/01/2027 · 9:00–11:00"],
-        ["Hệ Kiến trúc sư nộp báo cáo", "22/02/2027 · 9:00–11:00"],
-        ["Nơi nộp", "Văn phòng Nhóm chuyên môn, phòng 509.A1"]
+        [
+          "Nơi nộp",
+          "Văn phòng Nhóm chuyên môn, phòng 509.A1"
+        ]
       ],
       "deadlines": [
-        {"date": "2027-01-25", "title": "Nộp báo cáo TTCBKT đợt 2", "note": "Hệ Cử nhân · 9:00–11:00 · P.509.A1"},
-        {"date": "2027-02-22", "title": "Nộp báo cáo TTCBKT đợt 2", "note": "Hệ Kiến trúc sư · 9:00–11:00 · P.509.A1"}
-      ]
+        {
+          "date": "2027-01-25",
+          "title": "Nộp báo cáo TTCBKT đợt 2",
+          "group": "Hệ Cử nhân",
+          "startTime": "09:00",
+          "endTime": "11:00",
+          "place": "P.509.A1"
+        },
+        {
+          "date": "2027-02-22",
+          "title": "Nộp báo cáo TTCBKT đợt 2",
+          "group": "Hệ Kiến trúc sư",
+          "startTime": "09:00",
+          "endTime": "11:00",
+          "place": "P.509.A1"
+        }
+      ],
+      "period": {
+        "title": "Thực tập CBKT",
+        "group": "Hệ Cử nhân",
+        "start": "2026-12-28",
+        "end": "2027-01-25"
+      }
     },
     "2026/12/04/thong-bao-ke-hoach-va-danh-sach-sinh-vien-thuc-hien-chuyen-de-tong-hop-hoc-ky-2-nam-hoc-2026-2027/index.html": {
-      "facts": [
-        ["Ra đề, hướng dẫn", "Thứ Hai, 07/12/2026 · 15:20 · phòng H3.12"],
-        ["Nộp bài", "Thứ Ba, 15/12/2026 · 8:00–11:00"],
-        ["Nơi nộp", "Văn phòng Nhóm chuyên môn, phòng 509.A1"]
+      "facts": [],
+      "deadlines": [
+        {
+          "title": "Ra đề, hướng dẫn",
+          "date": "2026-12-07",
+          "startTime": "15:20",
+          "place": "Phòng H3.12"
+        },
+        {
+          "title": "Nộp bài chuyên đề",
+          "date": "2026-12-15",
+          "startTime": "08:00",
+          "endTime": "11:00",
+          "place": "P.509.A1"
+        }
       ]
     }
   }
