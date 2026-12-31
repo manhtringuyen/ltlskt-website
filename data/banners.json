@@ -19,6 +19,30 @@
           "alt": "20260722_134355"
         }
       ]
+    },
+    "doi-ngu": {
+      "mode": "slideshow",
+      "height": 350,
+      "opacity": 60,
+      "interval": 7,
+      "position": "center",
+      "transition": "fade",
+      "autoplay": true,
+      "fixedTitle": true,
+      "start": "",
+      "end": "",
+      "images": [
+        {
+          "path": "assets/banners/1584280463b54302836e81d0258da758.webp",
+          "title": "",
+          "alt": "IMG_20250209_153859"
+        },
+        {
+          "path": "assets/banners/97fd96c4942d40a98bc38fbe12c1117f.webp",
+          "title": "",
+          "alt": "IMG_1747536623376_1747579605104"
+        }
+      ]
     }
   },
   "previous": {
@@ -44,6 +68,8 @@
     "doi-ngu": null
   },
   "library": [
-    "assets/banners/492019b2633342c58e74db40ccfb6f40.webp"
+    "assets/banners/492019b2633342c58e74db40ccfb6f40.webp",
+    "assets/banners/1584280463b54302836e81d0258da758.webp",
+    "assets/banners/97fd96c4942d40a98bc38fbe12c1117f.webp"
   ]
 }
