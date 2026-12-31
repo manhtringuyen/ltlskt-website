@@ -32,21 +32,25 @@ export async function makeAppJWT(env,now=Math.floor(Date.now()/1000)){
   let signature;try{signature=await crypto.subtle.sign('RSASSA-PKCS1-v1_5',key,encoder.encode(data));}catch{fail(503,'GH_SIGN','Không thể ký xác thực GitHub App.');}
   return data+'.'+b64url(new Uint8Array(signature));
 }
-async function gh(path,token,method='GET',body,fetcher=fetch){
+export async function gh(path,token,method='GET',body,fetcher=fetch){
   // All callers use fixed repository and explicitly constructed GitHub API routes.
   let r;try{r=await fetcher(API+path,{method,redirect:'manual',headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28','User-Agent':'LTLSKT-HUCE-CMS',...(body?{'Content-Type':'application/json'}:{})},...(body?{body:JSON.stringify(body)}:{})});}catch{fail(503,'GH_FETCH','Worker không kết nối được GitHub API.');}
-  if(!r.ok)fail(r.status===404?404:503,'GH_HTTP_'+r.status,'GitHub API trả lỗi HTTP '+r.status+'.');
+  if(!r.ok)fail([404,409,422].includes(r.status)?r.status:503,'GH_HTTP_'+r.status,'GitHub API trả lỗi HTTP '+r.status+'.');
   try{return await r.json();}catch{fail(503,'GH_RESPONSE','GitHub trả dữ liệu không hợp lệ.');}
 }
-export async function checkGitHub(env,fetcher=fetch){
+export async function installationToken(env,access='read',fetcher=fetch){
+  if(!['read','write'].includes(access))fail(403,'GH_SCOPE','Phạm vi truy cập không hợp lệ.');
   const jwt=await makeAppJWT(env);
   const installation=await gh('/repos/'+REPO+'/installation',jwt,'GET',undefined,fetcher);
   if(!Number.isSafeInteger(installation.id)||installation.id<=0)fail(503,'GH_INSTALL','Chưa tìm thấy cài đặt GitHub App cho repository.');
   if(installation.permissions?.contents!=='write')fail(403,'GH_PERMISSIONS','GitHub App chưa có quyền Contents: Read and write.');
-  // Token deliberately scoped to the one repository, with read-only Contents for this test.
-  const access=await gh('/app/installations/'+installation.id+'/access_tokens',jwt,'POST',{repositories:[REPOSITORY],permissions:{contents:'read'}},fetcher);
-  if(typeof access.token!=='string'||!access.token)fail(503,'GH_ACCESS','Không tạo được mã truy cập GitHub App.');
-  const head=await gh('/repos/'+REPO+'/git/ref/heads/main',access.token,'GET',undefined,fetcher);
+  const result=await gh('/app/installations/'+installation.id+'/access_tokens',jwt,'POST',{repositories:[REPOSITORY],permissions:{contents:access}},fetcher);
+  if(typeof result.token!=='string'||!result.token)fail(503,'GH_ACCESS','Không tạo được mã truy cập GitHub App.');
+  return result.token;
+}
+export async function checkGitHub(env,fetcher=fetch){
+  const token=await installationToken(env,'read',fetcher);
+  const head=await gh('/repos/'+REPO+'/git/ref/heads/main',token,'GET',undefined,fetcher);
   if(!/^[a-f0-9]{40}$/i.test(head.object?.sha||''))fail(503,'GH_HEAD','Không đọc được nhánh main.');
   return {repository:REPO,branch:'main',head:head.object.sha,contentsPermission:'write',readTest:'ok',publishingAvailable:false};
 }
