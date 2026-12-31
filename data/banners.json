@@ -17,6 +17,11 @@
           "path": "assets/banners/1d7ab12674f14e2bacfb3998dd814619.webp",
           "title": "Gác chuông chùa Keo, Hưng Yên",
           "alt": "20260722_134355"
+        },
+        {
+          "path": "assets/banners/802b300141f5453bab3b061be5719e04.webp",
+          "title": "",
+          "alt": "26A05044-2"
         }
       ]
     },
@@ -105,9 +110,9 @@
   },
   "previous": {
     "home": {
-      "mode": "static",
-      "height": 475,
-      "opacity": 50,
+      "mode": "slideshow",
+      "height": 400,
+      "opacity": 70,
       "interval": 7,
       "position": "center",
       "transition": "fade",
@@ -115,7 +120,13 @@
       "fixedTitle": true,
       "start": "",
       "end": "",
-      "images": []
+      "images": [
+        {
+          "path": "assets/banners/1d7ab12674f14e2bacfb3998dd814619.webp",
+          "title": "Gác chuông chùa Keo, Hưng Yên",
+          "alt": "20260722_134355"
+        }
+      ]
     },
     "doi-ngu": null,
     "gioithieu": null,
@@ -131,6 +142,7 @@
     "assets/banners/1fe14fffc6234196bcad978b07e32da1.webp",
     "assets/banners/a293d95b4f0e453c920c62e9a1b12b86.webp",
     "assets/banners/b8dfcdd1452e44cdab2d879c606e1987.webp",
-    "assets/banners/9e3705f828634a419352a3d19948341b.webp"
+    "assets/banners/9e3705f828634a419352a3d19948341b.webp",
+    "assets/banners/802b300141f5453bab3b061be5719e04.webp"
   ]
 }
