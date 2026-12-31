@@ -160,7 +160,35 @@
     "doi-ngu": null,
     "gioithieu": null,
     "dao-tao": null,
-    "nghien-cuu": null
+    "nghien-cuu": {
+      "mode": "slideshow",
+      "height": 350,
+      "opacity": 60,
+      "interval": 7,
+      "position": "center",
+      "transition": "fade",
+      "autoplay": true,
+      "fixedTitle": true,
+      "start": "",
+      "end": "",
+      "images": [
+        {
+          "path": "assets/banners/4747654a4e2b493abe4fe9ee1c5fbbc5.webp",
+          "title": "",
+          "alt": "IMG_20241112_182949"
+        },
+        {
+          "path": "assets/banners/25ee486529cc4d5383d11fcd2e334b77.webp",
+          "title": "",
+          "alt": "IMG_20250513_161014"
+        },
+        {
+          "path": "assets/banners/1b4ad3c250094023986d23bdfd7454a2.webp",
+          "title": "",
+          "alt": "IMG_20250514_080132"
+        }
+      ]
+    }
   },
   "library": [
     "assets/banners/492019b2633342c58e74db40ccfb6f40.webp",
