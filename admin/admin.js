@@ -6,6 +6,12 @@
   let googleToken='',googleRole='',albumSupported=false,bannerSupported=false,formatSupported=false,trash={items:[],purged:[]},trashView=false;
   const WORKER='https://ltlskt-huce-auth-pilot.trinm-26a.workers.dev', CLIENT='48331430087-ulnapltam1jp8k7s39tjcnje18pib0v1.apps.googleusercontent.com';
   let sessionReady=false,sessionIdentity='',sessionTimer=null;
+  // Remember only the user's preference; never persist Google credentials or GitHub tokens.
+  const AUTO_SIGNIN_KEY='ltlskt-admin-auto-signin-v1';
+  function remembered(){try{return localStorage.getItem(AUTO_SIGNIN_KEY)==='1'}catch{return false}}
+  function rememberAutoSignIn(on){try{if(on)localStorage.setItem(AUTO_SIGNIN_KEY,'1');else localStorage.removeItem(AUTO_SIGNIN_KEY)}catch{}}
+  $('remember-session').checked=remembered();
+  $('remember-session').addEventListener('change',()=>{if(!$('remember-session').checked){rememberAutoSignIn(false);window.google?.accounts?.id?.cancel();}});
   const connected=()=>sessionReady, admin=()=>sessionReady&&(!!token||googleRole==='admin');
   let token='', head='', posts=[], editing=null, dirty=false, busy=false, savedRange=null, syncConfig=null;
   const pending=new Map();
@@ -114,8 +120,8 @@ const TEXT_BLOCK=new Set(['p','div','h2','h3','h4','li','blockquote','td','th'])
   function disconnect(){
     if(busy)return;
     if(dirty&&!confirm('Bạn có nội dung chưa lưu. Đăng xuất và bỏ bản soạn?'))return;
-    dirty=false;sessionReady=false;clearTimeout(sessionTimer);token='';googleToken='';googleRole='';
-    window.google?.accounts?.id?.disableAutoSelect();location.reload();
+    dirty=false;sessionReady=false;clearTimeout(sessionTimer);token='';googleToken='';googleRole='';rememberAutoSignIn(false);
+    window.google?.accounts?.id?.cancel();window.google?.accounts?.id?.disableAutoSelect();location.reload();
   }
   function getData(){const d=Object.fromEntries(Object.entries(els).map(([k,e])=>[k,e.value.trim()]));if(!d.title||!validDate(d.date)||!d.category)throw Error('Hãy nhập tiêu đề, ngày đăng và chuyên mục.');if(!ed.textContent.trim()&&!ed.querySelector('img,a,iframe'))throw Error('Bài viết chưa có nội dung.');return d}
   function safeFilename(name){const i=name.lastIndexOf('.'),ext=i>=0?name.slice(i+1).toLowerCase():'',base=slug(i>=0?name.slice(0,i):name).slice(0,60);if(!/^(pdf|jpe?g|png|webp|gif|docx?|xlsx?|pptx?|dwg|zip|csv)$/.test(ext))return null;return base+'.'+ext}
@@ -176,13 +182,13 @@ const TEXT_BLOCK=new Set(['p','div','h2','h3','h4','li','blockquote','td','th'])
     setBusy(true);try{if(googleToken){const r=await cms('/cms/sync',{expectedHead:head,enabled});head=r.head;await loadSync(true);display('sync-action-status','Đã lưu cấu hình.','ok');return;}const h=await getHead();if(h!==head)throw Error('Repository đã thay đổi. Tải bản nháp và làm mới trước khi đổi cài đặt.');const cfg=JSON.parse(await readFile('data/wp-sync-config.json',h)),r=await api(fileRoute('data/wp-sync-config.json',h));cfg.enabled=enabled;const bytes=new TextEncoder().encode(JSON.stringify(cfg,null,2)+'\n');const updated=await api(apiPath('contents/data/wp-sync-config.json'),'PUT',{message:enabled?'Bật đồng bộ WordPress':'Tắt đồng bộ WordPress',sha:r.sha,branch:BRANCH,content:btoa(String.fromCharCode(...bytes))});head=updated.commit.sha;await loadSync(true);display('sync-action-status','Đã lưu cấu hình.','ok')}catch(e){display('sync-action-status',e.message,'error')}finally{setBusy(false)}
   }
   async function connectGoogle(result){
-    if(busy||token||sessionReady)return;$('google-help').hidden=true;googleToken=result.credential;setBusy(true);display('auth-status','Đang xác minh tài khoản…');
+    if(busy||token||sessionReady||!result?.credential)return;$('google-help').hidden=true;googleToken=result.credential;setBusy(true);display('auth-status','Đang xác minh tài khoản…');
     try{const info=await cms('/session');if(info.enrollmentOnly){$('google-help').hidden=false;throw Error('Tài khoản chưa được kích hoạt. Vui lòng xác minh tài khoản.');}if(!info.publishingAvailable||!['admin','editor'].includes(info.role))throw Error('Chức năng xuất bản Google chưa triển khai xong.');
       checkSessionIdentity(info.email);googleRole=info.role;albumSupported=info.editorFeatures?.includes('table-album-v1')===true;bannerSupported=info.editorFeatures?.includes('banner-v1')===true;formatSupported=info.editorFeatures?.includes('text-format-v1')===true;const h=await getHead(),stale=!!(editing&&head&&head!==h);posts=await currentPosts(h);trash=await currentTrash(h);if(!stale)head=h;trashView=false;
-      renderList();await loadSync(true);showSession(info.email,info.email+' · '+(googleRole==='admin'?'Admin':'Editor'),info.expires);if(stale)display('publish-status','Website đã thay đổi trong thời gian đăng xuất. Tải bản nháp nếu cần và mở lại bài trước khi lưu.','error');
-    }catch(e){googleToken='';googleRole='';display('auth-status',e.message,'error')}finally{setBusy(false)}
+      renderList();await loadSync(true);showSession(info.email,info.email+' · '+(googleRole==='admin'?'Admin':'Editor'),info.expires);rememberAutoSignIn($('remember-session').checked);window.google?.accounts?.id?.cancel();if(stale)display('publish-status','Website đã thay đổi trong thời gian đăng xuất. Tải bản nháp nếu cần và mở lại bài trước khi lưu.','error');
+    }catch(e){googleToken='';googleRole='';if(e.status===401||e.status===403){rememberAutoSignIn(false);$('remember-session').checked=false}display('auth-status',e.message,'error')}finally{setBusy(false)}
   }
-  window.addEventListener('load',()=>{if(window.google?.accounts?.id){google.accounts.id.initialize({client_id:CLIENT,hd:'huce.edu.vn',auto_select:false,callback:connectGoogle});google.accounts.id.renderButton($('google-button'),{theme:'outline',size:'large',text:'signin_with',locale:'vi'});}else display('auth-status','Không tải được Google Identity. Có thể dùng GitHub dự phòng.','error')});
+  window.addEventListener('load',()=>{if(window.google?.accounts?.id){const keep=remembered();google.accounts.id.initialize({client_id:CLIENT,hd:'huce.edu.vn',auto_select:keep,callback:connectGoogle});google.accounts.id.renderButton($('google-button'),{theme:'outline',size:'large',text:'signin_with',locale:'vi'});if(keep&&!connected()&&!busy)google.accounts.id.prompt();}else display('auth-status','Không tải được Google Identity. Có thể dùng GitHub dự phòng.','error')});
   function serializeBody(html){const doc=new DOMParser().parseFromString('<body>'+html+'</body>','text/html');for(const div of doc.querySelectorAll('.wp-block-file')){if(div.querySelector('iframe'))continue;const a=div.querySelector('a[href]');if(!a)continue;try{const u=new URL(a.href);if(u.origin===SITE.origin&&u.pathname.startsWith(SITE.pathname+'assets/uploads/')&&u.pathname.endsWith('.pdf')){const f=doc.createElement('iframe');f.src=u.href+'#view=FitH';f.title=a.textContent;div.prepend(f)}}catch{}}
     function node(n){if(n.nodeType===Node.TEXT_NODE)return n.nodeValue;if(n.nodeType!==Node.ELEMENT_NODE)return null;const attrs={};for(const k of ['href','src','alt','title','class','colspan','rowspan'])if(n.hasAttribute(k))attrs[k]=n.getAttribute(k);return {tag:n.tagName.toLowerCase(),attrs,children:[...n.childNodes].map(node).filter(x=>x!==null)}}return [...doc.body.childNodes].map(node).filter(x=>x!==null);}
   async function publishGoogle(data){if(!albumSupported&&ed.querySelector('.cms-album,.cms-table'))throw Error('Worker đang cập nhật. Tải lại trang sau khi triển khai xong để lưu đúng album và bảng.');const body=safeBody(ed.innerHTML,{mode:'publish',base:SITE.href});if(!formatSupported&&/cms-(?:text|color)-/.test(body))throw Error('Worker đang cập nhật. Tải lại trang để giữ định dạng chữ và căn lề.');const attachments=[];for(const id of new Set([...ed.querySelectorAll('[data-pending]')].map(x=>x.dataset.pending))){const item=pending.get(id);if(!item)continue;display('publish-status','Đang chuẩn bị '+item.file.name+'…');attachments.push({path:item.path,content:await encodeFile(item.file)})}
