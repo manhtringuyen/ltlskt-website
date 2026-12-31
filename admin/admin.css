@@ -11,3 +11,13 @@
 .login-screen .status:empty{display:none}.login-fallback{border-top:1px solid var(--line);margin-top:22px;padding-top:14px;font-size:13px}.login-fallback summary{cursor:pointer;color:var(--muted)}
 .session-controls{display:flex;gap:9px;align-items:center;flex-wrap:wrap;justify-content:flex-end}.session-controls .chip{white-space:normal;overflow-wrap:anywhere}
 @media(max-width:800px){.session-controls{justify-content:flex-start}.login-screen{margin:32px auto}}
+
+
+.contextual{align-items:center;border-top:1px solid var(--line);background:#f7f5f0}.contextual strong{font-size:12px;padding:0 4px}.contextual label{margin:0;font-size:12px}.contextual select{width:auto;font-size:12px;padding:5px 7px}
+#table-dialog input[type=checkbox]{width:auto;vertical-align:middle}
+#table-preview{overflow-x:auto;margin:16px 0}#table-preview table{width:100%;border-collapse:collapse}#table-preview td,#table-preview th{border:1px solid #aaa;height:25px;min-width:24px}#table-preview th{background:#dedbd5}
+#editor .cms-table td:focus-within,#editor .cms-table th:focus-within{outline:1px solid var(--accent)}#editor .cms-album{cursor:pointer;border:1px dashed #aaa;padding:8px}#editor .cms-album:hover{border-color:var(--accent)}
+.album-actions{display:flex;align-items:center;gap:12px;margin:16px 0}
+.album-item{display:grid;grid-template-columns:110px minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.album-item>img{width:110px;height:84px;object-fit:contain;background:#eee}.album-item label{font-size:12px;margin:3px 0}.album-item input{padding:7px;font-size:13px}.album-item-actions{display:grid;grid-template-columns:repeat(2,auto);gap:5px}.album-item-actions button{padding:7px;font-size:12px}
+#album-items{max-height:48vh;overflow-y:auto}#apply-album,#apply-table,#apply-merge{margin-top:12px}
+@media(max-width:560px){.album-item{grid-template-columns:76px minmax(0,1fr);gap:8px}.album-item>img{width:76px;height:70px}.album-item-actions{grid-column:1/-1;display:flex;justify-content:flex-end}.album-actions{flex-wrap:wrap}}
