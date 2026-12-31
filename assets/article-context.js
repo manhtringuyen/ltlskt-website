@@ -11,6 +11,7 @@ const {g,i,t}=T.resolve(p)||T.resolve(T.locate(p));const route=(item,tab=0)=>new
 const link=(label,url,current)=>{const a=document.createElement('a');a.textContent=label;a.href=url;if(current)a.setAttribute('aria-current','page');return a};
 document.body.classList.add('article-context');main.style.setProperty('--tone','var(--'+g.key+')');
 const nav=document.querySelector('.nav');if(nav)for(const a of nav.querySelectorAll('a')){if(new URL(a.href).pathname===new URL(g.slug+'/',root).pathname)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}
+window.LTLSKTInfo?.addSummary(body,path);
 const back=main.querySelector('a.back');if(back){back.href=route(i,t);back.textContent='← Quay lại danh sách'}
 const typ=heading.querySelector('.type');if(typ)typ.remove();
 const band=document.createElement('div');band.className='article-section-tabs';
@@ -18,5 +19,6 @@ const tabs=document.createElement('nav');tabs.className='section-tabs';tabs.setA
 const old=layout.querySelector('aside.source');const topics=document.createElement('nav');topics.className='article-topics';topics.setAttribute('aria-label','Chủ đề');
 if(old){const external=[...old.querySelectorAll('a[href]')].filter(a=>new URL(a.href).origin!==root.origin);if(external.length){const sources=document.createElement('div');sources.className='article-original-sources';for(const a of external)sources.append(a);body.append(sources)}old.remove()}
 if(i[3].length>1){i[3].forEach((label,j)=>topics.append(link(label,route(i,j),t===j)));layout.append(topics)}else layout.classList.add('no-topics')
+window.LTLSKTInfo?.revealCurrent();
 }catch(e){console.warn('Không tải được điều hướng bài viết',e)}
 })();

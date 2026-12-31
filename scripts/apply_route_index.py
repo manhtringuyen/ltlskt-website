@@ -1,49 +1,127 @@
-"""Read CMS classification links into the deployed post index.
+"""Compile classification and learning metadata from article links into deployed indexes.
 
-Works with the existing authenticated publishing API, which only accepts its legacy
-category field. Source posts and WordPress state are never modified by this build step.
+The authenticated CMS already supports ordinary HTTPS links, so metadata is saved in
+the same atomic article write (and restored with the article). Source files are not
+modified here; this script runs against the staged public site.
 """
-import json, sys, re
+import base64
+from datetime import date
+import json
+import re
+import sys
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urljoin, urlsplit, parse_qs
+
 root=Path(sys.argv[1])
 site='https://manhtringuyen.github.io/ltlskt-website/'
 groups=json.loads((root/'data/taxonomy.json').read_text(encoding='utf-8'))
 by_path={urlsplit(site+g['slug']+'/').path:g for g in groups}
+aliases={'sinh-vien':[0,1,2,3,7],'hoat-dong':[0,4,5,6]}
+def canonical(section,topic,t):
+    if section=='training' and topic in aliases:
+        t=aliases[topic][t] if 0<=t<len(aliases[topic]) else 0
+        topic='thong-tin-hoc-tap'
+    return {'section':section,'topic':topic,'subtopic':t}
+
+def valid_date(s):
+    try:
+        return isinstance(s,str) and bool(re.fullmatch(r'20\d{2}-\d{2}-\d{2}',s)) and date.fromisoformat(s).isoformat()==s
+    except ValueError:
+        return False
+
+def valid_time(s):
+    return isinstance(s,str) and bool(re.fullmatch(r'([01]\d|2[0-3]):[0-5]\d',s))
+
+def string(s,n):
+    if not isinstance(s,str) or len(s)>n: raise ValueError('Invalid schedule text')
+    return s.strip()
+
+def validate_schedule(n):
+    if not isinstance(n,dict): raise ValueError('Invalid schedule')
+    out={}
+    if n.get('pinnedUntil'):
+        if not valid_date(n['pinnedUntil']): raise ValueError('Invalid pin date')
+        out['pinnedUntil']=n['pinnedUntil']
+    if n.get('period'):
+        p=n['period']
+        if not isinstance(p,dict) or not valid_date(p.get('start')) or not valid_date(p.get('end')) or p['end']<=p['start']: raise ValueError('Invalid period')
+        title=string(p.get('title',''),100)
+        if not title: raise ValueError('Missing period title')
+        out['period']={'title':title,'group':string(p.get('group',''),80),'start':p['start'],'end':p['end']}
+    if 'deadlines' in n:
+        ds=n['deadlines']
+        if not isinstance(ds,list) or len(ds)>8: raise ValueError('Invalid deadlines')
+        out['deadlines']=[]
+        for d in ds:
+            if not isinstance(d,dict) or not valid_date(d.get('date')): raise ValueError('Invalid deadline')
+            x={'date':d['date'],'title':string(d.get('title',''),130)}
+            if not x['title']: raise ValueError('Missing deadline title')
+            for k in ['group','place','note']:
+                if d.get(k): x[k]=string(d[k],180 if k=='note' else 100)
+            for k in ['startTime','endTime']:
+                if d.get(k):
+                    if not valid_time(d[k]): raise ValueError('Invalid time')
+                    x[k]=d[k]
+            if x.get('startTime') and x.get('endTime') and x['startTime']>x['endTime']: raise ValueError('Invalid time range')
+            out['deadlines'].append(x)
+    if 'facts' in n:
+        fs=n['facts']
+        if not isinstance(fs,list) or len(fs)>12: raise ValueError('Invalid facts')
+        out['facts']=[]
+        for f in fs:
+            if not isinstance(f,list) or len(f)!=2: raise ValueError('Invalid fact')
+            a,b=string(f[0],80),string(f[1],200)
+            if a and b: out['facts'].append([a,b])
+    return out
+
 class Classifier(HTMLParser):
     def __init__(self,base):
         super().__init__(convert_charrefs=True)
         self.base=base
         self.route=None
+        self.schedule=None
     def handle_starttag(self,tag,attrs):
         if tag!='a': return
         try:
             href=dict(attrs).get('href') or ''
             u=urlsplit(urljoin(self.base,href))
-            if u.scheme!='https' or u.netloc!='manhtringuyen.github.io' or u.fragment!='ltlskt-routing': return
+            if u.scheme!='https' or u.netloc!='manhtringuyen.github.io': return
             g=by_path.get(u.path)
             if not g: return
             q=parse_qs(u.query)
-            item=next((i for i in g['items'] if i[0]==q.get('muc',[''])[0]),None)
-            t=int(q.get('tab',['0'])[0])
-            if item and 0<=t<len(item[3]):
-                self.route={'section':g['key'],'topic':item[0],'subtopic':t}
-        except (ValueError,TypeError): pass
+            if u.fragment=='ltlskt-schedule' and g['key']=='training':
+                raw=q.get('schedule',[''])[0]
+                if not re.fullmatch(r'[A-Za-z0-9_-]{1,3700}',raw): raise ValueError('Invalid schedule payload')
+                self.schedule=validate_schedule(json.loads(base64.urlsafe_b64decode(raw+'='*(-len(raw)%4))))
+            elif u.fragment=='ltlskt-routing':
+                r=canonical(g['key'],q.get('muc',[''])[0],int(q.get('tab',['0'])[0]))
+                item=next((i for i in g['items'] if i[0]==r['topic'] and i[0]!='tong-quan'),None)
+                if item and 0<=r['subtopic']<len(item[3]): self.route=r
+        except (ValueError,TypeError,UnicodeError,KeyError):
+            print('Ignored invalid metadata:',self.base)
+
 path=root/'data/posts.json'
 posts=json.loads(path.read_text(encoding='utf-8'))
+schedule_path=root/'data/student-info.json'
+notices={}
 count=0
 for post in posts:
     rel=post.get('path','')
     if not re.fullmatch(r'20\d{2}/\d{2}/\d{2}/[a-z0-9][a-z0-9-]*/index\.html',rel): continue
+    if post.get('section')=='training' and post.get('topic') in aliases:
+        post.update(canonical(post['section'],post['topic'],int(post.get('subtopic',0))))
     file=root/rel
     if not file.is_file(): continue
     html=file.read_text(encoding='utf-8')
-    if '#ltlskt-routing' not in html: continue
+    if '#ltlskt-routing' not in html and '#ltlskt-schedule' not in html:
+        continue
     parser=Classifier(site+rel)
     parser.feed(html)
     if parser.route:
-        post.update(parser.route)
-        count+=1
+        post.update(parser.route);count+=1
+    if parser.schedule is not None:
+        if any(parser.schedule.values()): notices[rel]=parser.schedule
 path.write_text(json.dumps(posts,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
-print(f'Applied explicit classification to {count} articles.')
+schedule_path.write_text(json.dumps({'version':1,'notices':notices},ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+print(f'Applied explicit classification to {count} articles; compiled {len(notices)} learning records.')

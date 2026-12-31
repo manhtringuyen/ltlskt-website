@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "notices": {
+    "2026/12/29/thong-bao-ke-hoach-danh-sach-sinh-vien-ttcbkt-va-lam-do-an-tot-nghiep-dot-2-nam-hoc-2026-2027/index.html": {
+      "pinnedUntil": "2027-02-22",
+      "facts": [
+        [
+          "Nơi nộp",
+          "Văn phòng Nhóm chuyên môn, phòng 509.A1"
+        ]
+      ],
+      "deadlines": [
+        {
+          "date": "2027-01-25",
+          "title": "Nộp báo cáo TTCBKT đợt 2",
+          "group": "Hệ Cử nhân",
+          "startTime": "09:00",
+          "endTime": "11:00",
+          "place": "P.509.A1"
+        },
+        {
+          "date": "2027-02-22",
+          "title": "Nộp báo cáo TTCBKT đợt 2",
+          "group": "Hệ Kiến trúc sư",
+          "startTime": "09:00",
+          "endTime": "11:00",
+          "place": "P.509.A1"
+        }
+      ],
+      "period": {
+        "title": "Thực tập CBKT",
+        "group": "Hệ Cử nhân",
+        "start": "2026-12-28",
+        "end": "2027-01-25"
+      }
+    },
+    "2026/12/04/thong-bao-ke-hoach-va-danh-sach-sinh-vien-thuc-hien-chuyen-de-tong-hop-hoc-ky-2-nam-hoc-2026-2027/index.html": {
+      "facts": [],
+      "deadlines": [
+        {
+          "title": "Ra đề, hướng dẫn",
+          "date": "2026-12-07",
+          "startTime": "15:20",
+          "place": "Phòng H3.12"
+        },
+        {
+          "title": "Nộp bài chuyên đề",
+          "date": "2026-12-15",
+          "startTime": "08:00",
+          "endTime": "11:00",
+          "place": "P.509.A1"
+        }
+      ]
+    }
+  }
+}
