@@ -106,6 +106,35 @@
           "alt": "20260521_171442"
         }
       ]
+    },
+    "nghien-cuu": {
+      "mode": "slideshow",
+      "height": 350,
+      "opacity": 60,
+      "interval": 7,
+      "position": "center",
+      "transition": "fade",
+      "autoplay": true,
+      "fixedTitle": true,
+      "start": "",
+      "end": "",
+      "images": [
+        {
+          "path": "assets/banners/4747654a4e2b493abe4fe9ee1c5fbbc5.webp",
+          "title": "",
+          "alt": "IMG_20241112_182949"
+        },
+        {
+          "path": "assets/banners/25ee486529cc4d5383d11fcd2e334b77.webp",
+          "title": "",
+          "alt": "IMG_20250513_161014"
+        },
+        {
+          "path": "assets/banners/1b4ad3c250094023986d23bdfd7454a2.webp",
+          "title": "",
+          "alt": "IMG_20250514_080132"
+        }
+      ]
     }
   },
   "previous": {
@@ -130,7 +159,8 @@
     },
     "doi-ngu": null,
     "gioithieu": null,
-    "dao-tao": null
+    "dao-tao": null,
+    "nghien-cuu": null
   },
   "library": [
     "assets/banners/492019b2633342c58e74db40ccfb6f40.webp",
@@ -143,6 +173,9 @@
     "assets/banners/a293d95b4f0e453c920c62e9a1b12b86.webp",
     "assets/banners/b8dfcdd1452e44cdab2d879c606e1987.webp",
     "assets/banners/9e3705f828634a419352a3d19948341b.webp",
-    "assets/banners/802b300141f5453bab3b061be5719e04.webp"
+    "assets/banners/802b300141f5453bab3b061be5719e04.webp",
+    "assets/banners/4747654a4e2b493abe4fe9ee1c5fbbc5.webp",
+    "assets/banners/25ee486529cc4d5383d11fcd2e334b77.webp",
+    "assets/banners/1b4ad3c250094023986d23bdfd7454a2.webp"
   ]
 }
