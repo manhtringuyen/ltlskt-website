@@ -2,7 +2,7 @@
 const GOOGLE_KEYS = 'https://www.googleapis.com/oauth2/v3/certs';
 const DOMAIN = 'huce.edu.vn';
 const enc = new TextEncoder();
-function fail(status, message) { throw Object.assign(new Error(message), {status}); }
+function fail(status, message, code) { throw Object.assign(new Error(message), {status,code}); }
 function decode(s) {
   if (!/^[A-Za-z0-9_-]+$/.test(s) || s.length % 4 === 1) fail(401, 'Mã đăng nhập không hợp lệ.');
   return Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/').padEnd(Math.ceil(s.length/4)*4,'=')), c=>c.charCodeAt(0));
@@ -12,10 +12,11 @@ let cache = {keys: [], expires: 0};
 async function googleKeys(kid) {
   const now = Date.now();
   if (cache.expires <= now) {
-    const r=await fetch(GOOGLE_KEYS, {redirect:'error'});
-    if (!r.ok) fail(503,'Google chưa phản hồi.');
-    const data=await r.json();
-    if (!Array.isArray(data.keys)) fail(503,'Không đọc được khóa Google.');
+    let r,data;
+    try {r=await fetch(GOOGLE_KEYS, {redirect:'error'});} catch {fail(503,'Worker không kết nối được máy chủ khóa công khai Google (JWKS_FETCH).','JWKS_FETCH');}
+    if (!r.ok) fail(503,'Máy chủ khóa Google trả lỗi HTTP '+r.status+' (JWKS_HTTP).','JWKS_HTTP');
+    try {data=await r.json();} catch {fail(503,'Phản hồi khóa Google không phải JSON hợp lệ (JWKS_JSON).','JWKS_JSON');}
+    if (!Array.isArray(data?.keys)) fail(503,'Phản hồi Google không chứa danh sách khóa (JWKS_FORMAT).','JWKS_FORMAT');
     const maxAge=Number(/max-age=(\d+)/i.exec(r.headers.get('cache-control')||'')?.[1]||60);
     cache={keys:data.keys,expires:now+Math.min(maxAge,3600)*1000};
   }
@@ -31,8 +32,11 @@ export async function verifyGoogle(token, env, getKey=googleKeys, now=Math.floor
   if(h?.alg!=='RS256'||typeof h.kid!=='string'||h.kid.length>256) fail(401,'Chữ ký không hợp lệ.');
   const jwk=await getKey(h.kid);
   if(!jwk) fail(401,'Không tìm thấy khóa xác minh.');
-  const key=await crypto.subtle.importKey('jwk',jwk,{name:'RSASSA-PKCS1-v1_5',hash:'SHA-256'},false,['verify']);
-  if(!await crypto.subtle.verify('RSASSA-PKCS1-v1_5',key,decode(sig),enc.encode(header+'.'+payload))) fail(401,'Chữ ký không hợp lệ.');
+  let key,valid;
+  try {key=await crypto.subtle.importKey('jwk',jwk,{name:'RSASSA-PKCS1-v1_5',hash:'SHA-256'},false,['verify']);} catch {fail(503,'Worker không nhập được khóa xác minh Google (KEY_IMPORT).','KEY_IMPORT');}
+  const signature=decode(sig);
+  try {valid=await crypto.subtle.verify('RSASSA-PKCS1-v1_5',key,signature,enc.encode(header+'.'+payload));} catch {fail(503,'Worker không thực hiện được xác minh chữ ký (SIGNATURE_VERIFY).','SIGNATURE_VERIFY');}
+  if(!valid) fail(401,'Chữ ký không hợp lệ.');
   if(!p||!['accounts.google.com','https://accounts.google.com'].includes(p.iss)||
     p.aud!==env.GOOGLE_CLIENT_ID||(p.azp!==undefined&&p.azp!==env.GOOGLE_CLIENT_ID)||
     !Number.isInteger(p.exp)||p.exp<=now||!Number.isInteger(p.iat)||p.iat>now+60||
@@ -62,6 +66,7 @@ export async function checkSession(token,env,getKey=googleKeys,now=Math.floor(Da
     return {email,role,expires,publishingAvailable:false};
   }
   if(!env.PILOT_ENROLL_EMAIL) fail(503,'Cần cấu hình email khởi tạo trong Cloudflare.');
+  if(typeof env.PILOT_ENROLL_EMAIL!=='string') fail(503,'Biến PILOT_ENROLL_EMAIL không phải chuỗi văn bản (ENROLL_CONFIG).','ENROLL_CONFIG');
   const {email,sub,expires}=await verifyGoogle(token,env,getKey,now);
   if(email!==env.PILOT_ENROLL_EMAIL.trim().toLowerCase()) fail(403,'Tài khoản không được phép khởi tạo.');
   return {email,sub,expires,enrollmentOnly:true,publishingAvailable:false};
@@ -71,6 +76,7 @@ export default {
     const origin=req.headers.get('Origin');
     const headers={'Cache-Control':'no-store','Content-Type':'application/json; charset=utf-8','X-Content-Type-Options':'nosniff','Vary':'Origin'};
     const respond=(status,data)=>new Response(JSON.stringify(data),{status,headers});
+    if(new URL(req.url).pathname==='/health'&&req.method==='GET') return respond(200,{service:'huce-auth-pilot',version:'3',publishingAvailable:false});
     if(!env.SITE_ORIGIN||origin!==env.SITE_ORIGIN) return respond(403,{error:'Nguồn truy cập không được phép.'});
     Object.assign(headers,{'Access-Control-Allow-Origin':origin,'Access-Control-Allow-Methods':'POST, OPTIONS','Access-Control-Allow-Headers':'Authorization, Content-Type'});
     if(new URL(req.url).pathname!=='/session') return respond(404,{error:'Không tìm thấy.'});
@@ -81,7 +87,7 @@ export default {
       if(!auth.startsWith('Bearer ')) fail(401,'Hãy đăng nhập Google.');
       return respond(200,await checkSession(auth.slice(7),env));
     } catch(e) {
-      return respond(e.status||503,{error:e.status?e.message:'Không thể xác minh danh tính lúc này.'});
+      return respond(e.status||503,{error:e.status?e.message:'Lỗi nội bộ Worker (INTERNAL).',...(e.code?{code:e.code}:{})});
     }
   }
 };
