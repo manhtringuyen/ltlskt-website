@@ -4,5 +4,6 @@ compatibility_date = "2026-12-01"
 
 [vars]
 SITE_ORIGIN = "https://manhtringuyen.github.io"
-# Configure GOOGLE_CLIENT_ID and AUTHORIZED_USERS_JSON in the Worker environment.
+GOOGLE_CLIENT_ID = "48331430087-ulnapltam1jp8k7s39tjcnje18pib0v1.apps.googleusercontent.com"
+# Configure AUTHORIZED_USERS_JSON as a secret in the Worker environment.
 # Do not commit user identities or secrets.
