@@ -24,12 +24,15 @@
     if(c.mode==='slideshow'&&layers.length>1){controls=document.createElement('div');controls.className='banner-controls';const btn=(t,label,fn)=>{let b=document.createElement('button');b.type='button';b.textContent=t;b.setAttribute('aria-label',label);b.onclick=fn;return b};number=document.createElement('span');pause=btn('▶','Phát trình chiếu',()=>playing?stop():play());controls.append(btn('‹','Ảnh trước',()=>{stop();show(index-1)}),number,btn('›','Ảnh tiếp',()=>{stop();show(index+1)}),pause);el.append(controls);if(c.autoplay&&!matchMedia('(prefers-reduced-motion: reduce)').matches)play()}
     show(0);const dispose=()=>{stop();media.remove();controls?.remove();restore();el.classList.remove('site-banner');for(const k of ['height','opacity','position'])el.style.removeProperty('--banner-'+k);mounted.delete(el)};mounted.set(el,dispose);return dispose;
   }
+  // Reuse unused legacy storage slots without changing the deployed admin API.
+  const pageKeys=Object.freeze({"home":"home","thong-tin-chung":"giao-trinh","dao-tao":"dao-tao","nghien-cuu":"nghien-cuu","kien-truc-muon-noi":"tin-tuc"});
   const applied=new WeakMap();
   function main(data){
-    const page=location.pathname.slice(root.pathname.length).replace(/index\.html$/,'').replace(/\/$/,'');
-    const nodes=page?[[page,document.querySelector('main .heading')]]:[['home',document.querySelector('.hero')],['dao-tao',document.getElementById('dao-tao')],['nghien-cuu',document.getElementById('nghien-cuu')]];
-    for(const [key,node] of nodes){const c=pick(data,key);if(!node)continue;if(applied.get(node)===c)continue;mounted.get(node)?.();applied.set(node,c);if(c&&c.images?.every(x=>pathOK(x.path)))mount(node,c)}
+    const page=location.pathname.slice(root.pathname.length).replace(/index\.html$/,'').replace(/\/$/,'')||'home';
+    const key=pageKeys[page];if(!key)return;
+    const node=page==='home'?document.querySelector('.hero'):document.querySelector('main.section-page .pagehead');
+    if(!node)return;const c=pick(data,key);if(applied.get(node)===c)return;mounted.get(node)?.();applied.set(node,c);if(c&&c.images?.every(x=>pathOK(x.path)))mount(node,c);
   }
-  window.SiteBanner={mount};
+  window.SiteBanner={mount,pageKeys};
   if(!location.pathname.includes('/admin/'))fetch(new URL('data/banners.json',root),{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(d=>{if(d?.version===1){main(d);setInterval(()=>main(d),30000)}}).catch(()=>{});
 })();

@@ -9,3 +9,11 @@
 #banner-preview-frame.mobile #banner-preview h1{font-size:27px}#banner-preview-frame.mobile #banner-preview{min-height:min(var(--banner-height,350px),340px)}
 #banner-open[hidden]{display:none!important}
 @media(max-width:620px){.banner-dialog{padding:12px}.banner-item{grid-template-columns:82px 1fr}.banner-item img{width:82px;height:60px}.banner-item .actions{grid-column:1/-1}.banner-dialog .form-actions{flex-wrap:wrap}.session-controls{flex-wrap:wrap}}
+
+#banner-preview{min-height:300px}
+#banner-preview.compact{min-height:76px;padding:16px 25px}
+#banner-preview.compact h1{font-size:clamp(28px,3.2vw,42px)}
+#banner-preview.site-banner{min-height:var(--banner-height,400px)}
+#banner-preview-frame.mobile #banner-preview:not(.site-banner){min-height:76px}
+#banner-preview-frame.mobile #banner-preview.site-banner{min-height:min(var(--banner-height,400px),340px)}
+#banner-preview-frame.mobile #banner-preview.compact.site-banner{min-height:min(var(--banner-height,150px),270px)}

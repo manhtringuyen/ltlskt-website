@@ -17,3 +17,15 @@
 .site-banner h1,.site-banner h3{overflow-wrap:anywhere}
 @media(max-width:620px){.site-banner{min-height:min(var(--banner-height,350px),340px)}.site-banner.hero .hero-inner{min-height:auto;padding-bottom:58px}.site-banner.heading{padding-bottom:55px}.site-banner.story{min-height:220px}.banner-media:after{background:rgba(255,250,244,max(var(--banner-opacity,.55),.48))}.banner-media.banner-collage{grid-template-columns:repeat(min(var(--banner-cols,3),2),minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){.banner-layer{transition:none!important}}
+
+/* Custom media follows the compact section shell. Default banner remains untouched. */
+.portal .section-page .pagehead.site-banner{min-height:var(--banner-height,150px);padding:16px 0;justify-content:center;align-items:center;background:#f5eee7!important}
+.portal .section-page .pagehead.site-banner .wrap{position:relative;z-index:1}
+.portal .section-page .pagehead.site-banner .banner-controls{z-index:2}
+.portal .hero.site-banner .wrap{min-height:var(--banner-height,400px)}
+.portal .hero.site-banner:after{pointer-events:none}
+@media(max-width:620px){
+ .portal .section-page .pagehead.site-banner{min-height:min(var(--banner-height,150px),270px)}
+ .portal .section-page .pagehead.site-banner:has(.banner-controls){padding-bottom:48px}
+ .portal .hero.site-banner .wrap{min-height:min(var(--banner-height,400px),340px)}
+}
