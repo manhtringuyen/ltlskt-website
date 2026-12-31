@@ -3,3 +3,11 @@
 
 
 .trash-controls{display:flex;gap:8px;margin:12px 0;flex-wrap:wrap}.trash-entry{padding:12px 0;border-bottom:1px solid var(--line)}.trash-entry strong{display:block;margin:5px 0}.trash-entry button{margin-right:6px;margin-top:6px}.danger{color:#b72d22!important}#google-button{margin:12px 0}
+
+
+.login-screen{max-width:540px;margin:clamp(32px,8vh,96px) auto;padding:clamp(24px,5vw,40px);border-top:4px solid var(--ink);background:#fff}
+.login-screen h1{font-size:clamp(30px,4vw,42px);line-height:1.15;margin:0 0 16px}
+.login-screen p{line-height:1.6;font-size:15px}.login-screen #google-button{margin:24px 0 12px}
+.login-screen .status:empty{display:none}.login-fallback{border-top:1px solid var(--line);margin-top:22px;padding-top:14px;font-size:13px}.login-fallback summary{cursor:pointer;color:var(--muted)}
+.session-controls{display:flex;gap:9px;align-items:center;flex-wrap:wrap;justify-content:flex-end}.session-controls .chip{white-space:normal;overflow-wrap:anywhere}
+@media(max-width:800px){.session-controls{justify-content:flex-start}.login-screen{margin:32px auto}}
