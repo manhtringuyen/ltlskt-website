@@ -3,7 +3,8 @@
   const root=new URL('../',document.currentScript.src);
   const pathOK=p=>typeof p==='string'&&/^assets\/banners\/[a-f0-9]{32}\.webp$/.test(p);
   const active=(c,now=Date.now())=>c&&(!c.start||Date.parse(c.start)<=now)&&(!c.end||Date.parse(c.end)>now);
-  const pick=(data,key)=>active(data.pages?.[key])?data.pages[key]:active(data.previous?.[key])?data.previous[key]:null;
+  // Trang đã chọn "Mặc định" không quay về banner trước đó; chỉ banner hết lịch mới dùng bản trước.
+  const pick=(data,key)=>!data.pages?.[key]?null:active(data.pages[key])?data.pages[key]:active(data.previous?.[key])?data.previous[key]:null;
   const mounted=new WeakMap();
   function mount(el,c,resolve=p=>new URL(p,root).href){
     mounted.get(el)?.();
