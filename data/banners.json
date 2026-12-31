@@ -22,7 +22,25 @@
     }
   },
   "previous": {
-    "home": null
+    "home": {
+      "mode": "static",
+      "height": 350,
+      "opacity": 50,
+      "interval": 7,
+      "position": "center",
+      "transition": "fade",
+      "autoplay": true,
+      "fixedTitle": true,
+      "start": "",
+      "end": "",
+      "images": [
+        {
+          "path": "assets/banners/492019b2633342c58e74db40ccfb6f40.webp",
+          "title": "Gác chuông Chùa Keo, Hưng Yên",
+          "alt": "20260722_134355"
+        }
+      ]
+    }
   },
   "library": [
     "assets/banners/492019b2633342c58e74db40ccfb6f40.webp"
