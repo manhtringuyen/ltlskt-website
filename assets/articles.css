@@ -28,3 +28,21 @@ footer .department-contact{margin:8px 0 0}footer .department-contact a{text-deco
 .cms-gallery-controls{display:flex;gap:10px;justify-content:center;margin:-5px 0 24px}.cms-gallery-controls button,.cms-lightbox button{font:inherit;cursor:pointer;border:1px solid #777;background:white;color:#222;padding:8px 15px}
 .cms-lightbox{padding:14px;border:0;background:#181818;color:#fff;width:min(96vw,1200px);max-height:95vh}.cms-lightbox::backdrop{background:rgba(0,0,0,.85)}.cms-lightbox img{display:block;max-width:100%;height:auto;max-height:74vh;margin:12px auto;object-fit:contain}.cms-lightbox p{margin:8px 0;text-align:center}.cms-lightbox nav{display:flex;align-items:center;justify-content:space-between;gap:10px}
 @media(max-width:640px){.cms-album.cms-cols-3,.cms-album.cms-cols-4{grid-template-columns:repeat(2,minmax(0,1fr))}.cms-album{gap:7px}.body .cms-table{min-width:100%;width:max-content;max-width:none}}
+
+/* Text formatting approved by CMS. Applies to editor, preview and public article. */
+.cms-text-left{text-align:left}
+.cms-text-center{text-align:center}
+.cms-text-right{text-align:right}
+.cms-text-justify{text-align:justify}
+.cms-color-black{color:#171717}
+.cms-color-gray{color:#5d5d57}
+.cms-color-red{color:#b72d22}
+.cms-color-crimson{color:#990033}
+.cms-color-orange{color:#a44a00}
+.cms-color-gold{color:#856404}
+.cms-color-green{color:#216b38}
+.cms-color-teal{color:#006d77}
+.cms-color-blue{color:#1857a5}
+.cms-color-navy{color:#183153}
+.cms-color-purple{color:#6e3c96}
+.cms-color-brown{color:#754c24}

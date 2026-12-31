@@ -3,7 +3,7 @@
   const REPO='manhtringuyen/ltlskt-website', BRANCH='main', API='https://api.github.com';
   const SITE=new URL('../',location.href), $=id=>document.getElementById(id);
   const ed=$('editor'), els={title:$('title'),date:$('date'),category:$('category'),shortTitle:$('short-title'),summary:$('summary')};
-  let googleToken='',googleRole='',albumSupported=false,bannerSupported=false,trash={items:[],purged:[]},trashView=false;
+  let googleToken='',googleRole='',albumSupported=false,bannerSupported=false,formatSupported=false,trash={items:[],purged:[]},trashView=false;
   const WORKER='https://ltlskt-huce-auth-pilot.trinm-26a.workers.dev', CLIENT='48331430087-ulnapltam1jp8k7s39tjcnje18pib0v1.apps.googleusercontent.com';
   let sessionReady=false,sessionIdentity='',sessionTimer=null;
   const connected=()=>sessionReady, admin=()=>sessionReady&&(!!token||googleRole==='admin');
@@ -43,7 +43,13 @@
   function validLink(s,base){try{const u=new URL(s,base);if(u.protocol==='https:'||u.protocol==='mailto:'||(u.protocol==='http:'&&u.origin===SITE.origin))return u.href}catch{}return null}
   const ALLOW=new Set('p div span br h1 h2 h3 h4 ul ol li b strong i em u s strike blockquote hr figure figcaption small img a table thead tbody tfoot tr td th mark iframe'.split(' '));
   const DROP=new Set('script style object embed form input button textarea select video audio svg math link meta base'.split(' '));
-  function approvedClasses(tag,raw){return String(raw).split(/\s+/).filter(c=>tag==='div'&&/^(wp-block-file|cms-table-wrap|cms-album|cms-grid|cms-feature|cms-slide|cms-cols-[234])$/.test(c)||tag==='table'&&c==='cms-table'||['td','th'].includes(tag)&&/^(cms-align-(left|center|right)|cms-w-(10|20|30|40|50|60|70|80|90|100))$/.test(c)||tag==='span'&&c==='cms-caption'||tag==='small'&&c==='cms-credit').join(' ')}
+const TEXT_BLOCK=new Set(['p','div','h2','h3','h4','li','blockquote','td','th']);
+  const TEXT_COLORS={"#171717":"black","#5d5d57":"gray","#b72d22":"red","#990033":"crimson","#a44a00":"orange","#856404":"gold","#216b38":"green","#006d77":"teal","#1857a5":"blue","#183153":"navy","#6e3c96":"purple","#754c24":"brown"};
+  const colorClass=c=>/^cms-color-(black|gray|red|crimson|orange|gold|green|teal|blue|navy|purple|brown)$/.test(c);
+  const alignClass=c=>/^cms-text-(left|center|right|justify)$/.test(c);
+  function approvedClasses(tag,raw){return String(raw).split(/\s+/).filter(c=>tag==='div'&&/^(wp-block-file|cms-table-wrap|cms-album|cms-grid|cms-feature|cms-slide|cms-cols-[234])$/.test(c)||tag==='table'&&c==='cms-table'||['td','th'].includes(tag)&&/^(cms-align-(left|center|right)|cms-w-(10|20|30|40|50|60|70|80|90|100))$/.test(c)||tag==='span'&&c==='cms-caption'||tag==='small'&&c==='cms-credit'||TEXT_BLOCK.has(tag)&&alignClass(c)||(['span','a','b','strong','i','em','u','s','strike','mark'].includes(tag)||TEXT_BLOCK.has(tag))&&colorClass(c)).join(' ')}
+  function paletteName(raw){let h=String(raw||'').trim().toLowerCase();const rgb=/^rgb\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*\)$/.exec(h);if(rgb&&rgb.slice(1).every(n=>Number(n)<=255))h='#'+rgb.slice(1).map(n=>Number(n).toString(16).padStart(2,'0')).join('');return TEXT_COLORS[h]||''}
+  function applySafeFormatting(source,target,tag){const align=source.style.textAlign||source.getAttribute('align');if(TEXT_BLOCK.has(tag)&&['left','center','right','justify'].includes(align)){for(const c of [...target.classList])if(alignClass(c))target.classList.remove(c);target.classList.add('cms-text-'+align)}const color=paletteName(source.style.color||source.getAttribute('color'));if(color&&(['span','a','b','strong','i','em','u','s','strike','mark'].includes(tag)||TEXT_BLOCK.has(tag))){for(const c of [...target.classList])if(colorClass(c))target.classList.remove(c);target.classList.add('cms-color-'+color)}}
   function safeBody(source,{base=SITE.href,mode='edit',path=null}={}){
     const doc=new DOMParser().parseFromString('<body>'+source+'</body>','text/html');
     const out=document.createElement('div');
@@ -52,6 +58,7 @@
       if(node.nodeType!==Node.ELEMENT_NODE)return;
       let tag=node.tagName.toLowerCase();
       if(DROP.has(tag))return;
+      if(tag==='font')tag='span';
       if(!ALLOW.has(tag)){for(const ch of node.childNodes)copy(ch,dst);return}
       if(tag==='h1')tag='h2';
       const p=node.getAttribute('data-pending'),item=p&&pending.get(p);
@@ -73,7 +80,7 @@
         if(item&&mode==='edit')e.dataset.pending=p;
       }
       if(tag==='div'&&node.classList.contains('wp-block-file'))e.className='wp-block-file';
-      const safeClasses=approvedClasses(tag,node.getAttribute('class')||'');if(safeClasses)e.className=safeClasses;
+      const safeClasses=approvedClasses(tag,node.getAttribute('class')||'');if(safeClasses)e.className=safeClasses;applySafeFormatting(node,e,tag);
       if(mode==='edit'&&tag==='div'&&e.classList.contains('cms-album'))e.contentEditable='false';
       if(['td','th'].includes(tag))for(const a of ['colspan','rowspan']){const n=Number(node.getAttribute(a));if(Number.isInteger(n)&&n>0&&n<100)e.setAttribute(a,String(n))}
       for(const ch of node.childNodes)copy(ch,e);
@@ -171,14 +178,14 @@
   async function connectGoogle(result){
     if(busy||token||sessionReady)return;$('google-help').hidden=true;googleToken=result.credential;setBusy(true);display('auth-status','Đang xác minh tài khoản…');
     try{const info=await cms('/session');if(info.enrollmentOnly){$('google-help').hidden=false;throw Error('Tài khoản chưa được kích hoạt. Vui lòng xác minh tài khoản.');}if(!info.publishingAvailable||!['admin','editor'].includes(info.role))throw Error('Chức năng xuất bản Google chưa triển khai xong.');
-      checkSessionIdentity(info.email);googleRole=info.role;albumSupported=info.editorFeatures?.includes('table-album-v1')===true;bannerSupported=info.editorFeatures?.includes('banner-v1')===true;const h=await getHead(),stale=!!(editing&&head&&head!==h);posts=await currentPosts(h);trash=await currentTrash(h);if(!stale)head=h;trashView=false;
+      checkSessionIdentity(info.email);googleRole=info.role;albumSupported=info.editorFeatures?.includes('table-album-v1')===true;bannerSupported=info.editorFeatures?.includes('banner-v1')===true;formatSupported=info.editorFeatures?.includes('text-format-v1')===true;const h=await getHead(),stale=!!(editing&&head&&head!==h);posts=await currentPosts(h);trash=await currentTrash(h);if(!stale)head=h;trashView=false;
       renderList();await loadSync(true);showSession(info.email,info.email+' · '+(googleRole==='admin'?'Admin':'Editor'),info.expires);if(stale)display('publish-status','Website đã thay đổi trong thời gian đăng xuất. Tải bản nháp nếu cần và mở lại bài trước khi lưu.','error');
     }catch(e){googleToken='';googleRole='';display('auth-status',e.message,'error')}finally{setBusy(false)}
   }
   window.addEventListener('load',()=>{if(window.google?.accounts?.id){google.accounts.id.initialize({client_id:CLIENT,hd:'huce.edu.vn',auto_select:false,callback:connectGoogle});google.accounts.id.renderButton($('google-button'),{theme:'outline',size:'large',text:'signin_with',locale:'vi'});}else display('auth-status','Không tải được Google Identity. Có thể dùng GitHub dự phòng.','error')});
   function serializeBody(html){const doc=new DOMParser().parseFromString('<body>'+html+'</body>','text/html');for(const div of doc.querySelectorAll('.wp-block-file')){if(div.querySelector('iframe'))continue;const a=div.querySelector('a[href]');if(!a)continue;try{const u=new URL(a.href);if(u.origin===SITE.origin&&u.pathname.startsWith(SITE.pathname+'assets/uploads/')&&u.pathname.endsWith('.pdf')){const f=doc.createElement('iframe');f.src=u.href+'#view=FitH';f.title=a.textContent;div.prepend(f)}}catch{}}
     function node(n){if(n.nodeType===Node.TEXT_NODE)return n.nodeValue;if(n.nodeType!==Node.ELEMENT_NODE)return null;const attrs={};for(const k of ['href','src','alt','title','class','colspan','rowspan'])if(n.hasAttribute(k))attrs[k]=n.getAttribute(k);return {tag:n.tagName.toLowerCase(),attrs,children:[...n.childNodes].map(node).filter(x=>x!==null)}}return [...doc.body.childNodes].map(node).filter(x=>x!==null);}
-  async function publishGoogle(data){if(!albumSupported&&ed.querySelector('.cms-album,.cms-table'))throw Error('Worker đang cập nhật. Tải lại trang sau khi triển khai xong để lưu đúng album và bảng.');const body=safeBody(ed.innerHTML,{mode:'publish',base:SITE.href});const attachments=[];for(const id of new Set([...ed.querySelectorAll('[data-pending]')].map(x=>x.dataset.pending))){const item=pending.get(id);if(!item)continue;display('publish-status','Đang chuẩn bị '+item.file.name+'…');attachments.push({path:item.path,content:await encodeFile(item.file)})}
+  async function publishGoogle(data){if(!albumSupported&&ed.querySelector('.cms-album,.cms-table'))throw Error('Worker đang cập nhật. Tải lại trang sau khi triển khai xong để lưu đúng album và bảng.');const body=safeBody(ed.innerHTML,{mode:'publish',base:SITE.href});if(!formatSupported&&/cms-(?:text|color)-/.test(body))throw Error('Worker đang cập nhật. Tải lại trang để giữ định dạng chữ và căn lề.');const attachments=[];for(const id of new Set([...ed.querySelectorAll('[data-pending]')].map(x=>x.dataset.pending))){const item=pending.get(id);if(!item)continue;display('publish-status','Đang chuẩn bị '+item.file.name+'…');attachments.push({path:item.path,content:await encodeFile(item.file)})}
     const result=await cms('/cms/publish',{expectedHead:head,path:editing?.path||null,post:{...data,syncLocked:$('sync-lock').checked},nodes:serializeBody(body),attachments});
     posts=verifyPosts(result.posts);trash=result.trash;head=result.head;editing=result.post;ed.innerHTML=safeBody(body,{mode:'edit',base:SITE.href});resetPending();dirty=false;savedRange=null;$('editor-title').textContent='Chỉnh sửa bài viết';$('edit-status').textContent='Đã lưu';$('publish').textContent='Cập nhật bài viết';$('sync-lock-panel').hidden=!editing.wpId;display('publish-status','Đã lưu trên GitHub. Đợi GitHub Pages phát hành.','ok');renderList();
   }
@@ -324,6 +331,8 @@
   for(const e of Object.values(els))e.addEventListener('input',markDirty);ed.addEventListener('input',()=>{markDirty();storeSelection();renderFiles();refreshContext()});ed.addEventListener('keyup',storeSelection);ed.addEventListener('mouseup',storeSelection);ed.addEventListener('blur',storeSelection);
   ed.addEventListener('paste',e=>{try{pasteContent(e)}catch(err){display('publish-status',err.message,'error')}});ed.addEventListener('drop',e=>{e.preventDefault();if(e.dataTransfer.files.length)addFiles(e.dataTransfer.files);else insertNode(document.createTextNode(e.dataTransfer.getData('text/plain')))});
   document.querySelectorAll('[data-command]').forEach(b=>{b.addEventListener('mousedown',e=>e.preventDefault());b.addEventListener('click',()=>{restoreSelection();document.execCommand(b.dataset.command,false,b.dataset.value||null);storeSelection();markDirty()})});
+  document.querySelectorAll('[data-text-align]').forEach(b=>{b.onmousedown=e=>e.preventDefault();b.onclick=()=>{restoreSelection();const command={left:'justifyLeft',center:'justifyCenter',right:'justifyRight',justify:'justifyFull'}[b.dataset.textAlign];document.execCommand(command,false,null);for(const el of ed.querySelectorAll('p,div,h2,h3,h4,li,blockquote,td,th')){if(el.hasAttribute('align')||el.style.textAlign){applySafeFormatting(el,el,el.tagName.toLowerCase());el.removeAttribute('align');el.style.removeProperty('text-align')}}storeSelection();markDirty()}});
+  $('text-color').onchange=()=>{const color=$('text-color').value;$('text-color').value='';if(!TEXT_COLORS[color])return;restoreSelection();document.execCommand('styleWithCSS',false,false);document.execCommand('foreColor',false,color);storeSelection();markDirty()};
   $('insert-link').addEventListener('mousedown',e=>e.preventDefault());$('insert-link').addEventListener('click',()=>{storeSelection();$('link-text').value=window.getSelection()?.toString()||'';$('link-url').value='';display('link-status','');$('link-dialog').showModal()});$('cancel-link').onclick=()=>$('link-dialog').close();$('apply-link').onclick=()=>{const raw=$('link-url').value.trim();if(!/^(https:\/\/|mailto:)/i.test(raw)||!validLink(raw,SITE.href)){display('link-status','Nhập địa chỉ HTTPS hoặc mailto hợp lệ.','error');return}const a=document.createElement('a');a.href=raw;a.target='_blank';a.rel='noopener noreferrer';a.textContent=$('link-text').value.trim()||raw;$('link-dialog').close();insertNode(a)};
   $('attach').onmousedown=e=>e.preventDefault();$('attach').onclick=()=>{storeSelection();$('file-input').click()};$('file-input').onchange=()=>{addFiles([...$('file-input').files]);$('file-input').value=''};
   $('preview').onclick=preview;$('close-preview').onclick=()=>$('preview-dialog').close();$('save-draft').onclick=saveDraft;$('load-draft').onclick=()=>$('draft-input').click();$('draft-input').onchange=()=>{loadDraft($('draft-input').files[0]);$('draft-input').value=''};

@@ -31,7 +31,7 @@ export function renderBody(nodes,path){
       if(tag==='img')attrs+=' alt="'+esc(string(a.alt||'',500))+'" loading="lazy"';
       if(tag==='iframe')attrs+=' class="pdf-preview" title="'+esc(string(a.title||'Tài liệu PDF',500))+'" loading="lazy"';
     }
-    const classes=typeof a.class==='string'?a.class.split(/\s+/).filter(c=>tag==='div'&&/^(wp-block-file|cms-table-wrap|cms-album|cms-grid|cms-feature|cms-slide|cms-cols-[234])$/.test(c)||tag==='table'&&c==='cms-table'||['td','th'].includes(tag)&&/^(cms-align-(left|center|right)|cms-w-(10|20|30|40|50|60|70|80|90|100))$/.test(c)||tag==='span'&&c==='cms-caption'||tag==='small'&&c==='cms-credit').join(' '):'';
+    const classes=typeof a.class==='string'?a.class.split(/\s+/).filter(c=>tag==='div'&&/^(wp-block-file|cms-table-wrap|cms-album|cms-grid|cms-feature|cms-slide|cms-cols-[234])$/.test(c)||tag==='table'&&c==='cms-table'||['td','th'].includes(tag)&&/^(cms-align-(left|center|right)|cms-w-(10|20|30|40|50|60|70|80|90|100))$/.test(c)||tag==='span'&&c==='cms-caption'||tag==='small'&&c==='cms-credit'||['p','div','h2','h3','h4','li','blockquote','td','th'].includes(tag)&&/^cms-text-(left|center|right|justify)$/.test(c)||['span','a','b','strong','i','em','u','s','strike','mark','p','div','h2','h3','h4','li','blockquote','td','th'].includes(tag)&&/^cms-color-(black|gray|red|crimson|orange|gold|green|teal|blue|navy|purple|brown)$/.test(c)).join(' '):'';
     if(classes)attrs+=' class="'+esc(classes)+'"';
     if(['td','th'].includes(tag))for(const k of ['colspan','rowspan'])if(Number.isInteger(Number(a[k]))&&Number(a[k])>0&&Number(a[k])<100)attrs+=' '+k+'="'+Number(a[k])+'"';
     if(voids.has(tag)){if(n.children.length)fail(400,'Định dạng không hợp lệ.');return '<'+tag+attrs+'>'}
