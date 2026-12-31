@@ -1,4 +1,5 @@
 import {gh,installationToken,REPO} from './github.mjs';
+import {bannerRequest} from './banners.mjs';
 const ROOT='https://manhtringuyen.github.io/ltlskt-website/';
 const enc=new TextEncoder(), decoder=new TextDecoder();
 const fail=(status,message)=>{throw Object.assign(new Error(message),{status})};
@@ -65,15 +66,16 @@ async function session(env,access,fetcher=fetch){const token=await installationT
   return {api,head,file,commit};
 }
 async function bodyJSON(req){const max=36*1024*1024;if(Number(req.headers.get('Content-Length')||0)>max)fail(413,'Yêu cầu quá lớn.');const reader=req.body?.getReader();if(!reader)fail(400,'Thiếu nội dung.');let size=0;const chunks=[];for(;;){const {value,done}=await reader.read();if(done)break;size+=value.length;if(size>max){await reader.cancel();fail(413,'Yêu cầu quá lớn.')}chunks.push(value)}let b=new Uint8Array(size),i=0;for(const c of chunks){b.set(c,i);i+=c.length}try{return JSON.parse(decoder.decode(b))}catch{fail(400,'Dữ liệu không hợp lệ.')}}
-export const CMS_ROUTES=['/cms/head','/cms/read','/cms/publish','/cms/trash','/cms/restore','/cms/purge','/cms/sync'];
+export const CMS_ROUTES=['/cms/head','/cms/read','/cms/publish','/cms/trash','/cms/restore','/cms/purge','/cms/sync','/cms/banner-read','/cms/banner-save'];
 export async function cms(req,env,actor,route,connect=session){
   if(!['admin','editor'].includes(actor.role))fail(403,'Không có quyền.');
-  const write=!['/cms/head','/cms/read'].includes(route);
-  if(['/cms/purge','/cms/sync'].includes(route)&&actor.role!=='admin')fail(403,'Chỉ quản trị viên có quyền này.');
+  const write=!['/cms/head','/cms/read','/cms/banner-read'].includes(route);
+  if(['/cms/purge','/cms/sync','/cms/banner-read','/cms/banner-save'].includes(route)&&actor.role!=='admin')fail(403,'Chỉ quản trị viên có quyền này.');
   const data=await bodyJSON(req);if(!data||typeof data!=='object'||Array.isArray(data))fail(400,'Yêu cầu không hợp lệ.');
   const g=await connect(env,write?'write':'read'),h=await g.head();
   if(route==='/cms/head')return {head:h};
   if(data.expectedHead!==h)fail(409,'Website vừa thay đổi. Tải lại trước khi tiếp tục.');
+  if(route==='/cms/banner-read'||route==='/cms/banner-save')return bannerRequest(g,h,actor,route,data);
   if(route==='/cms/read'){
     const p=data.path;if(!['data/posts.json','data/trash.json','data/wp-sync-config.json','data/wp-sync-state.json'].includes(p)&&!validPath(p))fail(403,'Không được đọc tệp này.');
     if(validPath(p)){const posts=validatePosts(JSON.parse((await g.file('data/posts.json',h)).text));if(!posts.some(x=>x.path===p))fail(404,'Bài viết không tồn tại.');}

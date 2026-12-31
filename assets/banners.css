@@ -1,0 +1,19 @@
+
+.site-banner{position:relative;isolation:isolate;overflow:hidden;box-sizing:border-box;min-height:var(--banner-height,350px);background:#f5eee7!important;display:flex;flex-direction:column;justify-content:center}
+.site-banner.hero .hero-inner{min-height:var(--banner-height,350px)}
+.site-banner.heading{padding:clamp(18px,4vw,48px);margin-bottom:28px}
+.site-banner.story{align-self:stretch;min-height:var(--banner-height,350px)}
+.site-banner .story-body{position:relative;z-index:1;padding:24px}
+.banner-media{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.banner-layer{position:absolute;inset:0;opacity:0;transition:opacity .85s ease,transform .85s ease;transform:translateX(0)}
+.banner-layer.active{opacity:1}.banner-slide .banner-layer:not(.active){transform:translateX(12%)}
+.banner-media img{display:block;width:100%;height:100%;object-fit:cover;object-position:var(--banner-position,center) center}
+.banner-media.banner-collage{display:grid;grid-template-columns:repeat(var(--banner-cols,3),minmax(0,1fr));gap:2px}
+.banner-media.banner-collage .banner-layer{position:relative;inset:auto;opacity:1;min-width:0;min-height:0}
+.banner-media:after{content:"";position:absolute;inset:0;background:rgba(255,250,244,var(--banner-opacity,.55));pointer-events:none}
+.banner-controls{position:absolute;z-index:2;right:12px;bottom:10px;display:flex;align-items:center;gap:6px}
+.banner-controls button,.banner-controls span{font:600 12px Tahoma,Verdana,Arial,sans-serif;color:#171717;background:#fffdf8e8;border:1px solid #bcbab4;border-radius:3px;min-height:34px;padding:6px 10px;line-height:1.2}
+.banner-controls button{cursor:pointer}.banner-controls button:focus-visible{outline:3px solid #b72d22;outline-offset:2px}
+.site-banner h1,.site-banner h3{overflow-wrap:anywhere}
+@media(max-width:620px){.site-banner{min-height:min(var(--banner-height,350px),340px)}.site-banner.hero .hero-inner{min-height:auto;padding-bottom:58px}.site-banner.heading{padding-bottom:55px}.site-banner.story{min-height:220px}.banner-media:after{background:rgba(255,250,244,max(var(--banner-opacity,.55),.48))}.banner-media.banner-collage{grid-template-columns:repeat(min(var(--banner-cols,3),2),minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.banner-layer{transition:none!important}}

@@ -1,0 +1,14 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {bannerRequest,validateBanner,EMPTY_BANNERS} from './banners.mjs';
+import {cms} from './cms.mjs';
+const path='assets/banners/'+'a'.repeat(32)+'.webp';
+const image={path,title:'Kiến trúc',alt:'Mặt đứng'};
+const conf={mode:'static',height:350,opacity:60,interval:7,position:'center',transition:'fade',autoplay:true,fixedTitle:true,start:'',end:'',images:[image]};
+function fixture(){let cfg=structuredClone(EMPTY_BANNERS),head='a'.repeat(40),writes=0;
+const files=new Set();const g={head:async()=>head,file:async(p,h)=>{assert.equal(h,head);return p==='data/banners.json'?{text:JSON.stringify(cfg)}:files.has(p)?{text:'binary'}:null},api:async()=>({sha:'b'.repeat(40)}),commit:async(h,entries)=>{assert.equal(h,head);for(const x of entries){if(x.path==='data/banners.json')cfg=JSON.parse(x.content);else files.add(x.path)}head=String(++writes).padStart(40,'0');return head}};
+return {g,call:(route,data,role='admin')=>cms(new Request('https://test.invalid',{method:'POST',body:JSON.stringify({expectedHead:head,...data})}),{},{role},'/cms/'+route,async()=>g),count:()=>writes}}
+test('admin only and rejects unknown paths / invalid schedules',async()=>{const f=fixture();await assert.rejects(f.call('banner-read',{},'editor'),{status:403});await assert.rejects(f.call('banner-save',{page:'../',action:'reset'}),{status:400});assert.throws(()=>validateBanner({...conf,images:[{...image,path:'javascript:evil'}]}),{status:400});assert.throws(()=>validateBanner({...conf,start:'2027-01-02T12:00:00+07:00',end:'2027-01-01T12:00:00+07:00'}),{status:400});assert.equal(f.count(),0)});
+test('saves, replaces, restores and defaults without touching post files',async()=>{const f=fixture();const content=Buffer.from('RIFF1234WEBPVP8 ').toString('base64');const first=await f.call('banner-save',{page:'home',action:'save',config:conf,attachments:[{path,content}]});assert.deepEqual(first.config.pages.home,conf);assert.equal(first.config.library[0],path);
+const second=await f.call('banner-save',{page:'home',action:'save',config:{...conf,height:400},attachments:[]});assert.equal(second.config.previous.home.height,350);const restored=await f.call('banner-save',{page:'home',action:'restore'});assert.equal(restored.config.pages.home.height,350);const reset=await f.call('banner-save',{page:'home',action:'reset'});assert.equal(reset.config.pages.home,undefined);assert.equal(reset.config.previous.home.height,350)});
+test('invalid image and stale head do not write',async()=>{const f=fixture();await assert.rejects(f.call('banner-save',{page:'home',action:'save',config:conf,attachments:[{path,content:'AAAA'}]}),{status:400});await assert.rejects(f.call('banner-save',{expectedHead:'c'.repeat(40),page:'home',action:'reset'}),{status:409});assert.equal(f.count(),0)});
