@@ -1,5 +1,8 @@
 'use strict';
 (() => {
+  if(document.querySelector('article.body a[href$="#ltlskt-video"]')&&!window.LTLSKTYoutube&&!document.querySelector('script[data-ltlskt-youtube]')){
+    const script=document.createElement('script');script.dataset.ltlsktYoutube='1';script.src=new URL('youtube.js?v=1',document.currentScript.src).href;document.head.append(script);
+  }
   const albums=[...document.querySelectorAll('article.body .cms-album')];if(!albums.length)return;
   const dialog=document.createElement('dialog');dialog.className='cms-lightbox';dialog.setAttribute('aria-label','Xem ảnh album');
   const bar=document.createElement('nav'),prev=document.createElement('button'),next=document.createElement('button'),close=document.createElement('button'),image=document.createElement('img'),caption=document.createElement('p');

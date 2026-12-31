@@ -8,9 +8,12 @@ files=[p for p in root.glob('20[0-9][0-9]/**/index.html')]
 count=0
 for p in files:
     html=p.read_text(encoding='utf-8')
+    prefix='../' * (len(p.relative_to(root).parts)-1)
+    if '#ltlskt-video' in html and 'assets/youtube.js' not in html:
+        html=html.replace('</head>',f'<script defer src="{prefix}assets/youtube.js?v=1"></script></head>',1)
+        p.write_text(html,encoding='utf-8')
     if 'assets/site-theme.css?v=6' in html and 'kien-truc-muon-noi/' in html:
         continue
-    prefix='../' * (len(p.relative_to(root).parts)-1)
     html,n=re.subn(r'<div class="utility">[\s\S]*?</nav>',lambda m:headers['archive'].replace('__ROOT__',prefix),html,count=1)
     if n!=1:
         print('Unchanged nonstandard header:', p.relative_to(root))
