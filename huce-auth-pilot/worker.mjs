@@ -64,8 +64,18 @@ export async function verifyIdentity(token, env, getKey=googleKeys, now=Math.flo
 // Enrollment does not grant a role or write access. It is disabled once the allowlist exists.
 export async function checkSession(token,env,getKey=googleKeys,now=Math.floor(Date.now()/1000)) {
   if(env.AUTHORIZED_USERS_JSON) {
-    const {email,role,expires}=await verifyIdentity(token,env,getKey,now);
-    return {email,role,expires,publishingAvailable:false};
+    const identity=await verifyGoogle(token,env,getKey,now);
+    let allow;
+    try {allow=JSON.parse(env.AUTHORIZED_USERS_JSON);} catch {fail(503,'Danh sách phân quyền chưa hợp lệ.');}
+    if(!allow||typeof allow!=='object'||Array.isArray(allow)) fail(503,'Danh sách phân quyền chưa hợp lệ.');
+    const entry=Object.hasOwn(allow,identity.email)?allow[identity.email]:null;
+    // An explicitly pending editor may identify their Google subject, but has no privileges.
+    // verifyIdentity continues to reject this record until the administrator pins the subject.
+    if(entry?.role==='editor'&&entry.sub===null)
+      return {...identity,enrollmentOnly:true,enrollmentRole:'editor',publishingAvailable:false};
+    if(!entry||!['admin','editor'].includes(entry.role)||entry.sub!==identity.sub)
+      fail(403,'Tài khoản chưa được cấp quyền quản trị.');
+    return {email:identity.email,role:entry.role,expires:identity.expires,publishingAvailable:false};
   }
   if(!env.PILOT_ENROLL_EMAIL) fail(503,'Cần cấu hình email khởi tạo trong Cloudflare.');
   if(typeof env.PILOT_ENROLL_EMAIL!=='string') fail(503,'Biến PILOT_ENROLL_EMAIL không phải chuỗi văn bản (ENROLL_CONFIG).','ENROLL_CONFIG');
@@ -78,7 +88,7 @@ export default {
     const origin=req.headers.get('Origin');
     const headers={'Cache-Control':'no-store','Content-Type':'application/json; charset=utf-8','X-Content-Type-Options':'nosniff','Vary':'Origin'};
     const respond=(status,data)=>new Response(JSON.stringify(data),{status,headers});
-    if(new URL(req.url).pathname==='/health'&&req.method==='GET') return respond(200,{service:'huce-auth-pilot',version:'6',publishingAvailable:false});
+    if(new URL(req.url).pathname==='/health'&&req.method==='GET') return respond(200,{service:'huce-auth-pilot',version:'7',publishingAvailable:false});
     if(!env.SITE_ORIGIN||origin!==env.SITE_ORIGIN) return respond(403,{error:'Nguồn truy cập không được phép.'});
     Object.assign(headers,{'Access-Control-Allow-Origin':origin,'Access-Control-Allow-Methods':'POST, OPTIONS','Access-Control-Allow-Headers':'Authorization, Content-Type'});
     const route=new URL(req.url).pathname;
