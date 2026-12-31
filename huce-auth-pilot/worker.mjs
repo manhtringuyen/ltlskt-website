@@ -21,8 +21,8 @@ async function googleKeys(kid) {
   }
   return cache.keys.find(k=>k.kid===kid && k.kty==='RSA' && (!k.alg||k.alg==='RS256') && (!k.use||k.use==='sig'));
 }
-export async function verifyIdentity(token, env, getKey=googleKeys, now=Math.floor(Date.now()/1000)) {
-  if (!env.GOOGLE_CLIENT_ID || !env.AUTHORIZED_USERS_JSON) fail(503,'Xác thực chưa được cấu hình.');
+export async function verifyGoogle(token, env, getKey=googleKeys, now=Math.floor(Date.now()/1000)) {
+  if (!env.GOOGLE_CLIENT_ID) fail(503,'Xác thực chưa được cấu hình.');
   if(typeof token!=='string'||token.length>8000) fail(401,'Mã đăng nhập không hợp lệ.');
   const parts=token.split('.');
   if(parts.length!==3) fail(401,'Mã đăng nhập không hợp lệ.');
@@ -41,14 +41,30 @@ export async function verifyIdentity(token, env, getKey=googleKeys, now=Math.flo
     typeof p.sub!=='string'||!p.sub) fail(401,'Phiên Google không hợp lệ hoặc đã hết hạn.');
   if(p.email_verified!==true||p.hd!==DOMAIN||typeof p.email!=='string'||
     !/^[^@\s]+@huce\.edu\.vn$/i.test(p.email)) fail(403,'Chỉ tài khoản Google Workspace HUCE đã xác minh.');
+  return {email:p.email.toLowerCase(),sub:p.sub,expires:p.exp};
+}
+export async function verifyIdentity(token, env, getKey=googleKeys, now=Math.floor(Date.now()/1000)) {
+  if (!env.AUTHORIZED_USERS_JSON) fail(503,'Xác thực chưa được cấu hình.');
+  const identity=await verifyGoogle(token,env,getKey,now);
   let allow;
   try {allow=JSON.parse(env.AUTHORIZED_USERS_JSON);} catch {fail(503,'Danh sách phân quyền chưa hợp lệ.');}
-  const email=p.email.toLowerCase();
+  const {email,sub,expires}=identity;
   if(!allow||typeof allow!=='object'||Array.isArray(allow)) fail(503,'Danh sách phân quyền chưa hợp lệ.');
   const entry=Object.hasOwn(allow,email)?allow[email]:null;
   // Pin Google's immutable subject as well as the verified email to protect against reassignments.
-  if(!entry||!['admin','editor'].includes(entry.role)||entry.sub!==p.sub) fail(403,'Tài khoản chưa được cấp quyền quản trị.');
-  return {email,role:entry.role,sub:p.sub,expires:p.exp};
+  if(!entry||!['admin','editor'].includes(entry.role)||entry.sub!==sub) fail(403,'Tài khoản chưa được cấp quyền quản trị.');
+  return {email,role:entry.role,sub,expires};
+}
+// Enrollment does not grant a role or write access. It is disabled once the allowlist exists.
+export async function checkSession(token,env,getKey=googleKeys,now=Math.floor(Date.now()/1000)) {
+  if(env.AUTHORIZED_USERS_JSON) {
+    const {email,role,expires}=await verifyIdentity(token,env,getKey,now);
+    return {email,role,expires,publishingAvailable:false};
+  }
+  if(!env.PILOT_ENROLL_EMAIL) fail(503,'Cần cấu hình email khởi tạo trong Cloudflare.');
+  const {email,sub,expires}=await verifyGoogle(token,env,getKey,now);
+  if(email!==env.PILOT_ENROLL_EMAIL.trim().toLowerCase()) fail(403,'Tài khoản không được phép khởi tạo.');
+  return {email,sub,expires,enrollmentOnly:true,publishingAvailable:false};
 }
 export default {
   async fetch(req,env) {
@@ -63,8 +79,7 @@ export default {
     try {
       const auth=req.headers.get('Authorization')||'';
       if(!auth.startsWith('Bearer ')) fail(401,'Hãy đăng nhập Google.');
-      const {email,role,expires}=await verifyIdentity(auth.slice(7),env);
-      return respond(200,{email,role,expires,publishingAvailable:false});
+      return respond(200,await checkSession(auth.slice(7),env));
     } catch(e) {
       return respond(e.status||503,{error:e.status?e.message:'Không thể xác minh danh tính lúc này.'});
     }
