@@ -106,3 +106,14 @@ body.article-context .section-tabs a[aria-current="page"]{color:var(--tone);bord
  body.article-context .section-tabs a{white-space:nowrap}
  body.article-context .layout .body{padding:16px 0}
 }
+
+/* Consistent typography for every public banner, including changing slide titles. */
+.portal .hero .hero-copy,
+.portal .hero .hero-copy *,
+.portal .pagehead .wrap,
+.portal .pagehead .wrap *{
+  font-weight:700!important;
+  text-transform:uppercase;
+  color:#000!important;
+}
+.portal .hero h1,.portal .pagehead h1{overflow-wrap:anywhere}

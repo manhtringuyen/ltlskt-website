@@ -17,3 +17,6 @@
 #banner-preview-frame.mobile #banner-preview:not(.site-banner){min-height:76px}
 #banner-preview-frame.mobile #banner-preview.site-banner{min-height:min(var(--banner-height,400px),340px)}
 #banner-preview-frame.mobile #banner-preview.compact.site-banner{min-height:min(var(--banner-height,150px),270px)}
+
+/* Preview the same title typography as published banners. */
+#banner-preview h1,#banner-preview h2,#banner-preview h3,#banner-preview h1 *,#banner-preview h2 *,#banner-preview h3 *{font-weight:700!important;text-transform:uppercase;color:#000!important;overflow-wrap:anywhere}
