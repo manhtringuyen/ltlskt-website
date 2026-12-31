@@ -331,11 +331,8 @@ const TEXT_BLOCK=new Set(['p','div','h2','h3','h4','li','blockquote','td','th'])
   for(const e of Object.values(els))e.addEventListener('input',markDirty);ed.addEventListener('input',()=>{markDirty();storeSelection();renderFiles();refreshContext()});ed.addEventListener('keyup',storeSelection);ed.addEventListener('mouseup',storeSelection);ed.addEventListener('blur',storeSelection);
   ed.addEventListener('paste',e=>{try{pasteContent(e)}catch(err){display('publish-status',err.message,'error')}});ed.addEventListener('drop',e=>{e.preventDefault();if(e.dataTransfer.files.length)addFiles(e.dataTransfer.files);else insertNode(document.createTextNode(e.dataTransfer.getData('text/plain')))});
   document.querySelectorAll('[data-command]').forEach(b=>{b.addEventListener('mousedown',e=>e.preventDefault());b.addEventListener('click',()=>{restoreSelection();document.execCommand(b.dataset.command,false,b.dataset.value||null);storeSelection();markDirty()})});
-  $('paragraph-style').onchange=()=>{
-    const tag=$('paragraph-style').value;$('paragraph-style').value='';if(!['p','h2','h3','h4'].includes(tag))return;
+  function setParagraph(tag){
     restoreSelection();
-    // Native list toggles preserve selected list item text and leave unselected siblings intact.
-    // Repeat for nested lists; stop if the browser cannot change the active list.
     for(let n=0;n<8;n++){
       const sel=window.getSelection();let anchor=sel?.anchorNode;if(anchor?.nodeType===3)anchor=anchor.parentElement;
       const li=anchor?.closest?.('li'),list=li?.parentElement;
@@ -345,10 +342,21 @@ const TEXT_BLOCK=new Set(['p','div','h2','h3','h4','li','blockquote','td','th'])
       const next=window.getSelection()?.anchorNode;const nextEl=next?.nodeType===3?next.parentElement:next;
       if(nextEl?.closest?.('li')===li)break;
     }
-    document.execCommand('formatBlock',false,tag);
-    storeSelection();markDirty();refreshContext();
+    document.execCommand('formatBlock',false,tag);storeSelection();markDirty();refreshContext();
+  }
+  $('paragraph-style').onchange=()=>{
+    const tag=$('paragraph-style').value;$('paragraph-style').value='';if(['p','h2','h3','h4'].includes(tag))setParagraph(tag);
   };
-  document.querySelectorAll('[data-text-align]').forEach(b=>{b.onmousedown=e=>e.preventDefault();b.onclick=()=>{restoreSelection();const command={left:'justifyLeft',center:'justifyCenter',right:'justifyRight',justify:'justifyFull'}[b.dataset.textAlign];document.execCommand(command,false,null);for(const el of ed.querySelectorAll('p,div,h2,h3,h4,li,blockquote,td,th')){if(el.hasAttribute('align')||el.style.textAlign){applySafeFormatting(el,el,el.tagName.toLowerCase());el.removeAttribute('align');el.style.removeProperty('text-align')}}storeSelection();markDirty()}});
+  $('list-style').onchange=()=>{
+    const action=$('list-style').value;$('list-style').value='';
+    if(action==='remove'){setParagraph('p');return}
+    if(!['insertUnorderedList','insertOrderedList'].includes(action))return;
+    restoreSelection();document.execCommand(action,false,null);storeSelection();markDirty();refreshContext();
+  };
+  document.querySelectorAll('[data-text-align]').forEach(b=>{
+    b.onmousedown=e=>e.preventDefault();
+    b.onclick=()=>{if(!connected()||busy)return;restoreSelection();const count=window.alignEditorSelection(ed,window.getSelection(),b.dataset.textAlign);if(count){storeSelection();markDirty();refreshContext();document.querySelectorAll('[data-text-align]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))}};
+  });
   $('text-color').onchange=()=>{const color=$('text-color').value;$('text-color').value='';if(!TEXT_COLORS[color])return;restoreSelection();document.execCommand('styleWithCSS',false,false);document.execCommand('foreColor',false,color);storeSelection();markDirty()};
   $('insert-link').addEventListener('mousedown',e=>e.preventDefault());$('insert-link').addEventListener('click',()=>{storeSelection();$('link-text').value=window.getSelection()?.toString()||'';$('link-url').value='';display('link-status','');$('link-dialog').showModal()});$('cancel-link').onclick=()=>$('link-dialog').close();$('apply-link').onclick=()=>{const raw=$('link-url').value.trim();if(!/^(https:\/\/|mailto:)/i.test(raw)||!validLink(raw,SITE.href)){display('link-status','Nhập địa chỉ HTTPS hoặc mailto hợp lệ.','error');return}const a=document.createElement('a');a.href=raw;a.target='_blank';a.rel='noopener noreferrer';a.textContent=$('link-text').value.trim()||raw;$('link-dialog').close();insertNode(a)};
   $('attach').onmousedown=e=>e.preventDefault();$('attach').onclick=()=>{storeSelection();$('file-input').click()};$('file-input').onchange=()=>{addFiles([...$('file-input').files]);$('file-input').value=''};

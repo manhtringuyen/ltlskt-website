@@ -46,3 +46,9 @@ footer .department-contact{margin:8px 0 0}footer .department-contact a{text-deco
 .cms-color-navy{color:#183153}
 .cms-color-purple{color:#6e3c96}
 .cms-color-brown{color:#754c24}
+
+/* Explicit paragraph formatting wins over table defaults and editor styles. */
+#editor .cms-text-left,.preview-content .cms-text-left,.body .cms-text-left{text-align:left!important}
+#editor .cms-text-center,.preview-content .cms-text-center,.body .cms-text-center{text-align:center!important}
+#editor .cms-text-right,.preview-content .cms-text-right,.body .cms-text-right{text-align:right!important}
+#editor .cms-text-justify,.preview-content .cms-text-justify,.body .cms-text-justify{text-align:justify!important}

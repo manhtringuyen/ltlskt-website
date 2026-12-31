@@ -21,3 +21,18 @@
 .album-item{display:grid;grid-template-columns:110px minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.album-item>img{width:110px;height:84px;object-fit:contain;background:#eee}.album-item label{font-size:12px;margin:3px 0}.album-item input{padding:7px;font-size:13px}.album-item-actions{display:grid;grid-template-columns:repeat(2,auto);gap:5px}.album-item-actions button{padding:7px;font-size:12px}
 #album-items{max-height:48vh;overflow-y:auto}#apply-album,#apply-table,#apply-merge{margin-top:12px}
 @media(max-width:560px){.album-item{grid-template-columns:76px minmax(0,1fr);gap:8px}.album-item>img{width:76px;height:70px}.album-item-actions{grid-column:1/-1;display:flex;justify-content:flex-end}.album-actions{flex-wrap:wrap}}
+
+/* Compact primary editing row: native dropdowns, accessible labels, horizontal scroll on phones. */
+.editor-toolbar{align-items:center;flex-wrap:nowrap;gap:3px;padding:5px 7px;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;overscroll-behavior-x:contain;max-width:100%}
+.editor-toolbar button,.editor-toolbar .toolbar-select{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;box-sizing:border-box;min-width:30px;height:32px;margin:0;padding:0 5px;border:1px solid transparent;border-radius:3px;line-height:1;background:transparent;color:var(--ink);font-size:15px}
+.editor-toolbar button:hover,.editor-toolbar .toolbar-select:hover,.editor-toolbar .toolbar-select:focus-within{border-color:var(--line);background:#fff}
+.editor-toolbar button:focus-visible,.editor-toolbar .toolbar-select:focus-within{outline:2px solid var(--accent);outline-offset:-2px}
+.editor-toolbar .toolbar-select{position:relative;gap:2px;min-width:40px;cursor:pointer}
+.editor-toolbar .toolbar-select select{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;padding:0;cursor:pointer;appearance:none}
+.editor-toolbar .toolbar-separator{height:19px;flex:0 0 1px;background:var(--line);margin:0 2px}
+.editor-toolbar .color-underline{stroke:var(--accent);stroke-width:2.8}
+.editor-toolbar svg{display:block;flex-shrink:0}
+.editing-area{min-width:0;max-width:100%}.compose{min-width:0}
+@media(max-width:620px){.editor-toolbar{gap:2px;padding:5px;}.editor-toolbar button,.editor-toolbar .toolbar-select{height:36px;min-width:34px}.editor-toolbar .toolbar-select{min-width:42px}}
+
+.editor-toolbar button[aria-pressed=true]{background:#e4ded3;border-color:var(--line);color:var(--accent)}
