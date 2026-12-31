@@ -2,7 +2,9 @@
 // Public configuration only. OAuth client configured; set Worker endpoint after deployment.
 const CLIENT_ID = '48331430087-ulnapltam1jp8k7s39tjcnje18pib0v1.apps.googleusercontent.com';
 const WORKER_ENDPOINT = 'https://ltlskt-huce-auth-pilot.trinm-26a.workers.dev/session';
-window.addEventListener('load', () => {
+if(new URLSearchParams(location.search).get('enroll')!=='1'){
+  location.replace(new URL('../admin/',location.href));
+}else window.addEventListener('load', () => {
   const status=document.getElementById('status');
   if(!/^[0-9]+-[a-z0-9_-]+\.apps\.googleusercontent\.com$/i.test(CLIENT_ID)||
      !/^https:\/\/[a-z0-9.-]+\/session$/.test(WORKER_ENDPOINT)) {
@@ -29,7 +31,7 @@ window.addEventListener('load', () => {
         document.getElementById('copy-config').onclick=async()=>{try{await navigator.clipboard.writeText(config);document.getElementById('copy-config').textContent='Đã sao chép';}catch{document.getElementById('role-config').select();}};
         return;
       }
-      status.textContent='Đã xác minh: '+data.email+' · '+(data.role==='admin'?'Quản trị viên':'Biên tập viên')+'\nChưa bật chức năng xuất bản.';
+      status.textContent='Đã xác minh: '+data.email+' · '+(data.role==='admin'?'Quản trị viên':'Biên tập viên')+(data.publishingAvailable?'\nTài khoản đã có quyền sử dụng trang quản trị. Hãy chọn Vào trang quản trị.':'\nDịch vụ xuất bản hiện chưa khả dụng. Hãy liên hệ quản trị viên.');
       if(data.role==='admin'){
         const checker=document.getElementById('github-check');
         checker.textContent='Đang kiểm tra GitHub App…';
@@ -37,7 +39,7 @@ window.addEventListener('load', () => {
           const checked=await fetch(WORKER_ENDPOINT.replace(/\/session$/,'/github-check'),{method:'POST',headers:{Authorization:'Bearer '+result.credential},credentials:'omit',cache:'no-store',redirect:'error'});
           const info=await checked.json();
           if(!checked.ok)throw new Error(info.error||'Không kết nối được GitHub.');
-          checker.textContent='Kết nối GitHub thành công: '+info.repository+' · nhánh '+info.branch+' · quyền Contents đã được xác nhận. Chưa thử ghi bài.';
+          checker.textContent='Kết nối GitHub thành công: '+info.repository+' · nhánh '+info.branch+' · quyền Contents đã được xác nhận.';
         } catch(err){checker.textContent='Kiểm tra GitHub: '+err.message;}
       }
     }catch(e){status.textContent=e.message;}
