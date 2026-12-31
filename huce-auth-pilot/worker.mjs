@@ -78,7 +78,7 @@ export default {
     const origin=req.headers.get('Origin');
     const headers={'Cache-Control':'no-store','Content-Type':'application/json; charset=utf-8','X-Content-Type-Options':'nosniff','Vary':'Origin'};
     const respond=(status,data)=>new Response(JSON.stringify(data),{status,headers});
-    if(new URL(req.url).pathname==='/health'&&req.method==='GET') return respond(200,{service:'huce-auth-pilot',version:'5',publishingAvailable:false});
+    if(new URL(req.url).pathname==='/health'&&req.method==='GET') return respond(200,{service:'huce-auth-pilot',version:'6',publishingAvailable:false});
     if(!env.SITE_ORIGIN||origin!==env.SITE_ORIGIN) return respond(403,{error:'Nguồn truy cập không được phép.'});
     Object.assign(headers,{'Access-Control-Allow-Origin':origin,'Access-Control-Allow-Methods':'POST, OPTIONS','Access-Control-Allow-Headers':'Authorization, Content-Type'});
     const route=new URL(req.url).pathname;
