@@ -61,6 +61,7 @@ jobs:
           echo "deploy=true" >> "$GITHUB_OUTPUT"
           mkdir -p /tmp/ltlskt-site
           git archive HEAD | tar -x -C /tmp/ltlskt-site
+          python3 scripts/apply_site_theme.py /tmp/ltlskt-site
           rm -rf /tmp/ltlskt-site/.github /tmp/ltlskt-site/scripts
       - name: Upload website
         if: steps.prepare.outputs.deploy == 'true'
