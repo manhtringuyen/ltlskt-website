@@ -3,7 +3,7 @@
   "pages": {
     "home": {
       "mode": "slideshow",
-      "height": 400,
+      "height": 300,
       "opacity": 70,
       "interval": 7,
       "position": "center",
@@ -80,7 +80,7 @@
     },
     "dao-tao": {
       "mode": "slideshow",
-      "height": 350,
+      "height": 170,
       "opacity": 60,
       "interval": 5,
       "position": "center",
@@ -109,7 +109,7 @@
     },
     "nghien-cuu": {
       "mode": "slideshow",
-      "height": 350,
+      "height": 170,
       "opacity": 60,
       "interval": 7,
       "position": "center",
@@ -138,7 +138,7 @@
     },
     "giao-trinh": {
       "mode": "slideshow",
-      "height": 350,
+      "height": 170,
       "opacity": 60,
       "interval": 7,
       "position": "center",

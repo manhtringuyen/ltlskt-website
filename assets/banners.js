@@ -16,7 +16,7 @@
     const media=document.createElement('div');media.className='banner-media'+(c.mode==='collage'?' banner-collage':c.transition==='slide'?' banner-slide':'');
     const images=c.images.slice(0,c.mode==='static'?1:12);
     media.style.setProperty('--banner-cols',Math.min(4,images.length));
-    const layers=images.map(item=>{const layer=document.createElement('div');layer.className='banner-layer';const im=document.createElement('img');im.src=resolve(item.path);im.alt=item.alt||'';im.decoding='async';layer.append(im);media.append(layer);return layer});
+    const layers=images.map(item=>{const layer=document.createElement('div');layer.className='banner-layer';const im=document.createElement('img');im.src=resolve(item.path);im.alt=/^[\w-]*\d{5,}[\w-]*$/.test(item.alt||'')?item.title||'':item.alt||'';im.decoding='async';layer.append(im);media.append(layer);return layer});
     el.prepend(media);let index=0,timer=null,playing=false,controls=null,number=null,pause=null;
     function show(i){index=(i+layers.length)%layers.length;layers.forEach((n,j)=>{n.classList.toggle('active',c.mode==='collage'||j===index);n.setAttribute('aria-hidden',String(c.mode!=='collage'&&j!==index))});if(number)number.textContent=(index+1)+' / '+layers.length;if(c.mode!=='collage'&&!c.fixedTitle&&title&&images[index].title)title.textContent=images[index].title;else restore()}
     function stop(){clearInterval(timer);timer=null;playing=false;if(pause){pause.textContent='▶';pause.setAttribute('aria-label','Phát trình chiếu')}}
