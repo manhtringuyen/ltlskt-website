@@ -1,6 +1,6 @@
 'use strict';
-// Public configuration only. Replace both placeholders after infrastructure setup.
-const CLIENT_ID = '';
+// Public configuration only. OAuth client configured; set Worker endpoint after deployment.
+const CLIENT_ID = '48331430087-ulnapltam1jp8k7s39tjcnje18pib0v1.apps.googleusercontent.com';
 const WORKER_ENDPOINT = '';
 window.addEventListener('load', () => {
   const status=document.getElementById('status');
