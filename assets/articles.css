@@ -52,3 +52,5 @@ footer .department-contact{margin:8px 0 0}footer .department-contact a{text-deco
 #editor .cms-text-center,.preview-content .cms-text-center,.body .cms-text-center{text-align:center!important}
 #editor .cms-text-right,.preview-content .cms-text-right,.body .cms-text-right{text-align:right!important}
 #editor .cms-text-justify,.preview-content .cms-text-justify,.body .cms-text-justify{text-align:justify!important}
+
+html,body,body *{font-family:Tahoma,Verdana,Arial,sans-serif!important}

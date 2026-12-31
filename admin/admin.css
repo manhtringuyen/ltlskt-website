@@ -36,3 +36,5 @@
 @media(max-width:620px){.editor-toolbar{gap:2px;padding:5px;}.editor-toolbar button,.editor-toolbar .toolbar-select{height:36px;min-width:34px}.editor-toolbar .toolbar-select{min-width:42px}}
 
 .editor-toolbar button[aria-pressed=true]{background:#e4ded3;border-color:var(--line);color:var(--accent)}
+
+html,body,body *{font-family:Tahoma,Verdana,Arial,sans-serif!important}
