@@ -13,7 +13,8 @@ async function googleKeys(kid) {
   const now = Date.now();
   if (cache.expires <= now) {
     let r,data;
-    try {r=await fetch(GOOGLE_KEYS, {redirect:'error'});} catch {fail(503,'Worker không kết nối được máy chủ khóa công khai Google (JWKS_FETCH).','JWKS_FETCH');}
+    try {r=await fetch(GOOGLE_KEYS, {redirect:'manual'});} catch {fail(503,'Worker không kết nối được máy chủ khóa công khai Google (JWKS_FETCH).','JWKS_FETCH');}
+    // The Worker compatibility date predates redirect:error support. Manual mode never follows redirects.
     if (!r.ok) fail(503,'Máy chủ khóa Google trả lỗi HTTP '+r.status+' (JWKS_HTTP).','JWKS_HTTP');
     try {data=await r.json();} catch {fail(503,'Phản hồi khóa Google không phải JSON hợp lệ (JWKS_JSON).','JWKS_JSON');}
     if (!Array.isArray(data?.keys)) fail(503,'Phản hồi Google không chứa danh sách khóa (JWKS_FORMAT).','JWKS_FORMAT');
@@ -76,7 +77,7 @@ export default {
     const origin=req.headers.get('Origin');
     const headers={'Cache-Control':'no-store','Content-Type':'application/json; charset=utf-8','X-Content-Type-Options':'nosniff','Vary':'Origin'};
     const respond=(status,data)=>new Response(JSON.stringify(data),{status,headers});
-    if(new URL(req.url).pathname==='/health'&&req.method==='GET') return respond(200,{service:'huce-auth-pilot',version:'3',publishingAvailable:false});
+    if(new URL(req.url).pathname==='/health'&&req.method==='GET') return respond(200,{service:'huce-auth-pilot',version:'4',publishingAvailable:false});
     if(!env.SITE_ORIGIN||origin!==env.SITE_ORIGIN) return respond(403,{error:'Nguồn truy cập không được phép.'});
     Object.assign(headers,{'Access-Control-Allow-Origin':origin,'Access-Control-Allow-Methods':'POST, OPTIONS','Access-Control-Allow-Headers':'Authorization, Content-Type'});
     if(new URL(req.url).pathname!=='/session') return respond(404,{error:'Không tìm thấy.'});
