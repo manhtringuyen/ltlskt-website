@@ -1,3 +1,4 @@
+import {checkGitHub} from './github.mjs';
 // Pilot only: identity and role verification. No GitHub write endpoint.
 const GOOGLE_KEYS = 'https://www.googleapis.com/oauth2/v3/certs';
 const DOMAIN = 'huce.edu.vn';
@@ -77,15 +78,21 @@ export default {
     const origin=req.headers.get('Origin');
     const headers={'Cache-Control':'no-store','Content-Type':'application/json; charset=utf-8','X-Content-Type-Options':'nosniff','Vary':'Origin'};
     const respond=(status,data)=>new Response(JSON.stringify(data),{status,headers});
-    if(new URL(req.url).pathname==='/health'&&req.method==='GET') return respond(200,{service:'huce-auth-pilot',version:'4',publishingAvailable:false});
+    if(new URL(req.url).pathname==='/health'&&req.method==='GET') return respond(200,{service:'huce-auth-pilot',version:'5',publishingAvailable:false});
     if(!env.SITE_ORIGIN||origin!==env.SITE_ORIGIN) return respond(403,{error:'Nguồn truy cập không được phép.'});
     Object.assign(headers,{'Access-Control-Allow-Origin':origin,'Access-Control-Allow-Methods':'POST, OPTIONS','Access-Control-Allow-Headers':'Authorization, Content-Type'});
-    if(new URL(req.url).pathname!=='/session') return respond(404,{error:'Không tìm thấy.'});
+    const route=new URL(req.url).pathname;
+    if(!['/session','/github-check'].includes(route)) return respond(404,{error:'Không tìm thấy.'});
     if(req.method==='OPTIONS') return new Response(null,{status:204,headers});
     if(req.method!=='POST') return respond(405,{error:'Phương thức không hợp lệ.'});
     try {
       const auth=req.headers.get('Authorization')||'';
       if(!auth.startsWith('Bearer ')) fail(401,'Hãy đăng nhập Google.');
+      if(route==='/github-check') {
+        const actor=await verifyIdentity(auth.slice(7),env);
+        if(actor.role!=='admin') fail(403,'Chỉ quản trị viên kiểm tra kết nối GitHub.');
+        return respond(200,await checkGitHub(env));
+      }
       return respond(200,await checkSession(auth.slice(7),env));
     } catch(e) {
       return respond(e.status||503,{error:e.status?e.message:'Lỗi nội bộ Worker (INTERNAL).',...(e.code?{code:e.code}:{})});
