@@ -18,3 +18,14 @@ test('editor trash, restore original, admin purge with tombstone',async()=>{cons
 test('permissions, stale head and path validation before writes',async()=>{const f=fixture();await assert.rejects(f.call('head',{},'visitor'),{status:403});await assert.rejects(f.call('sync',{enabled:false}),{status:403});await assert.rejects(f.call('trash',{path:sample.path,expectedHead:'b'.repeat(40)}),{status:409});await assert.rejects(f.call('trash',{path:'../index.html'}),{status:400});assert.equal(f.writes(),0)});
 test('editor publication and escaped title on actual lists',async()=>{const f=fixture(),r=await f.call('publish',{post:{title:'Bài <thử>',date:'2026-12-31',category:'Thông báo'},nodes:[{tag:'p',children:['<script>']}],attachments:[]});assert.equal(r.posts.length,original.length+1);assert.match(f.files.get(r.post.path).text,/&lt;script&gt;/);assert.match(f.files.get('index.html').text,/Bài &lt;thử&gt;/);const s=await f.call('publish',{path:r.post.path,post:{...r.post,title:'Bài sửa'},nodes:['Nội dung sửa'],attachments:[]});assert.equal(s.post.path,r.post.path);assert.equal(s.posts.length,r.posts.length)});
 test('reject unsafe body and iframe',()=>{assert.throws(()=>renderBody([{tag:'script',children:['bad']}],sample.path),{status:400});assert.throws(()=>renderBody([{tag:'a',attrs:{href:'javascript:alert(1)'},children:['bad']}],sample.path),{status:400});assert.throws(()=>renderBody([{tag:'iframe',attrs:{src:'https://example.org/x.pdf'},children:[]}],sample.path),{status:400})});
+
+
+test('table and album formatting survives trusted renderer, without arbitrary classes',()=>{
+ const path=sample.path, node=(tag,attrs={},children=[])=>({tag,attrs,children});
+ const table=node('div',{class:'cms-table-wrap malicious'},[node('table',{class:'cms-table'},[node('tbody',{},[node('tr',{},[node('th',{colspan:'2',class:'cms-align-center cms-w-50 bad'},['Tiêu đề'])])])])]);
+ const album=node('div',{class:'cms-album cms-feature cms-cols-3 malicious'},[node('figure',{},[node('a',{href:'https://manhtringuyen.github.io/ltlskt-website/assets/uploads/0123456789abcdef-test.webp'},[node('img',{src:'https://manhtringuyen.github.io/ltlskt-website/assets/uploads/0123456789abcdef-thumb.webp',alt:'Ảnh'},[])]),node('figcaption',{},[node('span',{class:'cms-caption'},['Chú thích']),node('small',{class:'cms-credit'},['Nguồn'])])])]);
+ const result=renderBody([table,album],path);
+ for(const part of ['cms-table-wrap','cms-table','cms-align-center cms-w-50','colspan="2"','cms-album cms-feature cms-cols-3','cms-credit','cms-caption','loading="lazy"','test.webp','thumb.webp'])assert.ok(result.includes(part),part);
+ assert.ok(!result.includes('malicious'));assert.ok(!result.includes(' bad'));
+ assert.throws(()=>renderBody([node('div',{class:'cms-album'},[node('a',{href:'javascript:alert(1)'},['bad'])])],path),{status:400});
+});
