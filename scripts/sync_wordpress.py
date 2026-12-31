@@ -132,8 +132,23 @@ def sanitize(w, path, root, source_map, staged, fetch=download):
     def localize(u):
         media=media_url(u)
         if not media: return None
-        if media not in cache: cache[media]=fetch(media,root,staged)
-        return rel+cache[media]
+        if media not in cache:
+            try:
+                cache[media]=fetch(media,root,staged)
+            except requests.HTTPError as exc:
+                # A verified legacy WordPress image URL returns 404. Try the canonical
+                # media hostname, and mark the image unavailable only if it is gone there too.
+                legacy_missing=(w.get("id")==1124 and media=="https://ltlskt.wordpress.com/wp-content/uploads/2013/09/4.jpg")
+                if not legacy_missing or exc.response is None or exc.response.status_code not in (404,410):
+                    raise
+                try:
+                    cache[media]=fetch("https://ltlskt.files.wordpress.com/2013/09/4.jpg",root,staged)
+                except requests.HTTPError as fallback:
+                    if fallback.response is None or fallback.response.status_code not in (404,410):
+                        raise
+                    cache[media]=None
+                    print("ID 1124: legacy image unavailable at both WordPress URLs; preserving article.",file=sys.stderr)
+        return rel+cache[media] if cache[media] else None
     for e in list(body.iterdescendants()):
         if body not in e.iterancestors(): continue
         if not isinstance(e.tag,str): e.drop_tree(); continue
@@ -170,6 +185,10 @@ def sanitize(w, path, root, source_map, staged, fetch=download):
             u=url_safe(attrs.get("src"),base)
             if not u:e.drop_tree();continue
             local=localize(u)
+            if not local and w.get("id")==1124 and media_url(u)=="https://ltlskt.wordpress.com/wp-content/uploads/2013/09/4.jpg" and media_url(u) in cache and cache[media_url(u)] is None:
+                e.tag="span"
+                e.text="[Ảnh gốc không còn truy cập được từ WordPress"+(": "+attrs["alt"] if attrs.get("alt") else "")+"]"
+                continue
             if not local and urlsplit(u).hostname in SOURCE_HOSTS: raise ValueError("Unrecognized WordPress image")
             if not local and urlsplit(u).scheme!="https":e.drop_tree();continue
             e.set("src",local or u);e.set("alt",attrs.get("alt",""));e.set("loading","lazy")
