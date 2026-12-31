@@ -24,3 +24,7 @@ for p in files:
     p.write_text(html,encoding='utf-8')
     count+=1
 print(f'Themed {count} legacy articles; {len(files)} total archive pages.')
+
+# Build the public index from explicit article classification links.
+import runpy
+runpy.run_path(str(Path(__file__).with_name('apply_route_index.py')),run_name='__main__')

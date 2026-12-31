@@ -54,3 +54,6 @@ footer .department-contact{margin:8px 0 0}footer .department-contact a{text-deco
 #editor .cms-text-justify,.preview-content .cms-text-justify,.body .cms-text-justify{text-align:justify!important}
 
 html,body,body *{font-family:Tahoma,Verdana,Arial,sans-serif!important}
+
+/* Explicit navigation metadata is reflected by the site's section tabs. */
+article.body a[href$="#ltlskt-routing"]{display:none!important}

@@ -38,3 +38,6 @@
 .editor-toolbar button[aria-pressed=true]{background:#e4ded3;border-color:var(--line);color:var(--accent)}
 
 html,body,body *{font-family:Tahoma,Verdana,Arial,sans-serif!important}
+
+/* Alignment is applied per paragraph by the editor, not only on publish. */
+#editor .cms-text-left{text-align:left!important}#editor .cms-text-center{text-align:center!important}#editor .cms-text-right{text-align:right!important}#editor .cms-text-justify{text-align:justify!important}
