@@ -1,4 +1,5 @@
 import {checkGitHub} from './github.mjs';
+import {cms,CMS_ROUTES} from './cms.mjs';
 // Pilot only: identity and role verification. No GitHub write endpoint.
 const GOOGLE_KEYS = 'https://www.googleapis.com/oauth2/v3/certs';
 const DOMAIN = 'huce.edu.vn';
@@ -75,7 +76,7 @@ export async function checkSession(token,env,getKey=googleKeys,now=Math.floor(Da
       return {...identity,enrollmentOnly:true,enrollmentRole:'editor',publishingAvailable:false};
     if(!entry||!['admin','editor'].includes(entry.role)||entry.sub!==identity.sub)
       fail(403,'Tài khoản chưa được cấp quyền quản trị.');
-    return {email:identity.email,role:entry.role,expires:identity.expires,publishingAvailable:false};
+    return {email:identity.email,role:entry.role,expires:identity.expires,publishingAvailable:true};
   }
   if(!env.PILOT_ENROLL_EMAIL) fail(503,'Cần cấu hình email khởi tạo trong Cloudflare.');
   if(typeof env.PILOT_ENROLL_EMAIL!=='string') fail(503,'Biến PILOT_ENROLL_EMAIL không phải chuỗi văn bản (ENROLL_CONFIG).','ENROLL_CONFIG');
@@ -88,16 +89,20 @@ export default {
     const origin=req.headers.get('Origin');
     const headers={'Cache-Control':'no-store','Content-Type':'application/json; charset=utf-8','X-Content-Type-Options':'nosniff','Vary':'Origin'};
     const respond=(status,data)=>new Response(JSON.stringify(data),{status,headers});
-    if(new URL(req.url).pathname==='/health'&&req.method==='GET') return respond(200,{service:'huce-auth-pilot',version:'7',publishingAvailable:false});
+    if(new URL(req.url).pathname==='/health'&&req.method==='GET') return respond(200,{service:'huce-auth-pilot',version:'8',publishingAvailable:true});
     if(!env.SITE_ORIGIN||origin!==env.SITE_ORIGIN) return respond(403,{error:'Nguồn truy cập không được phép.'});
     Object.assign(headers,{'Access-Control-Allow-Origin':origin,'Access-Control-Allow-Methods':'POST, OPTIONS','Access-Control-Allow-Headers':'Authorization, Content-Type'});
     const route=new URL(req.url).pathname;
-    if(!['/session','/github-check'].includes(route)) return respond(404,{error:'Không tìm thấy.'});
+    if(!['/session','/github-check',...CMS_ROUTES].includes(route)) return respond(404,{error:'Không tìm thấy.'});
     if(req.method==='OPTIONS') return new Response(null,{status:204,headers});
     if(req.method!=='POST') return respond(405,{error:'Phương thức không hợp lệ.'});
     try {
       const auth=req.headers.get('Authorization')||'';
       if(!auth.startsWith('Bearer ')) fail(401,'Hãy đăng nhập Google.');
+      if(CMS_ROUTES.includes(route)) {
+        const actor=await verifyIdentity(auth.slice(7),env);
+        return respond(200,await cms(req,env,actor,route));
+      }
       if(route==='/github-check') {
         const actor=await verifyIdentity(auth.slice(7),env);
         if(actor.role!=='admin') fail(403,'Chỉ quản trị viên kiểm tra kết nối GitHub.');
@@ -109,3 +114,4 @@ export default {
     }
   }
 };
+

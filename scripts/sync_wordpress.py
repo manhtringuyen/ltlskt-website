@@ -214,6 +214,7 @@ def render_lists(root, posts):
     home.xpath('//*[@id="thong-bao"]//*[contains(concat(" ",normalize-space(@class)," ")," section-head ")]//a')[0].text=f"Tất cả {len(posts)} bài ↗"
     archive.xpath('//*[@id="count"]')[0].text=f"{len(posts)} thông báo"
     ranges=archive.xpath('//*[contains(concat(" ",normalize-space(@class)," ")," heading ")]//*[contains(concat(" ",normalize-space(@class)," ")," muted ")]')
+    if ranges and not posts:ranges[0].text="0 bài viết"
     if ranges and posts:
         ranges[0].text="/".join(posts[-1]["date"].split("-")[::-1])+" – "+"/".join(posts[0]["date"].split("-")[::-1])+f" · {len(posts)} bài viết"
     opts=archive.xpath('//*[@id="category"]')[0]
@@ -233,8 +234,14 @@ def sync(root, wp, now, fetch=download):
     repo_size=sum(p.stat().st_size for p in (root/"assets").rglob("*") if p.is_file())
     public={w["id"]:w for w in wp if w.get("status")=="publish" and not w.get("content",{}).get("protected")}
     known_paths={p["path"]:p["path"] for p in posts}; reserved=set(known_paths)
+    trash_path=root/"data/trash.json"
+    trash=read_json(trash_path) if trash_path.exists() else {"items":[],"purged":[]}
+    removed=[x["post"] for x in trash["items"]]+trash["purged"]
+    removed_ids={x["wpId"] for x in removed if isinstance(x.get("wpId"),int)}
+    reserved.update(x["path"] for x in removed)
     targets={}
     for id,w in public.items():
+        if id in removed_ids:continue
         p=by_id.get(id); key=str(id); original=source_path(w)
         if p: target=p["path"]
         elif key in state["posts"]: continue # manually removed local entry: never resurrect
@@ -276,7 +283,7 @@ def sync(root, wp, now, fetch=download):
             else:posts.append(updated);counts["new"]+=1
         except Exception as exc:
             counts["errors"]+=1;warnings.append(f"ID {id}: {str(exc)[:250]}")
-    counts["remaining"]=sum(1 for id,w in public.items() if w["date"][:10]>=settings["cutoff"] and str(id) not in state["posts"])
+    counts["remaining"]=sum(1 for id,w in public.items() if w["date"][:10]>=settings["cutoff"] and str(id) not in state["posts"] and id not in removed_ids)
     absent=[id for id in by_id if id not in public]
     counts["missing"]=len(absent)
     if absent:warnings.append("No longer visible in public listing (local copies retained): "+", ".join(map(str,absent)))
@@ -312,3 +319,4 @@ def main():
         print("One or more posts could not be synchronized; will retry on the next run.",file=sys.stderr)
 
 if __name__=="__main__":main()
+
