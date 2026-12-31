@@ -8,7 +8,13 @@ function concat(...a){const out=new Uint8Array(a.reduce((n,v)=>n+v.length,0));le
 function der(tag,contents){let n=contents.length;const len=[];if(n<128)len.push(n);else{const bytes=[];while(n){bytes.unshift(n&255);n=Math.floor(n/256);}len.push(128|bytes.length,...bytes);}return concat(Uint8Array.of(tag,...len),contents);}
 function parsePEM(pem){
   if(typeof pem!=='string'||pem.length>20000)fail(503,'GH_KEY_CONFIG','Chưa cấu hình khóa riêng GitHub App.');
-  const m=/^-----BEGIN (RSA PRIVATE KEY|PRIVATE KEY)-----\s*([A-Za-z0-9+/=\s]+?)\s*-----END \1-----\s*$/.exec(pem.trim());
+  // Dashboard inputs may preserve line breaks as escaped characters or wrap a pasted string in quotes.
+  let value=pem.trim();
+  if(value.startsWith('"')&&value.endsWith('"')){try{const decoded=JSON.parse(value);if(typeof decoded==='string')value=decoded;}catch{}}
+  value=value.replace(/\\r\\n|\\n|\\r/g,'\n').replace(/[\u200b\u200c\u200d\ufeff]/g,'').trim();
+  if(!value.startsWith('-----BEGIN '))fail(503,'GH_KEY_HEADER','Thiếu dòng BEGIN của khóa PEM. Mở file .pem và sao chép toàn bộ nội dung.');
+  if(!/-----END (RSA PRIVATE KEY|PRIVATE KEY)-----$/.test(value))fail(503,'GH_KEY_FOOTER','Thiếu dòng END của khóa PEM. Hãy sao chép lại toàn bộ file.');
+  const m=/^-----BEGIN (RSA PRIVATE KEY|PRIVATE KEY)-----\s*([A-Za-z0-9+/=\s]+?)\s*-----END \1-----\s*$/.exec(value);
   if(!m)fail(503,'GH_KEY_FORMAT','Khóa GitHub App không đúng định dạng PEM.');
   let bytes;try{bytes=Uint8Array.from(atob(m[2].replace(/\s/g,'')),c=>c.charCodeAt(0));}catch{fail(503,'GH_KEY_FORMAT','Khóa GitHub App không đúng định dạng PEM.');}
   if(m[1]==='PRIVATE KEY')return bytes;
