@@ -22,8 +22,8 @@ window.addEventListener('load', () => {
       const enrollment=document.getElementById('enrollment');
       enrollment.hidden=true;
       if(data.enrollmentOnly){
-        status.textContent='Danh tính Google HUCE đã được xác minh: '+data.email+'\nChưa cấp quyền quản trị. Chỉ sử dụng cấu hình bên dưới để hoàn tất khởi tạo.';
-        const config=JSON.stringify({[data.email]:{role:'admin',sub:data.sub}});
+        status.textContent='Danh tính Google HUCE đã được xác minh: '+data.email+'\nChưa cấp quyền. Quản trị viên cần ghép cấu hình bên dưới vào AUTHORIZED_USERS_JSON, giữ nguyên các tài khoản hiện có.';
+        const config=JSON.stringify({[data.email]:{role:data.enrollmentRole==='editor'?'editor':'admin',sub:data.sub}});
         document.getElementById('role-config').value=config;
         enrollment.hidden=false;
         document.getElementById('copy-config').onclick=async()=>{try{await navigator.clipboard.writeText(config);document.getElementById('copy-config').textContent='Đã sao chép';}catch{document.getElementById('role-config').select();}};
