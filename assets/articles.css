@@ -4,3 +4,6 @@
 
 /* Contact for legacy articles without the updated HTML footer. */
 footer .department-contact{margin:8px 0 0}footer .department-contact a{text-decoration:underline;overflow-wrap:anywhere}footer>.wrap:not(:has(.department-contact))::after{content:"Mọi câu hỏi, thắc mắc, vui lòng liên hệ email bm.ltlskt@huce.edu.vn";display:block;margin-top:8px;overflow-wrap:anywhere}
+
+.nav .nav-tools{display:inline-flex;align-items:center;flex-wrap:wrap;gap:12px 18px;margin-left:auto;border-left:1px solid var(--line);padding-left:18px}
+@media(max-width:900px){.nav .nav-tools{margin-left:0;border-left:none;padding-left:0}}
