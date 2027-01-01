@@ -3,7 +3,7 @@
 .wordmark{display:inline-flex;align-items:center;flex:0 0 auto;line-height:1;padding-top:0;padding-bottom:0}.wordmark .department-logo{display:block;width:64px;height:64px;object-fit:contain}.brand .wrap{padding-block:8px}@media(max-width:620px){.wordmark .department-logo{width:48px;height:48px}.brand .wrap{min-height:72px}}
 
 /* Contact for legacy articles without the updated HTML footer. */
-footer .department-contact{margin:8px 0 0}footer .department-contact a{text-decoration:underline;overflow-wrap:anywhere}footer>.wrap:not(:has(.department-contact))::after{content:"Mọi câu hỏi, thắc mắc, vui lòng liên hệ email bm.ltlskt@huce.edu.vn";display:block;margin-top:8px;overflow-wrap:anywhere}
+footer .department-contact{margin:8px 0 0}footer .department-contact a{text-decoration:underline;overflow-wrap:anywhere}footer:not(.footer):not(.admin-footer)>.wrap:not(:has(.department-contact))::after{content:"Mọi câu hỏi, thắc mắc, vui lòng liên hệ email bm.ltlskt@huce.edu.vn";display:block;margin-top:8px;overflow-wrap:anywhere}
 
 .nav .nav-tools{display:inline-flex;align-items:center;flex-wrap:wrap;gap:12px 18px;margin-left:auto;border-left:1px solid var(--line);padding-left:18px}
 @media(max-width:900px){.nav .nav-tools{margin-left:0;border-left:none;padding-left:0}}
@@ -60,3 +60,10 @@ article.body a[href$="#ltlskt-routing"]{display:none!important}
 
 /* Unified LTLSKT red footer, including older article templates. */
 body>footer{background:#70241f;color:#fff;border-top-color:#70241f}body>footer a,body>footer a:hover{color:#fff}
+
+/* Sticky footer in normal document flow: short pages fill the viewport,
+   long pages keep their natural scroll height. No fixed-position overlays. */
+body:has(>footer){display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
+body:has(>footer)>main{flex:1 0 auto;min-width:0;width:100%}
+body:has(>footer)>header,body:has(>footer)>.utility,body:has(>footer)>.nav,body:has(>footer)>footer{flex-shrink:0}
+body:has(>footer)>footer{margin-top:auto}

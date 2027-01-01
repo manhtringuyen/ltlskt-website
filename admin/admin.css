@@ -55,3 +55,11 @@ html,body,body *{font-family:Tahoma,Verdana,Arial,sans-serif!important}
 
 .faculty-admin-dialog{width:min(850px,94vw);max-height:90vh;overflow:auto}.faculty-form{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}.faculty-field{display:flex;flex-direction:column;gap:5px}.faculty-field:has(textarea){grid-column:1/-1}.faculty-relation{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #ddd}.faculty-admin-dialog select{max-width:100%}@media(max-width:600px){.faculty-form{grid-template-columns:1fr}}
 .faculty-photo-editor{grid-column:1/-1}.faculty-photo-controls{display:flex;gap:16px;align-items:center}.faculty-photo-preview{width:112px;height:144px;flex:0 0 112px;display:grid;place-items:center;background:#f0efed;border:1px solid #ddd;overflow:hidden;color:#666;font-size:12px}.faculty-photo-preview img{width:100%;height:100%;object-fit:cover}.faculty-photo-preview [hidden]{display:none}.faculty-photo-controls>div:last-child{min-width:0}.faculty-photo-controls input[type=file]{max-width:100%}
+/* Login page footer stays at the bottom; long admin screens scroll normally. */
+.admin-main:has(>.login-screen:not([hidden])){display:flex;align-items:center;justify-content:center;padding-block:clamp(28px,5vh,64px)}
+.admin-main:has(>.login-screen:not([hidden]))>.login-screen{margin:0 auto;width:100%}
+body>.admin-footer{background:#70241f;color:#fff;border:0;padding:18px 0;font-size:13px;line-height:1.5}
+.admin-footer>.wrap{max-width:1540px;display:flex;align-items:center;justify-content:space-between;gap:6px 24px;flex-wrap:wrap}
+.admin-footer .department-contact{margin:0;color:#f9e9e7;overflow-wrap:anywhere}
+.admin-footer a{color:#fff;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:620px){.admin-footer>.wrap{align-items:flex-start;flex-direction:column;gap:8px}.admin-main:has(>.login-screen:not([hidden])){padding-block:24px}}

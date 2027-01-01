@@ -279,3 +279,17 @@ body:not(.portal):not(:has(.admin-main))>footer a{color:#fff}
 @media(max-width:760px){.nav .wrap:has(.mobile-menu-toggle){overflow:visible;flex-wrap:wrap}.nav .wrap:has(.mobile-menu-toggle)>.mobile-menu-toggle{display:block;flex:none;border:0;background:none;padding:9px 0;font-weight:bold;font-size:14px}.nav .wrap:has(.mobile-menu-toggle)>a:not([aria-current]):not(.searchbtn):not(.admin-login){display:none}.nav .wrap.mobile-menu-open>a:not(.searchbtn):not(.admin-login){display:block!important;flex:0 0 100%;order:0}.nav .wrap:has(.mobile-menu-toggle)>.searchbtn{position:static;box-shadow:none;margin-right:0;padding-inline:8px 5px}}
 
 .portal .notice .post-meta{grid-row:auto}.portal .notice .post-meta small{color:var(--muted)}
+
+/* Sticky footer in normal document flow: short pages fill the viewport,
+   long pages keep their natural scroll height. No fixed-position overlays. */
+body:has(>footer){display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
+body:has(>footer)>main{flex:1 0 auto;min-width:0;width:100%}
+body:has(>footer)>header,body:has(>footer)>.utility,body:has(>footer)>.nav,body:has(>footer)>footer{flex-shrink:0}
+body:has(>footer)>footer{margin-top:auto}
+
+/* Public footer: same visual system, no repeated contact text. */
+.footer>.wrap::after{content:none!important}
+.footer .wrap>div{min-width:0;flex:1 1 380px}
+.footer .wrap>nav{flex:0 1 auto}
+.footer p{overflow-wrap:anywhere}
+@media(max-width:620px){.footer{padding:24px 0}.footer .wrap{gap:18px}.footer .wrap>div{flex-basis:100%}.footer .wrap>nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));flex:1 1 100%;gap:5px 18px}.footer nav a{font-size:13px;overflow-wrap:anywhere}}
