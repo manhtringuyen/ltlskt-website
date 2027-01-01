@@ -87,6 +87,25 @@
           "alt": "IMG_1747536623457_1747579607312"
         }
       ]
+    },
+    "giao-trinh": {
+      "mode": "static",
+      "height": 250,
+      "opacity": 60,
+      "interval": 7,
+      "position": "center",
+      "transition": "fade",
+      "autoplay": true,
+      "fixedTitle": true,
+      "start": "",
+      "end": "",
+      "images": [
+        {
+          "path": "assets/banners/00175a4a2200451cb2442077ea00949a.webp",
+          "title": "",
+          "alt": "IMG_20261120_144212"
+        }
+      ]
     }
   },
   "previous": {
@@ -174,35 +193,7 @@
         }
       ]
     },
-    "giao-trinh": {
-      "mode": "slideshow",
-      "height": 350,
-      "opacity": 60,
-      "interval": 7,
-      "position": "center",
-      "transition": "fade",
-      "autoplay": true,
-      "fixedTitle": true,
-      "start": "",
-      "end": "",
-      "images": [
-        {
-          "path": "assets/banners/c231a319e01740a69c09c477e6bebf7f.webp",
-          "title": "",
-          "alt": "20250215_203351"
-        },
-        {
-          "path": "assets/banners/0ef71af250c348fcaddf907bcf7077bf.webp",
-          "title": "",
-          "alt": "IMG_20241120_190250"
-        },
-        {
-          "path": "assets/banners/e000d00ce13b4882acd70dcabd6f7f26.webp",
-          "title": "",
-          "alt": "IMG_1747153211343_1747153476181"
-        }
-      ]
-    }
+    "giao-trinh": null
   },
   "library": [
     "assets/banners/492019b2633342c58e74db40ccfb6f40.webp",
@@ -223,6 +214,7 @@
     "assets/banners/0ef71af250c348fcaddf907bcf7077bf.webp",
     "assets/banners/e000d00ce13b4882acd70dcabd6f7f26.webp",
     "assets/banners/1144592c370d415082cc94e145344c64.webp",
-    "assets/banners/7463ab3c47d241e1a6c16b4b8902b11d.webp"
+    "assets/banners/7463ab3c47d241e1a6c16b4b8902b11d.webp",
+    "assets/banners/00175a4a2200451cb2442077ea00949a.webp"
   ]
 }
