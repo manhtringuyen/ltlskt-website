@@ -2,9 +2,15 @@
 (async()=>{
 const root=new URL('../',document.currentScript.src),T=window.LTLSKTTaxonomy;
 const main=document.querySelector('main.wrap'),layout=main?.querySelector('.layout'),heading=main?.querySelector('.heading'),body=layout?.querySelector('article.body');
-if(!T||!main||!layout||!heading||!body)return;
+if(!main||!layout||!heading||!body)return;
 try{
 const path=decodeURI(location.pathname.slice(root.pathname.length)).replace(/\/$/,'/index.html');
+if(/^\d{4}\/\d{2}\/\d{2}\/[a-z0-9][a-z0-9-]*\/index\.html$/.test(path)&&!heading.querySelector('.article-edit-link')){
+  const edit=document.createElement('a'),url=new URL('admin/',root);
+  url.searchParams.set('edit',path);edit.href=url.href;edit.className='article-edit-link';edit.textContent='Chỉnh sửa bài viết';
+  (heading.querySelector('.meta')||heading).append(edit);
+}
+if(!T)return;
 const posts=await fetch(new URL('data/posts.json',root),{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('archive');return r.json()});
 const p=posts.find(x=>x.path===path);if(!p)return;
 const {g,i,t}=T.resolve(p)||T.resolve(T.locate(p));const route=(item,tab=0)=>new URL(g.slug+'/?'+new URLSearchParams({muc:item[0],tab:String(tab)}),root);

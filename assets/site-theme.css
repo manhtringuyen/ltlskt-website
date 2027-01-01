@@ -216,3 +216,8 @@ a[href$="#ltlskt-routing"],a[href$="#ltlskt-schedule"]{display:none!important}
  .nav .wrap.mobile-menu-open > a:not(.searchbtn){display:block!important;flex:0 0 100%;margin:0;text-align:left;padding:9px 0;border-bottom:1px solid var(--line)}
  .nav .wrap.mobile-menu-open > .searchbtn{order:-1}.nav .wrap.mobile-menu-open > .mobile-menu-toggle{order:-2}
 }
+
+/* Direct entry to the authenticated editor; compact on article metadata rows. */
+.article-edit-link{display:inline-flex;align-items:center;vertical-align:middle;margin-inline-start:12px;margin-block:4px;padding:5px 10px;border:1px solid var(--accent,#a72d24);color:var(--accent,#a72d24);font-size:13px;font-weight:700;line-height:1.5;text-decoration:none;white-space:nowrap;background:transparent}
+.article-edit-link:hover,.article-edit-link:focus-visible{background:var(--accent,#a72d24);color:white;text-decoration:none}
+@media(max-width:520px){.article-edit-link{margin-inline-start:0;margin-inline-end:8px;display:table;margin-top:10px}}
