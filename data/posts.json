@@ -1424,13 +1424,13 @@
     "path": "2024/05/28/lich-su-phat-trien-kien-truc-benh-vien-tai-viet-nam/index.html",
     "wpId": 9512,
     "source": "wordpress",
-    "syncLocked": false,
-    "title": "LỊCH SỬ PHÁT TRIỂN KIẾN TRÚC BỆNH VIỆN TẠI VIỆT NAM",
+    "syncLocked": true,
+    "title": "Lịch sử phát triển kiến trúc bệnh viện tại Việt Nam",
     "date": "2024-05-28",
     "category": "Thông báo",
     "shortTitle": "",
     "summary": "",
-    "updated": "2024-05-28T03:28:41Z"
+    "updated": "2027-01-01T08:28:14.190Z"
   },
   {
     "path": "2024/05/27/thong-bao-ke-hoach-va-giang-vien-day-phu-dao-cac-lop-bao-luu-dqt-hoc-ky-3-nam-hoc-2023-2024/index.html",
