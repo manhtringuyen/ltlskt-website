@@ -338,6 +338,18 @@
       "path": "2022/11/15/cau-truc-dam-chuyen-yeu-to-lam-thay-doi-tu-duy-thiet-ke-nha-cao-tang/index.html",
       "type": "publication",
       "role": "author"
+    },
+    {
+      "facultyId": "do-trong-chung",
+      "path": "2024/05/28/lich-su-phat-trien-kien-truc-benh-vien-tai-viet-nam/index.html",
+      "type": "publication",
+      "role": "author"
+    },
+    {
+      "facultyId": "do-trong-chung",
+      "path": "2022/10/18/thiet-ke-khong-gian-khoa-dieu-tri-bang-phuong-phap-phong-xatrong-cac-benh-vien-hien-dai/index.html",
+      "type": "publication",
+      "role": "author"
     }
   ]
 }
