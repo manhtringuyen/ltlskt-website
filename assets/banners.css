@@ -33,3 +33,8 @@
 /* Lớp phủ đậm phía chữ, nhạt dần sang phải để nhìn rõ ảnh; vẫn theo độ mờ đặt trong trang quản trị. */
 @media(min-width:621px){.banner-media:after{background:linear-gradient(90deg,rgba(255,250,244,max(.88,var(--banner-opacity,.55))) 0,rgba(255,250,244,max(.7,var(--banner-opacity,.55))) 32%,rgba(255,250,244,calc(var(--banner-opacity,.55)*.3)) 72%)}}
 @media(max-width:620px){.portal .hero .banner-media:after{background:rgba(255,250,244,max(var(--banner-opacity,.55),.8))}}
+
+/* A fixed 250px section banner, with the same photo treatment as the homepage. */
+.portal .section-page .pagehead.site-banner{height:250px;min-height:250px;padding:16px 0}
+.portal .section-page .pagehead.site-banner .wrap{width:100%}
+@media(max-width:620px){.portal .section-page .pagehead.site-banner:has(.banner-controls){padding-bottom:48px}.portal .section-page .pagehead .banner-media:after{background:rgba(255,250,244,max(var(--banner-opacity,.55),.8))}}

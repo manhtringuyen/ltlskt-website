@@ -57,3 +57,6 @@ html,body,body *{font-family:Tahoma,Verdana,Arial,sans-serif!important}
 
 /* Explicit navigation metadata is reflected by the site's section tabs. */
 article.body a[href$="#ltlskt-routing"]{display:none!important}
+
+/* Unified LTLSKT red footer, including older article templates. */
+body>footer{background:#70241f;color:#fff;border-top-color:#70241f}body>footer a,body>footer a:hover{color:#fff}

@@ -69,10 +69,42 @@ function revealCurrent(){for(const a of document.querySelectorAll('.nav [aria-cu
 // full primary labels. Topic and category tabs still scroll horizontally.
 function mobileNav(){const nav=document.querySelector('.nav .wrap');if(!nav||!nav.querySelector('.searchbtn')||nav.querySelector('.mobile-menu-toggle'))return;const b=el('button','mobile-menu-toggle','☰ Menu');b.type='button';b.setAttribute('aria-expanded','false');b.addEventListener('click',()=>{const open=nav.classList.toggle('mobile-menu-open');b.setAttribute('aria-expanded',String(open))});nav.prepend(b)}
 mobileNav();
-window.LTLSKTInfo={revealCurrent,displayTitle,today,clock,data,nextDeadline,pinned,listPinned,addSummary,validate,marker,extract,decode,factsFor,deadlineNote,upcoming,progress,listDeadlines,periodProgress};
 
-/* Trang kho lưu trữ là HTML tĩnh do CMS ghi; chỉ đổi cách hiển thị tiêu đề. */
-for(const a of document.querySelectorAll('.listing .item a'))a.textContent=displayTitle(a.textContent);
+/* Thumbnail: prefer article metadata or existing gallery image, then article body.
+   Only resolve images near the viewport; the department logo is always available. */
+const logo=new URL('assets/department-logo.jpg',root).href;
+const imageURL=(v,base=root)=>{try{if(!v||typeof v!=='string')return null;const u=new URL(v,base);return ['http:','https:'].includes(u.protocol)&&!/(?:^|\/)(?:department-logo|gravatar|avatar|blank|spacer|pixel|tracking)(?:[./_-]|$)/i.test(u.pathname)?u.href:null}catch{return null}};
+const thumbCache=new Map(), queue=[], jobs=new WeakMap();let running=0;
+function drain(){while(running<4&&queue.length){const img=queue.shift(),job=jobs.get(img);if(!img.isConnected||!job)continue;running++;job().catch(()=>{}).finally(()=>{running--;drain()})}}
+const observer=typeof IntersectionObserver==='function'?new IntersectionObserver(entries=>{for(const e of entries)if(e.isIntersecting){observer.unobserve(e.target);queue.push(e.target)}drain()},{rootMargin:'250px'}):null;
+function candidates(path){
+ if(!thumbCache.has(path))thumbCache.set(path,(async()=>{
+  const url=new URL(path,root);if(url.origin!==root.origin||!url.pathname.startsWith(root.pathname))return [];
+  const r=await fetch(url,{cache:'no-cache'});if(!r.ok)return [];
+  const doc=new DOMParser().parseFromString(await r.text(),'text/html');
+  const values=[doc.querySelector('meta[property="og:image"]')?.content,...[...doc.querySelectorAll('article.body img')].filter(i=>!i.closest('.notice-summary')&&Number(i.getAttribute('width')||100)>2&&Number(i.getAttribute('height')||100)>2).flatMap(i=>[i.getAttribute('data-src'),i.getAttribute('src')])];
+  return [...new Set(values.map(v=>imageURL(v,url)).filter(Boolean))].slice(0,8);
+ })().catch(()=>[]));return thumbCache.get(path);
+}
+function thumbnail(path,preferred){
+ const img=el('img','article-thumbnail is-logo');img.alt='';img.width=88;img.height=72;img.loading='lazy';img.decoding='async';img.referrerPolicy='no-referrer';img.src=logo;
+ jobs.set(img,async()=>{let list=[imageURL(preferred)].filter(Boolean);let loaded=false;
+  const tryImages=async urls=>{for(const url of urls){if(!img.isConnected)return false;const ok=await new Promise(resolve=>{const probe=new Image();probe.referrerPolicy='no-referrer';let timer=setTimeout(()=>resolve(false),8000);probe.onload=()=>{clearTimeout(timer);resolve(probe.naturalWidth>2&&probe.naturalHeight>2)};probe.onerror=()=>{clearTimeout(timer);resolve(false)};probe.src=url});if(ok){img.onerror=()=>{img.onerror=null;img.classList.add('is-logo');img.src=logo};img.src=url;img.classList.remove('is-logo');return true}}return false};
+  if(list.length)loaded=await tryImages(list);if(!loaded&&img.isConnected)await tryImages((await candidates(path)).filter(u=>!list.includes(u)));
+ });
+ if(observer)observer.observe(img);else setTimeout(()=>{queue.push(img);drain()},0);return img;
+}
+function addAdminNav(){
+ const nav=document.querySelector('.nav .wrap'),search=nav?.querySelector('.searchbtn');if(!search||nav.querySelector('.admin-login'))return;
+ const a=el('a','admin-login','Quản lý website');a.href=new URL('admin/',root);search.after(a);
+ const measure=()=>document.documentElement.style.setProperty('--main-nav-height',nav.closest('.nav').offsetHeight+'px');measure();if(typeof ResizeObserver==='function')new ResizeObserver(measure).observe(nav);
+}
+addAdminNav();
+
+window.LTLSKTInfo={thumbnail,revealCurrent,displayTitle,today,clock,data,nextDeadline,pinned,listPinned,addSummary,validate,marker,extract,decode,factsFor,deadlineNote,upcoming,progress,listDeadlines,periodProgress};
+
+/* Trang kho lưu trữ tĩnh: thêm ảnh đại diện mà không sửa nội dung bài. */
+for(const row of document.querySelectorAll('.listing .item,.portal #notices .notice')){const a=row.querySelector('a[href]'),time=row.querySelector('time');if(!a||!time)continue;a.textContent=displayTitle(a.textContent);const url=new URL(a.href),path=url.pathname.slice(root.pathname.length).replace(/\/$/,'/index.html');if(!/^20\d{2}\//.test(path))continue;const meta=el('div','post-meta');time.before(meta);meta.append(time,thumbnail(path));}
 if(document.querySelector('main.wrap .layout article.body')){const h=document.querySelector('.heading h1');if(h)h.textContent=displayTitle(h.textContent)}
 })();
 

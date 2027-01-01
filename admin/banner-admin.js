@@ -6,11 +6,11 @@ window.initBannerManager=function({cms,site,allowed,getHead,setHead,setBusy,enco
   const storageKey=p=>window.SiteBanner.pageKeys[p];
   let config=null,page='home',items=[],staged=new Map(),changed=false,working=false,dispose=null,drag=-1;
   const fields=['mode','height','opacity','interval','position','transition','autoplay','fixed','start','end'];
-  const defaults=()=>({mode:'static',height:page==='home'?400:150,opacity:60,interval:7,position:'center',transition:'fade',autoplay:true,fixedTitle:true,start:'',end:'',images:[]});
+  const defaults=()=>({mode:'static',height:page==='home'?400:250,opacity:60,interval:7,position:'center',transition:'fade',autoplay:true,fixedTitle:true,start:'',end:'',images:[]});
   function status(s,error=false){$('status').textContent=s;$('status').className='status'+(error?' error':'')}
   function clean(){for(const x of staged.values())URL.revokeObjectURL(x.url);staged.clear();dispose?.();dispose=null;changed=false}
   function url(p){return staged.get(p)?.url||new URL(p,site).href}
-  function value(){return {mode:$('mode').value,height:Number($('height').value),opacity:Number($('opacity').value),interval:Number($('interval').value),position:$('position').value,transition:$('transition').value,autoplay:$('autoplay').checked,fixedTitle:$('fixed').checked,start:$('start').value?$('start').value+':00+07:00':'',end:$('end').value?$('end').value+':00+07:00':'',images:items.map(x=>({...x}))}}
+  function value(){return {mode:$('mode').value,height:page==='home'?Number($('height').value):250,opacity:Number($('opacity').value),interval:Number($('interval').value),position:$('position').value,transition:$('transition').value,autoplay:$('autoplay').checked,fixedTitle:$('fixed').checked,start:$('start').value?$('start').value+':00+07:00':'',end:$('end').value?$('end').value+':00+07:00':'',images:items.map(x=>({...x}))}}
   function preview(){dispose?.();dispose=null;const box=$('preview');box.replaceChildren();box.classList.toggle('compact',page!=='home');const h=document.createElement('h1');h.textContent=titles[page];box.append(h);if(items.length){dispose=window.SiteBanner.mount(box,{...value(),autoplay:false},url)}}
   function mark(){changed=true;preview()}
   function setWorking(v){working=v;for(const el of dialog.querySelectorAll('button,input,select'))el.disabled=v;setBusy(v);if(!v){$('restore').disabled=!Object.hasOwn(config?.previous||{},storageKey(page));$('library-add').disabled=!$('library').value;$('save').disabled=!items.length}}
@@ -23,7 +23,7 @@ window.initBannerManager=function({cms,site,allowed,getHead,setHead,setBusy,enco
     const select=$('library');select.replaceChildren(new Option('Chọn ảnh đã lưu',''));for(const [i,p] of (config?.library||[]).entries()){if(!items.some(x=>x.path===p))select.add(new Option('Ảnh thư viện '+(i+1)+' · '+p.split('/').pop().slice(0,8),p))}
     $('library-add').disabled=working||!select.value;$('save').disabled=working||!items.length;$('restore').disabled=working||!Object.hasOwn(config?.previous||{},storageKey(page));preview()
   }
-  function loadPage(p){clean();page=p;$('page').value=p;const c=config.pages[storageKey(p)]||defaults();items=c.images.map(x=>({...x}));for(const k of fields){const v=k==='fixed'?c.fixedTitle:c[k];if(['autoplay','fixed'].includes(k))$(k).checked=v;else $(k).value=['start','end'].includes(k)?v.slice(0,16):v}render();status(config.pages[storageKey(p)]?'Đang chỉnh sửa banner đã lưu.':'Đang sử dụng giao diện mặc định.')}
+  function loadPage(p){clean();page=p;$('page').value=p;const c=config.pages[storageKey(p)]||defaults();items=c.images.map(x=>({...x}));for(const k of fields){const v=k==='fixed'?c.fixedTitle:k==='height'&&page!=='home'?250:c[k];if(['autoplay','fixed'].includes(k))$(k).checked=v;else $(k).value=['start','end'].includes(k)?v.slice(0,16):v}$('height').readOnly=page!=='home';render();status(config.pages[storageKey(p)]?'Đang chỉnh sửa banner đã lưu.':'Đang sử dụng giao diện mặc định.')}
   async function open(){if(!allowed()||working)return;setWorking(true);dialog.showModal();status('Đang tải cấu hình…');try{const r=await cms('/cms/banner-read',{expectedHead:getHead()});config=r.config;loadPage(page)}catch(e){status(e.message,true);dialog.close();alert(e.message)}finally{setWorking(false);if(dialog.open)render()}}
   function close(){if(working)return;if(changed&&!confirm('Bỏ thay đổi banner chưa lưu?'))return;dialog.close()}
   $('open').onclick=open;$('close').onclick=close;dialog.addEventListener('cancel',e=>{e.preventDefault();close()});dialog.addEventListener('close',clean);

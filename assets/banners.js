@@ -32,7 +32,7 @@
     const page=location.pathname.slice(root.pathname.length).replace(/index\.html$/,'').replace(/\/$/,'')||'home';
     const key=pageKeys[page];if(!key)return;
     const node=page==='home'?document.querySelector('.hero'):document.querySelector('main.section-page .pagehead');
-    if(!node)return;const c=pick(data,key);if(applied.get(node)===c)return;mounted.get(node)?.();applied.set(node,c);if(c&&c.images?.every(x=>pathOK(x.path)))mount(node,c);
+    if(!node)return;const c=pick(data,key);if(applied.get(node)===c)return;mounted.get(node)?.();applied.set(node,c);if(c&&c.images?.every(x=>pathOK(x.path)))mount(node,page==='home'?c:{...c,height:250});
   }
   window.SiteBanner={mount,pageKeys};
   if(!location.pathname.includes('/admin/'))fetch(new URL('data/banners.json',root),{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(d=>{if(d?.version===1){main(d);setInterval(()=>main(d),30000)}}).catch(()=>{});
