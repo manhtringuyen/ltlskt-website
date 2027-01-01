@@ -22,6 +22,7 @@ def canonical(section,topic,t):
     if section=='training' and topic in aliases:
         t=aliases[topic][t] if 0<=t<len(aliases[topic]) else 0
         topic='thong-tin-hoc-tap'
+    if section=='research' and topic=='huong-nghien-cuu': t=0
     return {'section':section,'topic':topic,'subtopic':t}
 
 def valid_date(s):
@@ -79,7 +80,7 @@ class Classifier(HTMLParser):
     def __init__(self,base):
         super().__init__(convert_charrefs=True)
         self.base=base
-        self.route=None
+        self.routes=[]
         self.schedule=None
     def handle_starttag(self,tag,attrs):
         if tag!='a': return
@@ -97,7 +98,7 @@ class Classifier(HTMLParser):
             elif u.fragment=='ltlskt-routing':
                 r=canonical(g['key'],q.get('muc',[''])[0],int(q.get('tab',['0'])[0]))
                 item=next((i for i in g['items'] if i[0]==r['topic'] and i[0]!='tong-quan'),None)
-                if item and 0<=r['subtopic']<len(item[3]): self.route=r
+                if item and 0<=r['subtopic']<len(item[3]) and r not in self.routes: self.routes.append(r)
         except (ValueError,TypeError,UnicodeError,KeyError):
             print('Ignored invalid metadata:',self.base)
 
@@ -109,7 +110,7 @@ count=0
 for post in posts:
     rel=post.get('path','')
     if not re.fullmatch(r'20\d{2}/\d{2}/\d{2}/[a-z0-9][a-z0-9-]*/index\.html',rel): continue
-    if post.get('section')=='training' and post.get('topic') in aliases:
+    if (post.get('section')=='training' and post.get('topic') in aliases) or (post.get('section')=='research' and post.get('topic')=='huong-nghien-cuu'):
         post.update(canonical(post['section'],post['topic'],int(post.get('subtopic',0))))
     file=root/rel
     if not file.is_file(): continue
@@ -118,10 +119,11 @@ for post in posts:
         continue
     parser=Classifier(site+rel)
     parser.feed(html)
-    if parser.route:
-        post.update(parser.route);count+=1
+    if parser.routes:
+        post.update(parser.routes[0]);post["routes"]=parser.routes;count+=1
     if parser.schedule is not None:
         if any(parser.schedule.values()): notices[rel]=parser.schedule
 path.write_text(json.dumps(posts,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
 schedule_path.write_text(json.dumps({'version':1,'notices':notices},ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
 print(f'Applied explicit classification to {count} articles; compiled {len(notices)} learning records.')
+

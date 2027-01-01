@@ -221,3 +221,10 @@ a[href$="#ltlskt-routing"],a[href$="#ltlskt-schedule"]{display:none!important}
 .article-edit-link{display:inline-flex;align-items:center;vertical-align:middle;margin-inline-start:12px;margin-block:4px;padding:5px 10px;border:1px solid var(--accent,#a72d24);color:var(--accent,#a72d24);font-size:13px;font-weight:700;line-height:1.5;text-decoration:none;white-space:nowrap;background:transparent}
 .article-edit-link:hover,.article-edit-link:focus-visible{background:var(--accent,#a72d24);color:white;text-decoration:none}
 @media(max-width:520px){.article-edit-link{margin-inline-start:0;margin-inline-end:8px;display:table;margin-top:10px}}
+
+
+/* Home activity filters: all labels remain visible, even on narrow screens. */
+.portal .feed .tabs{position:sticky;top:0;z-index:20;background:#fff;display:flex;flex-wrap:wrap;overflow:visible;gap:4px;padding:6px 0 0;box-shadow:0 3px 6px -4px #24231e66}
+.portal .feed .tabs button{flex:0 1 auto;min-width:0;max-width:100%;white-space:normal;overflow-wrap:normal;line-height:1.35;text-align:center}
+@media(max-width:760px){.portal .feed .tabs button{flex:1 1 auto;padding:9px 10px;border-bottom:1px solid var(--line);border-radius:3px;margin:0}.portal .feed .tabs button[aria-selected=true]{padding-top:7px;border-bottom:1px solid var(--accent)}}
+@media(max-width:380px){.portal .feed .tabs{gap:3px}.portal .feed .tabs button{font-size:12px;padding-inline:6px}}

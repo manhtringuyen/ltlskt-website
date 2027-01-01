@@ -49,3 +49,6 @@ html,body,body *{font-family:Tahoma,Verdana,Arial,sans-serif!important}
 @media(max-width:600px){.schedule-editor .schedule-row{grid-template-columns:1fr}}
 
 .schedule-editor .schedule-check input{width:auto!important}
+
+
+.extra-route-box{border:1px solid #d9d7cf;margin:14px 0;padding:10px;min-width:0}.extra-route-box legend{font-weight:bold}.extra-route{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:8px;align-items:end;margin-bottom:10px}.extra-route label{min-width:0}.extra-route select{width:100%;min-width:0}.extra-route button{margin-bottom:3px}@media(max-width:760px){.extra-route{grid-template-columns:1fr 1fr}.extra-route button{justify-self:start}}@media(max-width:440px){.extra-route{grid-template-columns:1fr}}
