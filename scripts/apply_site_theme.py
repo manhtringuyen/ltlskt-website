@@ -12,7 +12,7 @@ for p in files:
     if '#ltlskt-video' in html and 'assets/youtube.js' not in html:
         html=html.replace('</head>',f'<script defer src="{prefix}assets/youtube.js?v=1"></script></head>',1)
         p.write_text(html,encoding='utf-8')
-    if 'assets/site-theme.css?v=pin-highlight-2' in html and 'kien-truc-muon-noi/' in html:
+    if 'assets/site-theme.css?v=visual-20270101' in html and 'kien-truc-muon-noi/' in html:
         continue
     html,n=re.subn(r'<div class="utility">[\s\S]*?</nav>',lambda m:headers['archive'].replace('__ROOT__',prefix),html,count=1)
     if n!=1:
@@ -20,7 +20,7 @@ for p in files:
         continue
     html=re.sub(r'<footer(?:\s[^>]*)?>[\s\S]*?</footer>',lambda m:footer.replace('__ROOT__',prefix),html,count=1)
     html=re.sub(r'<link rel="stylesheet" href="[^"]*assets/site-theme\.css[^\"]*">','',html)
-    html=html.replace('</head>',f'<link rel="stylesheet" href="{prefix}assets/site-theme.css?v=pin-highlight-2"></head>',1)
+    html=html.replace('</head>',f'<link rel="stylesheet" href="{prefix}assets/site-theme.css?v=visual-20270101"></head>',1)
     p.write_text(html,encoding='utf-8')
     count+=1
 print(f'Themed {count} legacy articles; {len(files)} total archive pages.')
@@ -35,14 +35,14 @@ for p in files:
     if 'class="layout"' not in html or 'article class="body"' not in html:
         continue
     prefix='../' * (len(p.relative_to(root).parts)-1)
-    html=re.sub(r'(assets/site-theme\.css)\?v=[\w.-]+',r'\g<1>?v=pin-highlight-2',html)
+    html=re.sub(r'(assets/site-theme\.css)\?v=[\w.-]+',r'\g<1>?v=visual-20270101',html)
     html=re.sub(r'<a class="admin-login"[^>]*>[^<]*</a>','',html,count=1)
     if 'assets/article-context.js?v=faculty-2' not in html:
-        html=html.replace('</head>',f'<script defer src="{prefix}assets/taxonomy.js?v=pin-highlight-2"></script><script defer src="{prefix}assets/student-info.js?v=pin-highlight-2"></script><script defer src="{prefix}assets/article-context.js?v=faculty-2"></script></head>',1)
+        html=html.replace('</head>',f'<script defer src="{prefix}assets/taxonomy.js?v=pin-highlight-2"></script><script defer src="{prefix}assets/student-info.js?v=visual-20270101"></script><script defer src="{prefix}assets/article-context.js?v=faculty-2"></script></head>',1)
     for asset in ('taxonomy.js','student-info.js','article-context.js'):
-        html=re.sub(r'(assets/'+re.escape(asset)+r')\?v=[\w.-]+',lambda m: m.group(1)+'?v='+('faculty-2' if asset=='article-context.js' else 'pin-highlight-2'),html)
+        html=re.sub(r'(assets/'+re.escape(asset)+r')\?v=[\w.-]+',lambda m: m.group(1)+'?v='+('faculty-2' if asset=='article-context.js' else 'visual-20270101'),html)
     if 'assets/student-info.js' not in html:
-        html=html.replace('</head>',f'<script defer src="{prefix}assets/student-info.js?v=pin-highlight-2"></script></head>',1)
+        html=html.replace('</head>',f'<script defer src="{prefix}assets/student-info.js?v=visual-20270101"></script></head>',1)
     p.write_text(html,encoding='utf-8')
 
 
@@ -52,7 +52,7 @@ for rel in ('tin-tuc/index.html','gioithieu/index.html','doi-ngu/index.html','gi
     if not file.is_file(): continue
     html=file.read_text(encoding='utf-8')
     for asset in ('site-theme.css','taxonomy.js','student-info.js'):
-        html=re.sub(r'(assets/'+re.escape(asset)+r')\?v=[\w.-]+',r'\g<1>?v=pin-highlight-2',html)
+        html=re.sub(r'(assets/'+re.escape(asset)+r')\?v=[\w.-]+',r'\g<1>?v=visual-20270101',html)
     file.write_text(html,encoding='utf-8')
 
 
@@ -61,6 +61,6 @@ for rel in ('index.html','thong-tin-chung/index.html','dao-tao/index.html','nghi
     if not file.is_file(): continue
     html=file.read_text(encoding='utf-8')
     for asset in ('site-theme.css','taxonomy.js','student-info.js','portal.js','admin.js','admin.css'):
-        version='faculty-2' if asset in ('portal.js','admin.js','admin.css') else 'pin-highlight-2'
+        version='faculty-2' if asset in ('admin.js','admin.css') else 'visual-20270101'
         html=re.sub(r'('+re.escape(asset)+r')\?v=[\w.-]+',lambda m: m.group(1)+'?v='+version,html)
     file.write_text(html,encoding='utf-8')
