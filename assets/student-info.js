@@ -28,7 +28,9 @@ const clean=(s,n)=>{if(typeof s!=='string'||s.length>n)throw Error('Dữ liệu 
 function validate(n){
  if(!n||typeof n!=='object'||Array.isArray(n))throw Error('Dữ liệu tiến độ không hợp lệ.');
  const out={};
- if(n.pinnedUntil){if(!isDate(n.pinnedUntil))throw Error('Ngày hết ghim không hợp lệ.');out.pinnedUntil=n.pinnedUntil}
+ const hasScopes=Object.hasOwn(n,'pinHome')||Object.hasOwn(n,'pinCategory');
+ for(const k of ['pinHome','pinCategory']){if(Object.hasOwn(n,k)&&typeof n[k]!=='boolean')throw Error('Phạm vi ghim không hợp lệ.');if(n[k]===true||!hasScopes&&n.pinnedUntil)out[k]=true}
+ if(n.pinnedUntil){if(!isDate(n.pinnedUntil))throw Error('Ngày hết ghim không hợp lệ.');if(out.pinHome||out.pinCategory)out.pinnedUntil=n.pinnedUntil}
  if(n.period){const p=n.period;if(!isDate(p.start)||!isDate(p.end)||p.end<=p.start)throw Error('Tiến độ cần ngày bắt đầu và ngày kết thúc sau ngày bắt đầu.');out.period={title:clean(p.title||'',100),group:clean(p.group||'',80),start:p.start,end:p.end};if(!out.period.title)throw Error('Nhập tên giai đoạn học tập.')}
  if(n.deadlines){if(!Array.isArray(n.deadlines)||n.deadlines.length>8)throw Error('Tối đa 8 mốc thời gian trong một bài.');out.deadlines=n.deadlines.map(d=>{const title=clean(d.title||'',130);if(!title||!isDate(d.date))throw Error('Mỗi mốc cần tên và ngày hợp lệ.');const x={title,date:d.date};for(const k of ['group','place','note'])if(d[k])x[k]=clean(d[k],k==='note'?180:100);for(const k of ['startTime','endTime'])if(d[k]){if(!isTime(d[k]))throw Error('Giờ không hợp lệ.');x[k]=d[k]}if(x.startTime&&x.endTime&&x.endTime<x.startTime)throw Error('Giờ kết thúc phải sau giờ bắt đầu.');return x})}
  if(n.facts){if(!Array.isArray(n.facts)||n.facts.length>12)throw Error('Tối đa 12 dòng thông tin bổ sung.');out.facts=n.facts.map(x=>{if(!Array.isArray(x)||x.length!==2)throw Error('Thông tin bổ sung không hợp lệ.');return [clean(x[0],80),clean(x[1],200)]}).filter(x=>x[0]&&x[1])}
@@ -45,7 +47,8 @@ function listDeadlines(notices,paths,now=clock()){const allowed=new Set(paths);r
 function periodProgress(p,date=today()){if(!p||!isDate(p.start)||!isDate(p.end)||p.end<=p.start||date>p.end)return null;const diff=(a,b)=>Math.round((Date.parse(a)-Date.parse(b))/86400000),total=diff(p.end,p.start),elapsed=Math.max(0,Math.min(total,diff(date,p.start)));return {...p,total,elapsed,percent:Math.round(100*elapsed/total),week:date<p.start?0:Math.floor(elapsed/7)+1}}
 async function upcoming(paths,now=clock()){return listDeadlines(await data,paths,now)}
 async function nextDeadline(paths){return (await upcoming(paths))[0]||null}
-async function pinned(){const now=today();return new Set(Object.entries(await data).filter(([,n])=>n.pinnedUntil&&n.pinnedUntil>=now).map(([path])=>path))}
+function listPinned(notices,scope='home',now=today()){if(!['home','category'].includes(scope))return new Set();const key=scope==='home'?'pinHome':'pinCategory';return new Set(Object.entries(notices).filter(([,n])=>{try{const v=validate(n);return v[key]&&(!v.pinnedUntil||v.pinnedUntil>=now)}catch{return false}}).map(([path])=>path))}
+async function pinned(scope='home'){return listPinned(await data,scope)}
 async function progress(paths){const allowed=new Set(paths);return Object.entries(await data).filter(([path])=>allowed.has(path)).map(([path,n])=>({...periodProgress(n.period),path})).filter(p=>p.start).sort((a,b)=>a.end.localeCompare(b.end))}
 function factsFor(n={}){const facts=[...(n.facts||[])];if(n.period)facts.unshift(['Giai đoạn',n.period.title+(n.period.group?' · '+n.period.group:'')],['Thời gian',dateText(n.period.start)+' – '+dateText(n.period.end)]);for(const d of n.deadlines||[])facts.push([d.title+(d.group?' · '+d.group:''),[dateText(d.date),[d.startTime,d.endTime].filter(Boolean).join('–'),d.place,d.note].filter(Boolean).join(' · ')]);return facts}
 
@@ -66,10 +69,11 @@ function revealCurrent(){for(const a of document.querySelectorAll('.nav [aria-cu
 // full primary labels. Topic and category tabs still scroll horizontally.
 function mobileNav(){const nav=document.querySelector('.nav .wrap');if(!nav||!nav.querySelector('.searchbtn')||nav.querySelector('.mobile-menu-toggle'))return;const b=el('button','mobile-menu-toggle','☰ Menu');b.type='button';b.setAttribute('aria-expanded','false');b.addEventListener('click',()=>{const open=nav.classList.toggle('mobile-menu-open');b.setAttribute('aria-expanded',String(open))});nav.prepend(b)}
 mobileNav();
-window.LTLSKTInfo={revealCurrent,displayTitle,today,clock,data,nextDeadline,pinned,addSummary,validate,marker,extract,decode,factsFor,deadlineNote,upcoming,progress,listDeadlines,periodProgress};
+window.LTLSKTInfo={revealCurrent,displayTitle,today,clock,data,nextDeadline,pinned,listPinned,addSummary,validate,marker,extract,decode,factsFor,deadlineNote,upcoming,progress,listDeadlines,periodProgress};
 
 /* Trang kho lưu trữ là HTML tĩnh do CMS ghi; chỉ đổi cách hiển thị tiêu đề. */
 for(const a of document.querySelectorAll('.listing .item a'))a.textContent=displayTitle(a.textContent);
 if(document.querySelector('main.wrap .layout article.body')){const h=document.querySelector('.heading h1');if(h)h.textContent=displayTitle(h.textContent)}
 })();
+
 

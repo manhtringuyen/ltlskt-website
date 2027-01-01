@@ -41,9 +41,13 @@ def string(s,n):
 def validate_schedule(n):
     if not isinstance(n,dict): raise ValueError('Invalid schedule')
     out={}
+    has_scopes='pinHome' in n or 'pinCategory' in n
+    for key in ('pinHome','pinCategory'):
+        if key in n and not isinstance(n[key],bool): raise ValueError('Invalid pin scope')
+        if n.get(key) is True or (not has_scopes and n.get('pinnedUntil')): out[key]=True
     if n.get('pinnedUntil'):
         if not valid_date(n['pinnedUntil']): raise ValueError('Invalid pin date')
-        out['pinnedUntil']=n['pinnedUntil']
+        if out.get('pinHome') or out.get('pinCategory'): out['pinnedUntil']=n['pinnedUntil']
     if n.get('period'):
         p=n['period']
         if not isinstance(p,dict) or not valid_date(p.get('start')) or not valid_date(p.get('end')) or p['end']<=p['start']: raise ValueError('Invalid period')
