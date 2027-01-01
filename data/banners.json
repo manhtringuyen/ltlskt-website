@@ -22,6 +22,16 @@
           "path": "assets/banners/802b300141f5453bab3b061be5719e04.webp",
           "title": "",
           "alt": "26A05044-2"
+        },
+        {
+          "path": "assets/banners/1144592c370d415082cc94e145344c64.webp",
+          "title": "",
+          "alt": "2025_02_13 11_02 a.m. Office Lens"
+        },
+        {
+          "path": "assets/banners/7463ab3c47d241e1a6c16b4b8902b11d.webp",
+          "title": "",
+          "alt": "20250210_094433"
         }
       ]
     },
@@ -82,7 +92,7 @@
   "previous": {
     "home": {
       "mode": "slideshow",
-      "height": 400,
+      "height": 300,
       "opacity": 70,
       "interval": 7,
       "position": "center",
@@ -96,6 +106,11 @@
           "path": "assets/banners/1d7ab12674f14e2bacfb3998dd814619.webp",
           "title": "Gác chuông chùa Keo, Hưng Yên",
           "alt": "20260722_134355"
+        },
+        {
+          "path": "assets/banners/802b300141f5453bab3b061be5719e04.webp",
+          "title": "",
+          "alt": "26A05044-2"
         }
       ]
     },
@@ -206,6 +221,8 @@
     "assets/banners/1b4ad3c250094023986d23bdfd7454a2.webp",
     "assets/banners/c231a319e01740a69c09c477e6bebf7f.webp",
     "assets/banners/0ef71af250c348fcaddf907bcf7077bf.webp",
-    "assets/banners/e000d00ce13b4882acd70dcabd6f7f26.webp"
+    "assets/banners/e000d00ce13b4882acd70dcabd6f7f26.webp",
+    "assets/banners/1144592c370d415082cc94e145344c64.webp",
+    "assets/banners/7463ab3c47d241e1a6c16b4b8902b11d.webp"
   ]
 }
