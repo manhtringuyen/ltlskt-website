@@ -58,14 +58,19 @@
       "name": "Đỗ Trọng Chung",
       "title": "TS. KTS.",
       "position": "",
-      "email": "",
+      "email": "chungdt@huce.edu.vn",
       "bio": "",
-      "photo": "",
+      "photo": "assets/uploads/faculty-do-trong-chung-28262383361c463d1ea2b3a4b2acfc47707439fbcc6bebac0bb9926beb04a908.jpg",
       "cv": "",
       "googleScholar": "",
       "orcid": "",
       "education": [],
-      "teaching": [],
+      "teaching": [
+        "Cơ sở thiết kế 1, 2",
+        "Thuyết trình kiến trúc",
+        "Lý thuyết và Đồ án kiến trúc",
+        "Đồ án Tốt nghiệp"
+      ],
       "researchInterests": [],
       "professional": []
     },
