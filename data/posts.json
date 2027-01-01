@@ -236,17 +236,6 @@
     "syncLocked": false
   },
   {
-    "path": "2026/05/27/thong-bao-ke-hoach-va-danh-sach-sinh-vien-thuc-hien-chuyen-de-tong-hop-k67-hoc-ky-2-nam-hoc-2025-2026/index.html",
-    "title": "THÔNG BÁO KẾ HOẠCH VÀ DANH SÁCH SINH VIÊN THỰC HIỆN CHUYÊN ĐỀ TỔNG HỢP K67 HỌC KỲ 2 NĂM HỌC 2025-2026",
-    "date": "2026-05-27",
-    "category": "Chuyên đề",
-    "shortTitle": "",
-    "summary": "",
-    "wpId": 10293,
-    "source": "wordpress",
-    "syncLocked": false
-  },
-  {
     "title": "Chúc mừng NCS Lê Tiến Thuận – đánh giá luận án tiến sĩ tại đơn vị chuyên môn",
     "date": "2026-05-27",
     "category": "Nghiên cứu",
@@ -258,6 +247,17 @@
     "section": "research",
     "topic": "cong-bo",
     "subtopic": 3
+  },
+  {
+    "path": "2026/05/27/thong-bao-ke-hoach-va-danh-sach-sinh-vien-thuc-hien-chuyen-de-tong-hop-k67-hoc-ky-2-nam-hoc-2025-2026/index.html",
+    "title": "THÔNG BÁO KẾ HOẠCH VÀ DANH SÁCH SINH VIÊN THỰC HIỆN CHUYÊN ĐỀ TỔNG HỢP K67 HỌC KỲ 2 NĂM HỌC 2025-2026",
+    "date": "2026-05-27",
+    "category": "Chuyên đề",
+    "shortTitle": "",
+    "summary": "",
+    "wpId": 10293,
+    "source": "wordpress",
+    "syncLocked": false
   },
   {
     "path": "2026/05/22/thong-bao-cham-tien-do-1-do-an-tot-nghiep-dot-3-he-cu-nhan-nam-hoc-2025-2026/index.html",
@@ -2031,13 +2031,13 @@
     "path": "2023/06/04/day-la-cai-sai-voi-kien-truc-ngay-nay/index.html",
     "wpId": 8757,
     "source": "wordpress",
-    "syncLocked": false,
+    "syncLocked": true,
     "title": "Đây là cái sai với Kiến trúc ngày nay.",
     "date": "2023-06-04",
-    "category": "Thông báo",
+    "category": "Nghiên cứu",
     "shortTitle": "",
     "summary": "",
-    "updated": "2023-06-04T15:34:35Z"
+    "updated": "2027-01-01T04:42:54.149Z"
   },
   {
     "path": "2023/05/29/thong-bao-ve-lich-bao-ve-datn-dot-2/index.html",
