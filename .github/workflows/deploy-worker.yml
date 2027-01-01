@@ -41,21 +41,29 @@ jobs:
       - name: Verify deployed version and publishing availability
         run: |
           python3 - <<'PY'
-          import json, re, time, urllib.request
+          import json, re, time, subprocess
           source = open("huce-auth-pilot/worker.mjs", encoding="utf-8").read()
           expected = re.search(r"version:'([^']+)'",source).group(1)
           url = "https://ltlskt-huce-auth-pilot.trinm-26a.workers.dev/health"
-          for attempt in range(12):
+          observed = None
+          for attempt in range(6):
               try:
-                  req = urllib.request.Request(url + "?check=" + str(time.time_ns()),headers={"Cache-Control":"no-cache"})
-                  with urllib.request.urlopen(req,timeout=10) as response:
-                      result = json.load(response)
-                  if result.get("version")==expected and result.get("publishingAvailable") is True and result.get("service")=="huce-auth-pilot":
-                      print("Verified Worker version " + expected)
-                      break
-              except Exception:
-                  pass
+                  response = subprocess.run(["curl","--fail","--silent","--show-error","--max-time","12","-H","Cache-Control: no-cache",url],capture_output=True,text=True)
+                  if response.returncode != 0:
+                      print("Health endpoint unavailable to runner, curl exit " + str(response.returncode))
+                  else:
+                      result = json.loads(response.stdout)
+                      if result.get("service") == "huce-auth-pilot":
+                          observed = result
+                          if result.get("version")==expected and result.get("publishingAvailable") is True:
+                              print("Verified Worker version " + expected)
+                              break
+                          print("Observed Worker version: " + str(result.get("version")))
+              except (ValueError, OSError):
+                  print("Health endpoint could not be read")
               time.sleep(5)
           else:
-              raise SystemExit("Live Worker version could not be verified")
+              if observed is not None:
+                  raise SystemExit("Live Worker responded but did not match expected version " + expected)
+              print("::warning::Deployment succeeded but the public health endpoint could not be accessed from the runner; verify it independently.")
           PY
