@@ -1,0 +1,16 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import vm from 'node:vm';
+import {cms} from './cms.mjs';
+import {structureRequest} from './structure.mjs';
+const groups=JSON.parse(fs.readFileSync(new URL('../data/taxonomy.json',import.meta.url),'utf8'));
+const source=fs.readFileSync(new URL('../assets/taxonomy.js',import.meta.url),'utf8');
+const model=globalThis.LTLSKTStructure,head='a'.repeat(40);
+const ops=[{type:'add-tab',group:'training',topic:'hoc-phan',name:'Nguyên tắc kỹ thuật cơ bản'},{type:'rename-tab',group:'training',topic:'hoc-phan',tab:1,name:'Lịch sử kiến trúc I'},{type:'move-tab',group:'training',topic:'hoc-phan',tab:6,step:-1},{type:'toggle-tab',group:'training',topic:'hoc-phan',tab:2},{type:'add-direction',group:'research',topic:'huong-nghien-cuu',name:'Bảo tồn di sản'}];
+const run=ops=>ops.reduce(model.change,groups);
+test('stable ids and display ordering independent of stored tab indexes',()=>{let x=run(ops),i=x[1].items.find(i=>i[0]==='hoc-phan');assert.equal(i[3][6],'Nguyên tắc kỹ thuật cơ bản');assert.equal(i[4].originalLabels[1],'Lịch sử kiến trúc 1');assert.deepEqual(model.visibleTabs(i),[0,1,3,4,6,5]);assert.equal(model.courseList(x)[0][0],'lich-su-1');assert.equal(model.directions(x[2])[0][0],'huong-bao-ton-di-san');assert.equal(x[2].items[0][3].length,1)});
+test('protected routes and invalid operations cannot be removed',()=>{assert.throws(()=>run([{type:'toggle-topic',group:'training',topic:'hoc-phan'}]));assert.throws(()=>run([{type:'rename-tab',group:'training',topic:'hoc-phan',tab:0,name:'Khác'}]));assert.throws(()=>run([{type:'add-tab',group:'training',topic:'hoc-phan',name:'<script>'}]))});
+test('editor forbidden before repository connection',async()=>{for(const route of ['/cms/structure-read','/cms/structure-save'])await assert.rejects(cms(new Request('https://example.test',{method:'POST',body:'{}'}),{}, {role:'editor'},route,()=>{throw Error('must not connect')}),e=>e.status===403)});
+test('optimistic concurrency rejects obsolete revision',async()=>{await assert.rejects(cms(new Request('https://example.test',{method:'POST',body:JSON.stringify({expectedHead:'b'.repeat(40),ops})}),{}, {role:'admin'},'/cms/structure-save',async()=>({head:async()=>head})),e=>e.status===409)});
+test('save writes only canonical taxonomy and generated JavaScript, routes remain usable',async()=>{let result;const g={file:async p=>({text:p==='data/taxonomy.json'?JSON.stringify(groups):source}),commit:async(h,entries)=>{assert.equal(h,head);result=entries;return 'b'.repeat(40)}};const r=await structureRequest(g,head,{role:'admin'},'/cms/structure-save',{ops});assert.deepEqual(result.map(x=>x.path),['data/taxonomy.json','assets/taxonomy.js']);assert.equal(r.head,'b'.repeat(40));const context={window:{}};vm.runInNewContext(result[1].content,context);const tax=context.window.LTLSKTTaxonomy;assert.equal(tax.resolve({section:'training',topic:'hoc-phan',subtopic:6}).i[3][6],'Nguyên tắc kỹ thuật cơ bản');assert.equal(tax.resolve({section:'research',topic:'huong-nghien-cuu',subtopic:2}).t,0);assert.equal(tax.resolve({section:'research',topic:'huong-bao-ton-di-san',subtopic:0}).i[1],'Bảo tồn di sản')});

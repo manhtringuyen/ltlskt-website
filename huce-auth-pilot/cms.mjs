@@ -1,3 +1,4 @@
+import {structureRequest} from './structure.mjs';
 import {gh,installationToken,REPO} from './github.mjs';
 import {facultyRequest} from './faculty.mjs';
 import {bannerRequest} from './banners.mjs';
@@ -67,15 +68,16 @@ async function session(env,access,fetcher=fetch){const token=await installationT
   return {api,head,file,commit};
 }
 async function bodyJSON(req){const max=36*1024*1024;if(Number(req.headers.get('Content-Length')||0)>max)fail(413,'Yêu cầu quá lớn.');const reader=req.body?.getReader();if(!reader)fail(400,'Thiếu nội dung.');let size=0;const chunks=[];for(;;){const {value,done}=await reader.read();if(done)break;size+=value.length;if(size>max){await reader.cancel();fail(413,'Yêu cầu quá lớn.')}chunks.push(value)}let b=new Uint8Array(size),i=0;for(const c of chunks){b.set(c,i);i+=c.length}try{return JSON.parse(decoder.decode(b))}catch{fail(400,'Dữ liệu không hợp lệ.')}}
-export const CMS_ROUTES=['/cms/head','/cms/read','/cms/publish','/cms/trash','/cms/restore','/cms/purge','/cms/sync','/cms/banner-read','/cms/banner-save','/cms/faculty-read','/cms/faculty-save'];
+export const CMS_ROUTES=['/cms/head','/cms/read','/cms/publish','/cms/trash','/cms/restore','/cms/purge','/cms/sync','/cms/banner-read','/cms/banner-save','/cms/faculty-read','/cms/faculty-save','/cms/structure-read','/cms/structure-save'];
 export async function cms(req,env,actor,route,connect=session){
   if(!['admin','editor'].includes(actor.role))fail(403,'Không có quyền.');
-  const write=!['/cms/head','/cms/read','/cms/banner-read','/cms/faculty-read'].includes(route);
-  if(['/cms/purge','/cms/sync','/cms/banner-read','/cms/banner-save'].includes(route)&&actor.role!=='admin')fail(403,'Chỉ quản trị viên có quyền này.');
+  const write=!['/cms/head','/cms/read','/cms/banner-read','/cms/faculty-read','/cms/structure-read'].includes(route);
+  if(['/cms/purge','/cms/sync','/cms/banner-read','/cms/banner-save','/cms/structure-read','/cms/structure-save'].includes(route)&&actor.role!=='admin')fail(403,'Chỉ quản trị viên có quyền này.');
   const data=await bodyJSON(req);if(!data||typeof data!=='object'||Array.isArray(data))fail(400,'Yêu cầu không hợp lệ.');
   const g=await connect(env,write?'write':'read'),h=await g.head();
   if(route==='/cms/head')return {head:h};
   if(data.expectedHead!==h)fail(409,'Website vừa thay đổi. Tải lại trước khi tiếp tục.');
+  if(route==='/cms/structure-read'||route==='/cms/structure-save')return structureRequest(g,h,actor,route,data);
   if(route==='/cms/faculty-read'||route==='/cms/faculty-save')return facultyRequest(g,h,actor,route,data);
   if(route==='/cms/banner-read'||route==='/cms/banner-save')return bannerRequest(g,h,actor,route,data);
   if(route==='/cms/read'){
@@ -116,4 +118,5 @@ export async function cms(req,env,actor,route,connect=session){
   const newHead=await g.commit(h,entries,'HUCE CMS: '+({'/cms/publish':'lưu bài','/cms/trash':'chuyển vào thùng rác','/cms/restore':'khôi phục bài','/cms/purge':'bỏ khỏi thùng rác'}[route]||'cập nhật'));
   return {head:newHead,posts,trash,post};
 }
+
 

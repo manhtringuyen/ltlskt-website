@@ -1,7 +1,8 @@
 """Apply the public site theme to legacy articles at build time; preserve their content and paths."""
 from pathlib import Path
-import re, sys, json
+import re, sys, json, hashlib
 root=Path(sys.argv[1])
+taxonomy_version=hashlib.sha256((root/"assets/taxonomy.js").read_bytes()).hexdigest()[:12]
 headers=json.loads("{\"home\":\"<div class=\\\"utility\\\"><div class=\\\"wrap\\\"><span>Trường Đại học Xây dựng Hà Nội · Khoa Kiến trúc và Quy hoạch đô thị</span><span>HUCE</span></div></div><header class=\\\"brand\\\"><div class=\\\"wrap\\\"><a class=\\\"wordmark\\\" href=\\\"__ROOT__index.html\\\" aria-label=\\\"Trang chủ\\\"><img src=\\\"__ROOT__assets/department-logo.jpg\\\" width=\\\"60\\\" height=\\\"60\\\" alt=\\\"Logo bộ môn\\\"></a><div class=\\\"brandname\\\">NHÓM CHUYÊN MÔN<br>LÝ THUYẾT VÀ LỊCH SỬ KIẾN TRÚC<small>Department of Theory and History of Architecture</small></div></div></header><nav class=\\\"nav\\\" aria-label=\\\"Điều hướng chính\\\"><div class=\\\"wrap\\\"><a href=\\\"__ROOT__index.html\\\" aria-current=\\\"page\\\">Trang chủ</a><a href=\\\"__ROOT__thong-tin-chung/\\\">Thông tin chung</a><a href=\\\"__ROOT__dao-tao/\\\">Đào tạo</a><a href=\\\"__ROOT__nghien-cuu/\\\">Nghiên cứu khoa học</a><a href=\\\"__ROOT__kien-truc-muon-noi/\\\">Kiến trúc muôn nơi</a><a class=\\\"searchbtn\\\" href=\\\"__ROOT__tim-kiem/\\\"><span class=\\\"search-icon\\\" aria-hidden=\\\"true\\\"></span>Tìm kiếm</a></div></nav>\",\"general\":\"<div class=\\\"utility\\\"><div class=\\\"wrap\\\"><span>Trường Đại học Xây dựng Hà Nội · Khoa Kiến trúc và Quy hoạch đô thị</span><span>HUCE</span></div></div><header class=\\\"brand\\\"><div class=\\\"wrap\\\"><a class=\\\"wordmark\\\" href=\\\"__ROOT__index.html\\\" aria-label=\\\"Trang chủ\\\"><img src=\\\"__ROOT__assets/department-logo.jpg\\\" width=\\\"60\\\" height=\\\"60\\\" alt=\\\"Logo bộ môn\\\"></a><div class=\\\"brandname\\\">NHÓM CHUYÊN MÔN<br>LÝ THUYẾT VÀ LỊCH SỬ KIẾN TRÚC<small>Department of Theory and History of Architecture</small></div></div></header><nav class=\\\"nav\\\" aria-label=\\\"Điều hướng chính\\\"><div class=\\\"wrap\\\"><a href=\\\"__ROOT__index.html\\\">Trang chủ</a><a href=\\\"__ROOT__thong-tin-chung/\\\" aria-current=\\\"page\\\">Thông tin chung</a><a href=\\\"__ROOT__dao-tao/\\\">Đào tạo</a><a href=\\\"__ROOT__nghien-cuu/\\\">Nghiên cứu khoa học</a><a href=\\\"__ROOT__kien-truc-muon-noi/\\\">Kiến trúc muôn nơi</a><a class=\\\"searchbtn\\\" href=\\\"__ROOT__tim-kiem/\\\"><span class=\\\"search-icon\\\" aria-hidden=\\\"true\\\"></span>Tìm kiếm</a></div></nav>\",\"training\":\"<div class=\\\"utility\\\"><div class=\\\"wrap\\\"><span>Trường Đại học Xây dựng Hà Nội · Khoa Kiến trúc và Quy hoạch đô thị</span><span>HUCE</span></div></div><header class=\\\"brand\\\"><div class=\\\"wrap\\\"><a class=\\\"wordmark\\\" href=\\\"__ROOT__index.html\\\" aria-label=\\\"Trang chủ\\\"><img src=\\\"__ROOT__assets/department-logo.jpg\\\" width=\\\"60\\\" height=\\\"60\\\" alt=\\\"Logo bộ môn\\\"></a><div class=\\\"brandname\\\">NHÓM CHUYÊN MÔN<br>LÝ THUYẾT VÀ LỊCH SỬ KIẾN TRÚC<small>Department of Theory and History of Architecture</small></div></div></header><nav class=\\\"nav\\\" aria-label=\\\"Điều hướng chính\\\"><div class=\\\"wrap\\\"><a href=\\\"__ROOT__index.html\\\">Trang chủ</a><a href=\\\"__ROOT__thong-tin-chung/\\\">Thông tin chung</a><a href=\\\"__ROOT__dao-tao/\\\" aria-current=\\\"page\\\">Đào tạo</a><a href=\\\"__ROOT__nghien-cuu/\\\">Nghiên cứu khoa học</a><a href=\\\"__ROOT__kien-truc-muon-noi/\\\">Kiến trúc muôn nơi</a><a class=\\\"searchbtn\\\" href=\\\"__ROOT__tim-kiem/\\\"><span class=\\\"search-icon\\\" aria-hidden=\\\"true\\\"></span>Tìm kiếm</a></div></nav>\",\"research\":\"<div class=\\\"utility\\\"><div class=\\\"wrap\\\"><span>Trường Đại học Xây dựng Hà Nội · Khoa Kiến trúc và Quy hoạch đô thị</span><span>HUCE</span></div></div><header class=\\\"brand\\\"><div class=\\\"wrap\\\"><a class=\\\"wordmark\\\" href=\\\"__ROOT__index.html\\\" aria-label=\\\"Trang chủ\\\"><img src=\\\"__ROOT__assets/department-logo.jpg\\\" width=\\\"60\\\" height=\\\"60\\\" alt=\\\"Logo bộ môn\\\"></a><div class=\\\"brandname\\\">NHÓM CHUYÊN MÔN<br>LÝ THUYẾT VÀ LỊCH SỬ KIẾN TRÚC<small>Department of Theory and History of Architecture</small></div></div></header><nav class=\\\"nav\\\" aria-label=\\\"Điều hướng chính\\\"><div class=\\\"wrap\\\"><a href=\\\"__ROOT__index.html\\\">Trang chủ</a><a href=\\\"__ROOT__thong-tin-chung/\\\">Thông tin chung</a><a href=\\\"__ROOT__dao-tao/\\\">Đào tạo</a><a href=\\\"__ROOT__nghien-cuu/\\\" aria-current=\\\"page\\\">Nghiên cứu khoa học</a><a href=\\\"__ROOT__kien-truc-muon-noi/\\\">Kiến trúc muôn nơi</a><a class=\\\"searchbtn\\\" href=\\\"__ROOT__tim-kiem/\\\"><span class=\\\"search-icon\\\" aria-hidden=\\\"true\\\"></span>Tìm kiếm</a></div></nav>\",\"search\":\"<div class=\\\"utility\\\"><div class=\\\"wrap\\\"><span>Trường Đại học Xây dựng Hà Nội · Khoa Kiến trúc và Quy hoạch đô thị</span><span>HUCE</span></div></div><header class=\\\"brand\\\"><div class=\\\"wrap\\\"><a class=\\\"wordmark\\\" href=\\\"__ROOT__index.html\\\" aria-label=\\\"Trang chủ\\\"><img src=\\\"__ROOT__assets/department-logo.jpg\\\" width=\\\"60\\\" height=\\\"60\\\" alt=\\\"Logo bộ môn\\\"></a><div class=\\\"brandname\\\">NHÓM CHUYÊN MÔN<br>LÝ THUYẾT VÀ LỊCH SỬ KIẾN TRÚC<small>Department of Theory and History of Architecture</small></div></div></header><nav class=\\\"nav\\\" aria-label=\\\"Điều hướng chính\\\"><div class=\\\"wrap\\\"><a href=\\\"__ROOT__index.html\\\">Trang chủ</a><a href=\\\"__ROOT__thong-tin-chung/\\\">Thông tin chung</a><a href=\\\"__ROOT__dao-tao/\\\">Đào tạo</a><a href=\\\"__ROOT__nghien-cuu/\\\">Nghiên cứu khoa học</a><a href=\\\"__ROOT__kien-truc-muon-noi/\\\">Kiến trúc muôn nơi</a><a class=\\\"searchbtn\\\" href=\\\"__ROOT__tim-kiem/\\\" aria-current=\\\"page\\\"><span class=\\\"search-icon\\\" aria-hidden=\\\"true\\\"></span>Tìm kiếm</a></div></nav>\",\"archive\":\"<div class=\\\"utility\\\"><div class=\\\"wrap\\\"><span>Trường Đại học Xây dựng Hà Nội · Khoa Kiến trúc và Quy hoạch đô thị</span><span>HUCE</span></div></div><header class=\\\"brand\\\"><div class=\\\"wrap\\\"><a class=\\\"wordmark\\\" href=\\\"__ROOT__index.html\\\" aria-label=\\\"Trang chủ\\\"><img src=\\\"__ROOT__assets/department-logo.jpg\\\" width=\\\"60\\\" height=\\\"60\\\" alt=\\\"Logo bộ môn\\\"></a><div class=\\\"brandname\\\">NHÓM CHUYÊN MÔN<br>LÝ THUYẾT VÀ LỊCH SỬ KIẾN TRÚC<small>Department of Theory and History of Architecture</small></div></div></header><nav class=\\\"nav\\\" aria-label=\\\"Điều hướng chính\\\"><div class=\\\"wrap\\\"><a href=\\\"__ROOT__index.html\\\">Trang chủ</a><a href=\\\"__ROOT__thong-tin-chung/\\\">Thông tin chung</a><a href=\\\"__ROOT__dao-tao/\\\">Đào tạo</a><a href=\\\"__ROOT__nghien-cuu/\\\">Nghiên cứu khoa học</a><a href=\\\"__ROOT__kien-truc-muon-noi/\\\">Kiến trúc muôn nơi</a><a class=\\\"searchbtn\\\" href=\\\"__ROOT__tim-kiem/\\\"><span class=\\\"search-icon\\\" aria-hidden=\\\"true\\\"></span>Tìm kiếm</a></div></nav>\"}")
 footer="<footer class=\"footer\"><div class=\"wrap\"><div><strong>Nhóm chuyên môn Lý thuyết và Lịch sử Kiến trúc</strong><p>Khoa Kiến trúc và Quy hoạch đô thị · Trường Đại học Xây dựng Hà Nội</p><p>Liên hệ: <a href=\"mailto:bm.ltlskt@huce.edu.vn\">bm.ltlskt@huce.edu.vn</a></p></div><nav aria-label=\"Liên kết cuối trang\"><a href=\"__ROOT__thong-tin-chung/\">Thông tin chung</a><a href=\"__ROOT__dao-tao/\">Đào tạo</a><a href=\"__ROOT__nghien-cuu/\">Nghiên cứu khoa học</a><a href=\"__ROOT__kien-truc-muon-noi/\">Kiến trúc muôn nơi</a><a id=\"noi-bo\" href=\"https://drive.google.com/\">Tài nguyên nội bộ (Google Drive)</a><a href=\"__ROOT__admin/\">Quản lý website</a></nav></div></footer>"
 files=[p for p in root.glob('20[0-9][0-9]/**/index.html')]
@@ -12,7 +13,7 @@ for p in files:
     if '#ltlskt-video' in html and 'assets/youtube.js' not in html:
         html=html.replace('</head>',f'<script defer src="{prefix}assets/youtube.js?v=1"></script></head>',1)
         p.write_text(html,encoding='utf-8')
-    if 'assets/site-theme.css?v=visual-20270101' in html and 'kien-truc-muon-noi/' in html:
+    if 'assets/site-theme.css?v=structure-20270101' in html and 'kien-truc-muon-noi/' in html:
         continue
     html,n=re.subn(r'<div class="utility">[\s\S]*?</nav>',lambda m:headers['archive'].replace('__ROOT__',prefix),html,count=1)
     if n!=1:
@@ -20,7 +21,7 @@ for p in files:
         continue
     html=re.sub(r'<footer(?:\s[^>]*)?>[\s\S]*?</footer>',lambda m:footer.replace('__ROOT__',prefix),html,count=1)
     html=re.sub(r'<link rel="stylesheet" href="[^"]*assets/site-theme\.css[^\"]*">','',html)
-    html=html.replace('</head>',f'<link rel="stylesheet" href="{prefix}assets/site-theme.css?v=visual-20270101"></head>',1)
+    html=html.replace('</head>',f'<link rel="stylesheet" href="{prefix}assets/site-theme.css?v=structure-20270101"></head>',1)
     p.write_text(html,encoding='utf-8')
     count+=1
 print(f'Themed {count} legacy articles; {len(files)} total archive pages.')
@@ -35,14 +36,14 @@ for p in files:
     if 'class="layout"' not in html or 'article class="body"' not in html:
         continue
     prefix='../' * (len(p.relative_to(root).parts)-1)
-    html=re.sub(r'(assets/site-theme\.css)\?v=[\w.-]+',r'\g<1>?v=visual-20270101',html)
+    html=re.sub(r'(assets/site-theme\.css)\?v=[\w.-]+',r'\g<1>?v=structure-20270101',html)
     html=re.sub(r'<a class="admin-login"[^>]*>[^<]*</a>','',html,count=1)
     if 'assets/article-context.js?v=faculty-2' not in html:
-        html=html.replace('</head>',f'<script defer src="{prefix}assets/taxonomy.js?v=pin-highlight-2"></script><script defer src="{prefix}assets/student-info.js?v=visual-20270101"></script><script defer src="{prefix}assets/article-context.js?v=faculty-2"></script></head>',1)
+        html=html.replace('</head>',f'<script defer src="{prefix}assets/taxonomy.js?v=pin-highlight-2"></script><script defer src="{prefix}assets/student-info.js?v=structure-20270101"></script><script defer src="{prefix}assets/article-context.js?v=faculty-2"></script></head>',1)
     for asset in ('taxonomy.js','student-info.js','article-context.js'):
-        html=re.sub(r'(assets/'+re.escape(asset)+r')\?v=[\w.-]+',lambda m: m.group(1)+'?v='+('faculty-2' if asset=='article-context.js' else 'visual-20270101'),html)
+        html=re.sub(r'(assets/'+re.escape(asset)+r')\?v=[\w.-]+',lambda m: m.group(1)+'?v='+('faculty-2' if asset=='article-context.js' else 'structure-20270101'),html)
     if 'assets/student-info.js' not in html:
-        html=html.replace('</head>',f'<script defer src="{prefix}assets/student-info.js?v=visual-20270101"></script></head>',1)
+        html=html.replace('</head>',f'<script defer src="{prefix}assets/student-info.js?v=structure-20270101"></script></head>',1)
     p.write_text(html,encoding='utf-8')
 
 
@@ -52,7 +53,7 @@ for rel in ('tin-tuc/index.html','gioithieu/index.html','doi-ngu/index.html','gi
     if not file.is_file(): continue
     html=file.read_text(encoding='utf-8')
     for asset in ('site-theme.css','taxonomy.js','student-info.js'):
-        html=re.sub(r'(assets/'+re.escape(asset)+r')\?v=[\w.-]+',r'\g<1>?v=visual-20270101',html)
+        html=re.sub(r'(assets/'+re.escape(asset)+r')\?v=[\w.-]+',r'\g<1>?v=structure-20270101',html)
     file.write_text(html,encoding='utf-8')
 
 
@@ -61,7 +62,7 @@ for rel in ('index.html','thong-tin-chung/index.html','dao-tao/index.html','nghi
     if not file.is_file(): continue
     html=file.read_text(encoding='utf-8')
     for asset in ('site-theme.css','taxonomy.js','student-info.js','portal.js','admin.js','admin.css'):
-        version='dashboard-20270101' if asset in ('admin.js','admin.css') else 'visual-20270101'
+        version='structure-20270101' if asset in ('admin.js','admin.css') else 'structure-20270101'
         html=re.sub(r'('+re.escape(asset)+r')\?v=[\w.-]+',lambda m: m.group(1)+'?v='+version,html)
     file.write_text(html,encoding='utf-8')
 
@@ -71,6 +72,8 @@ for file in root.rglob('index.html'):
     html=file.read_text(encoding='utf-8')
     updated=re.sub(r'(assets/(?:site-theme|articles)\.css)(?:\?v=[\w.-]+)?(?=")',r'\g<1>?v=footer-20270101',html)
     if file.relative_to(root).as_posix()=='admin/index.html':
-        updated=re.sub(r'(href="admin\.css)(?:\?v=[\w.-]+)?(?=")',r'\g<1>?v=dashboard-20270101',updated)
+        updated=re.sub(r'(href="admin\.css)(?:\?v=[\w.-]+)?(?=")',r'\g<1>?v=structure-20270101',updated)
+    updated=re.sub(r'(assets/taxonomy\.js)(?:\?v=[\w.-]+)?(?=")',lambda m:m.group(1)+'?v='+taxonomy_version,updated)
     if updated!=html:
         file.write_text(updated,encoding='utf-8')
+
