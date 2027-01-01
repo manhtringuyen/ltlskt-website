@@ -62,7 +62,7 @@ for rel in ('index.html','thong-tin-chung/index.html','dao-tao/index.html','nghi
     if not file.is_file(): continue
     html=file.read_text(encoding='utf-8')
     for asset in ('site-theme.css','taxonomy.js','student-info.js','portal.js','admin.js','admin.css'):
-        version='structure-20270101' if asset in ('admin.js','admin.css') else 'structure-20270101'
+        version='section-20270101' if asset in ('admin.js','admin.css','portal.js') else 'structure-20270101'
         html=re.sub(r'('+re.escape(asset)+r')\?v=[\w.-]+',lambda m: m.group(1)+'?v='+version,html)
     file.write_text(html,encoding='utf-8')
 
@@ -72,8 +72,9 @@ for file in root.rglob('index.html'):
     html=file.read_text(encoding='utf-8')
     updated=re.sub(r'(assets/(?:site-theme|articles)\.css)(?:\?v=[\w.-]+)?(?=")',r'\g<1>?v=footer-20270101',html)
     if file.relative_to(root).as_posix()=='admin/index.html':
-        updated=re.sub(r'(href="admin\.css)(?:\?v=[\w.-]+)?(?=")',r'\g<1>?v=structure-20270101',updated)
+        updated=re.sub(r'(href="admin\.css)(?:\?v=[\w.-]+)?(?=")',r'\g<1>?v=section-20270101',updated)
     updated=re.sub(r'(assets/taxonomy\.js)(?:\?v=[\w.-]+)?(?=")',lambda m:m.group(1)+'?v='+taxonomy_version,updated)
     if updated!=html:
         file.write_text(updated,encoding='utf-8')
+
 
