@@ -101,9 +101,9 @@
       "end": "",
       "images": [
         {
-          "path": "assets/banners/00175a4a2200451cb2442077ea00949a.webp",
+          "path": "assets/banners/cd825a81aa8d4cef98da86565134359a.webp",
           "title": "",
-          "alt": "IMG_20261120_144212"
+          "alt": "IMG_20261114_152059"
         }
       ]
     }
@@ -193,7 +193,25 @@
         }
       ]
     },
-    "giao-trinh": null
+    "giao-trinh": {
+      "mode": "static",
+      "height": 250,
+      "opacity": 60,
+      "interval": 7,
+      "position": "center",
+      "transition": "fade",
+      "autoplay": true,
+      "fixedTitle": true,
+      "start": "",
+      "end": "",
+      "images": [
+        {
+          "path": "assets/banners/00175a4a2200451cb2442077ea00949a.webp",
+          "title": "",
+          "alt": "IMG_20261120_144212"
+        }
+      ]
+    }
   },
   "library": [
     "assets/banners/492019b2633342c58e74db40ccfb6f40.webp",
@@ -215,6 +233,7 @@
     "assets/banners/e000d00ce13b4882acd70dcabd6f7f26.webp",
     "assets/banners/1144592c370d415082cc94e145344c64.webp",
     "assets/banners/7463ab3c47d241e1a6c16b4b8902b11d.webp",
-    "assets/banners/00175a4a2200451cb2442077ea00949a.webp"
+    "assets/banners/00175a4a2200451cb2442077ea00949a.webp",
+    "assets/banners/cd825a81aa8d4cef98da86565134359a.webp"
   ]
 }
