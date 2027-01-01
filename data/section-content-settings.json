@@ -2,8 +2,12 @@
   "general/gioi-thieu/0": {
     "heading": "",
     "mode": "content",
-    "updated": "2027-01-01T09:20:00.934Z",
+    "updated": "2027-01-01T09:22:26.938Z",
     "history": [
+      {
+        "ref": "0e03fa4200f1e28f67da2657c4ba8ce4d6a0a36b",
+        "date": "2027-01-01T09:20:00.934Z"
+      },
       {
         "ref": "0a318c8fcd6c1b176fc2e199068dc3bfa652752a",
         "date": "2027-01-01T09:17:57.688Z"
