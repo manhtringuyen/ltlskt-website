@@ -106,6 +106,25 @@
           "alt": "IMG_20261114_152059"
         }
       ]
+    },
+    "dao-tao": {
+      "mode": "static",
+      "height": 250,
+      "opacity": 60,
+      "interval": 7,
+      "position": "center",
+      "transition": "fade",
+      "autoplay": true,
+      "fixedTitle": true,
+      "start": "",
+      "end": "",
+      "images": [
+        {
+          "path": "assets/banners/2910487261d646018e1f1ef65c7f5a2d.webp",
+          "title": "",
+          "alt": "IMG_1774516942187_1774568622898"
+        }
+      ]
     }
   },
   "previous": {
@@ -135,35 +154,7 @@
     },
     "doi-ngu": null,
     "gioithieu": null,
-    "dao-tao": {
-      "mode": "slideshow",
-      "height": 170,
-      "opacity": 60,
-      "interval": 5,
-      "position": "center",
-      "transition": "fade",
-      "autoplay": true,
-      "fixedTitle": true,
-      "start": "",
-      "end": "",
-      "images": [
-        {
-          "path": "assets/banners/a293d95b4f0e453c920c62e9a1b12b86.webp",
-          "title": "",
-          "alt": "20260206_103612"
-        },
-        {
-          "path": "assets/banners/b8dfcdd1452e44cdab2d879c606e1987.webp",
-          "title": "",
-          "alt": "20260206_092730"
-        },
-        {
-          "path": "assets/banners/9e3705f828634a419352a3d19948341b.webp",
-          "title": "",
-          "alt": "20260521_171442"
-        }
-      ]
-    },
+    "dao-tao": null,
     "nghien-cuu": {
       "mode": "slideshow",
       "height": 170,
@@ -234,6 +225,7 @@
     "assets/banners/1144592c370d415082cc94e145344c64.webp",
     "assets/banners/7463ab3c47d241e1a6c16b4b8902b11d.webp",
     "assets/banners/00175a4a2200451cb2442077ea00949a.webp",
-    "assets/banners/cd825a81aa8d4cef98da86565134359a.webp"
+    "assets/banners/cd825a81aa8d4cef98da86565134359a.webp",
+    "assets/banners/2910487261d646018e1f1ef65c7f5a2d.webp"
   ]
 }
