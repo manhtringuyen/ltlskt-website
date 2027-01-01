@@ -61,5 +61,6 @@ for rel in ('index.html','thong-tin-chung/index.html','dao-tao/index.html','nghi
     if not file.is_file(): continue
     html=file.read_text(encoding='utf-8')
     for asset in ('site-theme.css','taxonomy.js','student-info.js','portal.js','admin.js','admin.css'):
-        html=re.sub(r'('+re.escape(asset)+r')\?v=[\w.-]+',r'\g<1>?v=pin-highlight-2',html)
+        version='no-original-link-1' if asset=='portal.js' else 'pin-highlight-2'
+        html=re.sub(r'('+re.escape(asset)+r')\?v=[\w.-]+',lambda m: m.group(1)+'?v='+version,html)
     file.write_text(html,encoding='utf-8')
