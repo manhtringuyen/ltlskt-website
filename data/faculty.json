@@ -99,7 +99,7 @@
       "position": "",
       "email": "",
       "bio": "",
-      "photo": "",
+      "photo": "assets/uploads/faculty-vu-thi-ngoc-anh-d098b5b9ad9ffad674db17893eb30f39d97a858bf2ae0a9645e03190fbd2d15f.jpg",
       "cv": "",
       "googleScholar": "",
       "orcid": "",
@@ -353,6 +353,18 @@
     {
       "facultyId": "do-trong-chung",
       "path": "2022/10/18/thiet-ke-khong-gian-khoa-dieu-tri-bang-phuong-phap-phong-xatrong-cac-benh-vien-hien-dai/index.html",
+      "type": "publication",
+      "role": "author"
+    },
+    {
+      "facultyId": "vu-thi-ngoc-anh",
+      "path": "2023/03/21/tinh-ban-dia-cua-kien-truc-art-deco-ha-noi/index.html",
+      "type": "publication",
+      "role": "author"
+    },
+    {
+      "facultyId": "vu-thi-ngoc-anh",
+      "path": "2019/01/16/kien-truc-art-deco-la-gi/index.html",
       "type": "publication",
       "role": "author"
     }
