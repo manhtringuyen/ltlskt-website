@@ -1,0 +1,61 @@
+name: Triển khai Cloudflare Worker LTLSKT
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'huce-auth-pilot/**'
+      - '.github/workflows/deploy-worker.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ltlskt-cloudflare-worker-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout trusted main branch
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Run CMS regression tests
+        run: node --test huce-auth-pilot/*test.mjs
+      - name: Deploy existing Worker, preserve dashboard variables
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          WRANGLER_SEND_METRICS: 'false'
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "::error::Cloudflare deployment secrets are missing."
+            exit 1
+          fi
+          npx --yes wrangler@4 deploy --config huce-auth-pilot/wrangler.toml --keep-vars
+      - name: Verify deployed version and publishing availability
+        run: |
+          python3 - <<'PY'
+          import json, re, time, urllib.request
+          source = open("huce-auth-pilot/worker.mjs", encoding="utf-8").read()
+          expected = re.search(r"version:'([^']+)'",source).group(1)
+          url = "https://ltlskt-huce-auth-pilot.trinm-26a.workers.dev/health"
+          for attempt in range(12):
+              try:
+                  req = urllib.request.Request(url + "?check=" + str(time.time_ns()),headers={"Cache-Control":"no-cache"})
+                  with urllib.request.urlopen(req,timeout=10) as response:
+                      result = json.load(response)
+                  if result.get("version")==expected and result.get("publishingAvailable") is True and result.get("service")=="huce-auth-pilot":
+                      print("Verified Worker version " + expected)
+                      break
+              except Exception:
+                  pass
+              time.sleep(5)
+          else:
+              raise SystemExit("Live Worker version could not be verified")
+          PY
