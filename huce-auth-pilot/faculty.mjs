@@ -1,0 +1,14 @@
+const fail=(status,message)=>{throw Object.assign(new Error(message),{status})};
+const PATH=/^\d{4}\/\d{2}\/\d{2}\/[a-z0-9][a-z0-9-]*\/index\.html$/;
+const ID=/^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const types=['publication','research','project','teaching','activity','other'];
+const roles=['author','coauthor','lead','member','advisor','participant','related'];
+const fields=['title','position','email','bio','photo','cv'];
+const lists=['education','teaching','researchInterests','professional'];
+function str(v,max=300){if(typeof v!=='string'||v.length>max)fail(400,'Trường dữ liệu hồ sơ không hợp lệ.');return v.trim()}
+function url(v,photo=false){if(!v)return '';if(/^assets\/uploads\/[a-zA-Z0-9._-]+$/.test(v)&&(!photo||/\.(jpe?g|png|webp|gif)$/i.test(v)))return v;if(!photo){try{const u=new URL(v);if(u.protocol==='https:'&&!u.username&&!u.password)return u.href}catch{}}fail(400,'Đường dẫn ảnh hoặc CV không hợp lệ.')}
+export function validateFaculty(d,posts,previous){if(!d||d.version!==1||!Array.isArray(d.profiles)||!Array.isArray(d.relations)||d.profiles.length>250||d.relations.length>15000)fail(400,'Danh mục giảng viên không hợp lệ.');
+const ids=new Set(),paths=new Set(posts.map(p=>p.path)),oldPaths=new Set((previous?.relations||[]).map(r=>r.path));
+const profiles=d.profiles.map(p=>{if(!p||typeof p.id!=='string'||p.id.length>100||!ID.test(p.id)||ids.has(p.id)||!['staff','guest'].includes(p.kind))fail(400,'Mã giảng viên không hợp lệ hoặc bị trùng.');ids.add(p.id);const v={id:p.id,kind:p.kind,name:str(p.name,150)};if(!v.name)fail(400,'Thiếu họ tên.');for(const k of fields)v[k]=str(p[k]??'',k==='bio'?6000:1000);if(v.email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email))fail(400,'Email không hợp lệ.');v.photo=url(v.photo,true);v.cv=url(v.cv);for(const k of lists){if(!Array.isArray(p[k])||p[k].length>100)fail(400,'Danh sách hồ sơ không hợp lệ.');v[k]=p[k].map(x=>str(x,1000)).filter(Boolean)}return v});
+const seen=new Set();const relations=d.relations.map(r=>{if(!r||!ids.has(r.facultyId)||!PATH.test(r.path)||(!paths.has(r.path)&&!oldPaths.has(r.path))||!types.includes(r.type)||!roles.includes(r.role))fail(400,'Tham chiếu giảng viên không hợp lệ.');const k=[r.facultyId,r.path,r.type,r.role].join('|');if(seen.has(k))fail(400,'Tham chiếu bị trùng.');seen.add(k);return {facultyId:r.facultyId,path:r.path,type:r.type,role:r.role}});return {version:1,profiles,relations}}
+export async function facultyRequest(g,h,actor,route,data){if(!['admin','editor'].includes(actor.role))fail(403,'Không có quyền quản lý hồ sơ.');const old=JSON.parse((await g.file('data/faculty.json',h)).text);if(route==='/cms/faculty-read')return {head:h,data:old};const posts=JSON.parse((await g.file('data/posts.json',h)).text);const next=validateFaculty(data.data,posts,old);return {head:await g.commit(h,[{path:'data/faculty.json',mode:'100644',type:'blob',content:JSON.stringify(next,null,2)+'\n'}],'HUCE CMS: cập nhật hồ sơ và tham chiếu giảng viên'),data:next}}

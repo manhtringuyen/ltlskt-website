@@ -52,3 +52,5 @@ html,body,body *{font-family:Tahoma,Verdana,Arial,sans-serif!important}
 
 
 .extra-route-box{border:1px solid #d9d7cf;margin:14px 0;padding:10px;min-width:0}.extra-route-box legend{font-weight:bold}.extra-route{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:8px;align-items:end;margin-bottom:10px}.extra-route label{min-width:0}.extra-route select{width:100%;min-width:0}.extra-route button{margin-bottom:3px}@media(max-width:760px){.extra-route{grid-template-columns:1fr 1fr}.extra-route button{justify-self:start}}@media(max-width:440px){.extra-route{grid-template-columns:1fr}}
+
+.faculty-admin-dialog{width:min(850px,94vw);max-height:90vh;overflow:auto}.faculty-form{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}.faculty-field{display:flex;flex-direction:column;gap:5px}.faculty-field:has(textarea){grid-column:1/-1}.faculty-relation{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #ddd}.faculty-admin-dialog select{max-width:100%}@media(max-width:600px){.faculty-form{grid-template-columns:1fr}}

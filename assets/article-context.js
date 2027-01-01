@@ -18,6 +18,8 @@ const link=(label,url,current)=>{const a=document.createElement('a');a.textConte
 document.body.classList.add('article-context');main.style.setProperty('--tone','var(--'+g.key+')');
 const nav=document.querySelector('.nav');if(nav)for(const a of nav.querySelectorAll('a')){if(new URL(a.href).pathname===new URL(g.slug+'/',root).pathname)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}
 window.LTLSKTInfo?.addSummary(body,path);
+const faculty=()=>window.LTLSKTFaculty?Promise.resolve(window.LTLSKTFaculty):new Promise((ok,bad)=>{const s=document.createElement('script');s.src=new URL('assets/faculty.js?v=1',root);s.onload=()=>ok(window.LTLSKTFaculty);s.onerror=bad;document.head.append(s)});
+faculty().then(f=>f.article(body,path)).catch(()=>{});
 const back=main.querySelector('a.back');if(back){back.href=route(i,t);back.textContent='← Quay lại danh sách'}
 const typ=heading.querySelector('.type');if(typ)typ.remove();
 const band=document.createElement('div');band.className='article-section-tabs';

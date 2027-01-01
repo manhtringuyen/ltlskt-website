@@ -3,7 +3,7 @@
   const REPO='manhtringuyen/ltlskt-website', BRANCH='main', API='https://api.github.com';
   const SITE=new URL('../',location.href), $=id=>document.getElementById(id);
   const ed=$('editor'), els={title:$('title'),date:$('date'),category:$('category'),shortTitle:$('short-title'),summary:$('summary')};
-  let googleToken='',googleRole='',albumSupported=false,bannerSupported=false,formatSupported=false,trash={items:[],purged:[]},trashView=false;
+  let facultySupported=false,googleToken='',googleRole='',albumSupported=false,bannerSupported=false,formatSupported=false,trash={items:[],purged:[]},trashView=false;
   const WORKER='https://ltlskt-huce-auth-pilot.trinm-26a.workers.dev', CLIENT='48331430087-ulnapltam1jp8k7s39tjcnje18pib0v1.apps.googleusercontent.com';
   let sessionReady=false,sessionIdentity='',sessionTimer=null;
   // Remember only the user's preference; never persist Google credentials or GitHub tokens.
@@ -164,7 +164,7 @@ const TEXT_BLOCK=new Set(['p','div','h2','h3','h4','li','blockquote','td','th'])
   }
   function showSession(identity,label,expires=0){
     sessionIdentity=identity;sessionReady=true;
-    $('auth-chip').textContent=label;$('sync-admin-controls').hidden=!admin();$('banner-open').hidden=!(googleRole==='admin'&&bannerSupported);
+    $('auth-chip').textContent=label;$('sync-admin-controls').hidden=!admin();$('banner-open').hidden=!(googleRole==='admin'&&bannerSupported);$('faculty-open').hidden=!['admin','editor'].includes(googleRole);
     $('login-screen').hidden=true;$('login-screen').inert=true;
     $('management-area').hidden=false;$('management-area').inert=false;
     clearTimeout(sessionTimer);
@@ -173,7 +173,7 @@ const TEXT_BLOCK=new Set(['p','div','h2','h3','h4','li','blockquote','td','th'])
   function expireSession(){
     if(busy){sessionTimer=setTimeout(expireSession,1000);return}
     sessionReady=false;googleToken='';googleRole='';token='';syncConfig=null;
-    for(const id of ['preview-dialog','link-dialog','youtube-dialog','table-dialog','merge-dialog','album-dialog','banner-dialog'])if($(id).open)$(id).close();
+    for(const id of ['preview-dialog','link-dialog','youtube-dialog','table-dialog','merge-dialog','album-dialog','banner-dialog','faculty-dialog'])if($(id).open)$(id).close();
     $('management-area').hidden=true;$('management-area').inert=true;
     $('login-screen').hidden=false;$('login-screen').inert=false;$('google-help').hidden=true;
     display('auth-status','Phiên đăng nhập đã hết hạn. Đăng nhập lại bằng cùng tài khoản để tiếp tục.');
@@ -246,7 +246,7 @@ const TEXT_BLOCK=new Set(['p','div','h2','h3','h4','li','blockquote','td','th'])
   async function connectGoogle(result){
     if(busy||token||sessionReady||!result?.credential)return;$('google-help').hidden=true;googleToken=result.credential;setBusy(true);display('auth-status','Đang xác minh tài khoản…');
     try{const info=await cms('/session');if(info.enrollmentOnly){$('google-help').hidden=false;throw Error('Tài khoản chưa được kích hoạt. Vui lòng xác minh tài khoản.');}if(!info.publishingAvailable||!['admin','editor'].includes(info.role))throw Error('Chức năng xuất bản Google chưa triển khai xong.');
-      checkSessionIdentity(info.email);googleRole=info.role;albumSupported=info.editorFeatures?.includes('table-album-v1')===true;bannerSupported=info.editorFeatures?.includes('banner-v1')===true;formatSupported=info.editorFeatures?.includes('text-format-v1')===true;const h=await getHead(),stale=!!(editing&&head&&head!==h);posts=await currentPosts(h);trash=await currentTrash(h);if(!stale)head=h;trashView=false;
+      checkSessionIdentity(info.email);googleRole=info.role;facultySupported=info.editorFeatures?.includes('faculty-v1')===true;albumSupported=info.editorFeatures?.includes('table-album-v1')===true;bannerSupported=info.editorFeatures?.includes('banner-v1')===true;formatSupported=info.editorFeatures?.includes('text-format-v1')===true;const h=await getHead(),stale=!!(editing&&head&&head!==h);posts=await currentPosts(h);trash=await currentTrash(h);if(!stale)head=h;trashView=false;
       renderList();await loadSync(true);showSession(info.email,info.email+' · '+(googleRole==='admin'?'Admin':'Editor'),info.expires);rememberAutoSignIn($('remember-session').checked);window.google?.accounts?.id?.cancel();if(stale)display('publish-status','Website đã thay đổi trong thời gian đăng xuất. Tải bản nháp nếu cần và mở lại bài trước khi lưu.','error');
     }catch(e){googleToken='';googleRole='';if(e.status===401||e.status===403){rememberAutoSignIn(false);$('remember-session').checked=false}display('auth-status',e.message,'error')}finally{setBusy(false)}
     await openRequestedEdit();
@@ -436,7 +436,8 @@ const TEXT_BLOCK=new Set(['p','div','h2','h3','h4','li','blockquote','td','th'])
   $('attach').onmousedown=e=>e.preventDefault();$('attach').onclick=()=>{storeSelection();$('file-input').click()};$('file-input').onchange=()=>{addFiles([...$('file-input').files]);$('file-input').value=''};
   $('preview').onclick=preview;$('close-preview').onclick=()=>$('preview-dialog').close();$('save-draft').onclick=saveDraft;$('load-draft').onclick=()=>$('draft-input').click();$('draft-input').onchange=()=>{loadDraft($('draft-input').files[0]);$('draft-input').value=''};
   const bannerManager=window.initBannerManager({cms,site:SITE,allowed:()=>connected()&&googleRole==='admin'&&bannerSupported&&!busy,getHead:()=>head,setHead:v=>{head=v},setBusy,encodeFile});
-  window.addEventListener('beforeunload',e=>{if(dirty||bannerManager.dirty()){e.preventDefault();e.returnValue=''}});newPost(true);setBusy(false);
+  const facultyManager=window.initFacultyManager({cms,allowed:()=>connected()&&['admin','editor'].includes(googleRole)&&!busy,supported:()=>facultySupported,getHead:()=>head,setHead:v=>{head=v},setBusy,getPosts:()=>posts});
+  window.addEventListener('beforeunload',e=>{if(dirty||bannerManager.dirty()||facultyManager.dirty()){e.preventDefault();e.returnValue=''}});newPost(true);setBusy(false);
 })();
 
 
