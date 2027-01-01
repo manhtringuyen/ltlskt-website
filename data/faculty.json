@@ -11,12 +11,12 @@
       "bio": "",
       "photo": "assets/uploads/87b6077e749c-20181027_200107-1.jpg",
       "cv": "",
+      "googleScholar": "",
+      "orcid": "",
       "education": [],
       "teaching": [],
       "researchInterests": [],
-      "professional": [],
-      "googleScholar": "",
-      "orcid": ""
+      "professional": []
     },
     {
       "id": "nguyen-dinh-thi",
@@ -28,12 +28,12 @@
       "bio": "",
       "photo": "assets/uploads/110ad66799db-imag2348.jpg",
       "cv": "",
+      "googleScholar": "",
+      "orcid": "",
       "education": [],
       "teaching": [],
       "researchInterests": [],
-      "professional": [],
-      "googleScholar": "",
-      "orcid": ""
+      "professional": []
     },
     {
       "id": "tran-giang-nam",
@@ -45,12 +45,12 @@
       "bio": "",
       "photo": "assets/uploads/98abcb66dcfd-nam.jpg",
       "cv": "",
+      "googleScholar": "",
+      "orcid": "",
       "education": [],
       "teaching": [],
       "researchInterests": [],
-      "professional": [],
-      "googleScholar": "",
-      "orcid": ""
+      "professional": []
     },
     {
       "id": "do-trong-chung",
@@ -62,12 +62,12 @@
       "bio": "",
       "photo": "",
       "cv": "",
+      "googleScholar": "",
+      "orcid": "",
       "education": [],
       "teaching": [],
       "researchInterests": [],
-      "professional": [],
-      "googleScholar": "",
-      "orcid": ""
+      "professional": []
     },
     {
       "id": "ngo-viet-anh",
@@ -79,12 +79,12 @@
       "bio": "",
       "photo": "assets/uploads/b5ec846a84c9-viet-anh.jpg",
       "cv": "",
+      "googleScholar": "",
+      "orcid": "",
       "education": [],
       "teaching": [],
       "researchInterests": [],
-      "professional": [],
-      "googleScholar": "",
-      "orcid": ""
+      "professional": []
     },
     {
       "id": "vu-thi-ngoc-anh",
@@ -96,12 +96,12 @@
       "bio": "",
       "photo": "",
       "cv": "",
+      "googleScholar": "",
+      "orcid": "",
       "education": [],
       "teaching": [],
       "researchInterests": [],
-      "professional": [],
-      "googleScholar": "",
-      "orcid": ""
+      "professional": []
     },
     {
       "id": "nguyen-truong-giang",
@@ -113,12 +113,12 @@
       "bio": "",
       "photo": "assets/uploads/deccbafe96ce-20171129_091623.jpg",
       "cv": "",
+      "googleScholar": "",
+      "orcid": "",
       "education": [],
       "teaching": [],
       "researchInterests": [],
-      "professional": [],
-      "googleScholar": "",
-      "orcid": ""
+      "professional": []
     },
     {
       "id": "luong-thi-hien",
@@ -130,12 +130,12 @@
       "bio": "",
       "photo": "assets/uploads/e136a1fde9f3-81211094_1293951340795373_7426285350009438208_n.jpg",
       "cv": "",
+      "googleScholar": "",
+      "orcid": "",
       "education": [],
       "teaching": [],
       "researchInterests": [],
-      "professional": [],
-      "googleScholar": "",
-      "orcid": ""
+      "professional": []
     },
     {
       "id": "nguyen-ngoc-huong",
@@ -147,12 +147,12 @@
       "bio": "",
       "photo": "assets/uploads/65c58f0b23ec-79597665_656502608215961_67629830648102912_n.jpg",
       "cv": "",
+      "googleScholar": "",
+      "orcid": "",
       "education": [],
       "teaching": [],
       "researchInterests": [],
-      "professional": [],
-      "googleScholar": "",
-      "orcid": ""
+      "professional": []
     },
     {
       "id": "nguyen-hong-huong",
@@ -164,12 +164,12 @@
       "bio": "",
       "photo": "assets/uploads/889f7edd8b19-huong.jpg",
       "cv": "",
+      "googleScholar": "",
+      "orcid": "",
       "education": [],
       "teaching": [],
       "researchInterests": [],
-      "professional": [],
-      "googleScholar": "",
-      "orcid": ""
+      "professional": []
     },
     {
       "id": "nguyen-toan-thang",
@@ -181,12 +181,12 @@
       "bio": "",
       "photo": "",
       "cv": "",
+      "googleScholar": "",
+      "orcid": "",
       "education": [],
       "teaching": [],
       "researchInterests": [],
-      "professional": [],
-      "googleScholar": "",
-      "orcid": ""
+      "professional": []
     },
     {
       "id": "le-tien-thuan",
@@ -198,12 +198,12 @@
       "bio": "",
       "photo": "assets/uploads/11d31a849214-78279417_431106067553901_1976652260104470528_n.jpg",
       "cv": "",
+      "googleScholar": "",
+      "orcid": "",
       "education": [],
       "teaching": [],
       "researchInterests": [],
-      "professional": [],
-      "googleScholar": "",
-      "orcid": ""
+      "professional": []
     },
     {
       "id": "nguyen-manh-tri",
@@ -213,8 +213,10 @@
       "position": "",
       "email": "trinm@huce.edu.vn",
       "bio": "",
-      "photo": "",
+      "photo": "assets/uploads/faculty-nguyen-manh-tri-3685700e891f190dc4bcf3ff216697c23625135c9c075dfef8bc196c3365722c.jpg",
       "cv": "",
+      "googleScholar": "https://scholar.google.com/citations?user=9A9oj60AAAAJ&hl=en",
+      "orcid": "",
       "education": [
         "Thạc sĩ khoa học kiến trúc · Lý thuyết kiến trúc · Université Laval · 2008",
         "Kiến trúc sư, Đại học Kiến trúc Hà Nội, 2000"
@@ -232,9 +234,7 @@
         "Di sản kiến trúc và đô thị",
         "Biểu đạt truyền thống trong kiến trúc Việt Nam đương đại"
       ],
-      "professional": [],
-      "googleScholar": "https://scholar.google.com/citations?user=9A9oj60AAAAJ&hl=en",
-      "orcid": ""
+      "professional": []
     },
     {
       "id": "do-trong-hung",
@@ -246,12 +246,12 @@
       "bio": "",
       "photo": "assets/uploads/08d8574c368a-chu-hung.jpg",
       "cv": "",
+      "googleScholar": "",
+      "orcid": "",
       "education": [],
       "teaching": [],
       "researchInterests": [],
-      "professional": [],
-      "googleScholar": "",
-      "orcid": ""
+      "professional": []
     }
   ],
   "relations": [
@@ -276,6 +276,18 @@
     {
       "facultyId": "ngo-viet-anh",
       "path": "2023/08/29/mot-vai-suy-nghi-ve-ke-thua-kien-truc-truyen-thong-nguoi-hmong-trong-phat-trien-du-lich-tai-cao-nguyen-da-ha-giang/index.html",
+      "type": "publication",
+      "role": "author"
+    },
+    {
+      "facultyId": "nguyen-manh-tri",
+      "path": "2024/03/21/ly-thuyet-giai-quyet-cac-van-de-sang-tao-triz-va-kien-truc/index.html",
+      "type": "publication",
+      "role": "author"
+    },
+    {
+      "facultyId": "nguyen-manh-tri",
+      "path": "2023/10/08/bao-ton-di-san-do-thi-o-ha-noi-va-loi-ich-cong-dong-qua-vai-du-an/index.html",
       "type": "publication",
       "role": "author"
     }
