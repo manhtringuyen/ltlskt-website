@@ -24,7 +24,7 @@
       "name": "Nguyễn Đình Thi",
       "title": "PGS. TS. KTS.",
       "position": "",
-      "email": "",
+      "email": "thind@huce.edu.vn",
       "bio": "",
       "photo": "assets/uploads/110ad66799db-imag2348.jpg",
       "cv": "",
@@ -288,6 +288,48 @@
     {
       "facultyId": "nguyen-manh-tri",
       "path": "2023/10/08/bao-ton-di-san-do-thi-o-ha-noi-va-loi-ich-cong-dong-qua-vai-du-an/index.html",
+      "type": "publication",
+      "role": "author"
+    },
+    {
+      "facultyId": "nguyen-dinh-thi",
+      "path": "2013/11/08/dien-bien-ket-cau-nha-o-nong-thon-vung-dong-bang-bac-bo/index.html",
+      "type": "publication",
+      "role": "author"
+    },
+    {
+      "facultyId": "nguyen-dinh-thi",
+      "path": "2015/11/13/mot-so-giai-phap-cho-to-chuc-moi-truong-o-nong-thon-vung-dong-bang-song-hong-theo-huong-hien-dai-va-phat-huy-gia-tri-truyen-thong/index.html",
+      "type": "publication",
+      "role": "author"
+    },
+    {
+      "facultyId": "nguyen-dinh-thi",
+      "path": "2016/01/20/du-bao-cac-loai-hinh-nha-o-nong-thon-duoi-goc-nhin-phat-trien-co-cau-kinh-te-nong-nghiep/index.html",
+      "type": "publication",
+      "role": "author"
+    },
+    {
+      "facultyId": "nguyen-dinh-thi",
+      "path": "2016/01/20/qua-trinh-bien-doi-khong-gian-kien-truc-nha-o-nong-thon-vung-dong-bang-bac-bo/index.html",
+      "type": "publication",
+      "role": "author"
+    },
+    {
+      "facultyId": "nguyen-dinh-thi",
+      "path": "2018/10/09/mot-so-yeu-to-anh-huong-den-khong-gian-cu-tru-nong-thonven-bien-duyen-hai-bac-bo-thich-ung-bien-doi-khi-hau/index.html",
+      "type": "publication",
+      "role": "author"
+    },
+    {
+      "facultyId": "nguyen-dinh-thi",
+      "path": "2018/11/29/xu-huong-phat-trien-kien-truc-nha-o-nong-thon-vung-dong-bang-song-hong-gan-voi-hoat-dong-san-xuat-kinh-te-nong-nghiep/index.html",
+      "type": "publication",
+      "role": "author"
+    },
+    {
+      "facultyId": "nguyen-dinh-thi",
+      "path": "2018/12/01/mot-so-dinh-huong-giai-phap-khong-gian-nha-o-nong-thon-ven-bien-thich-ung-voi-bien-doi-khi-hau-nuoc-bien-dang-khu-vuc-duyen-hai-bac-bo/index.html",
       "type": "publication",
       "role": "author"
     }
