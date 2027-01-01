@@ -1,7 +1,7 @@
 'use strict';
 (() => {
 const root=new URL('../',document.currentScript.src), {groups,courses,works,norm,group,sub,tabMatch,resolve,routes,inGroup,explicitRoutes}=window.LTLSKTTaxonomy, info=window.LTLSKTInfo;
-const faculty=()=>window.LTLSKTFaculty?Promise.resolve(window.LTLSKTFaculty):new Promise((ok,bad)=>{const s=document.createElement('script');s.src=new URL('assets/faculty.js?v=1',root);s.onload=()=>ok(window.LTLSKTFaculty);s.onerror=bad;document.head.append(s)});
+const faculty=()=>window.LTLSKTFaculty?Promise.resolve(window.LTLSKTFaculty):new Promise((ok,bad)=>{const s=document.createElement('script');s.src=new URL('assets/faculty.js?v=2',root);s.onload=()=>ok(window.LTLSKTFaculty);s.onerror=bad;document.head.append(s)});
 const $=s=>document.querySelector(s), page=document.body.dataset.page;
 const title=p=>info.displayTitle(p.shortTitle||p.title);
 const valid=p=>p&&typeof p.path==='string'&&/^20\d{2}\//.test(p.path)&&!p.path.includes('..');

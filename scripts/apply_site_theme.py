@@ -37,10 +37,10 @@ for p in files:
     prefix='../' * (len(p.relative_to(root).parts)-1)
     html=re.sub(r'(assets/site-theme\.css)\?v=[\w.-]+',r'\g<1>?v=pin-highlight-2',html)
     html=re.sub(r'<a class="admin-login"[^>]*>[^<]*</a>','',html,count=1)
-    if 'assets/article-context.js?v=faculty-1' not in html:
-        html=html.replace('</head>',f'<script defer src="{prefix}assets/taxonomy.js?v=pin-highlight-2"></script><script defer src="{prefix}assets/student-info.js?v=pin-highlight-2"></script><script defer src="{prefix}assets/article-context.js?v=faculty-1"></script></head>',1)
+    if 'assets/article-context.js?v=faculty-2' not in html:
+        html=html.replace('</head>',f'<script defer src="{prefix}assets/taxonomy.js?v=pin-highlight-2"></script><script defer src="{prefix}assets/student-info.js?v=pin-highlight-2"></script><script defer src="{prefix}assets/article-context.js?v=faculty-2"></script></head>',1)
     for asset in ('taxonomy.js','student-info.js','article-context.js'):
-        html=re.sub(r'(assets/'+re.escape(asset)+r')\?v=[\w.-]+',lambda m: m.group(1)+'?v='+('faculty-1' if asset=='article-context.js' else 'pin-highlight-2'),html)
+        html=re.sub(r'(assets/'+re.escape(asset)+r')\?v=[\w.-]+',lambda m: m.group(1)+'?v='+('faculty-2' if asset=='article-context.js' else 'pin-highlight-2'),html)
     if 'assets/student-info.js' not in html:
         html=html.replace('</head>',f'<script defer src="{prefix}assets/student-info.js?v=pin-highlight-2"></script></head>',1)
     p.write_text(html,encoding='utf-8')
@@ -61,6 +61,6 @@ for rel in ('index.html','thong-tin-chung/index.html','dao-tao/index.html','nghi
     if not file.is_file(): continue
     html=file.read_text(encoding='utf-8')
     for asset in ('site-theme.css','taxonomy.js','student-info.js','portal.js','admin.js','admin.css'):
-        version='faculty-1' if asset in ('portal.js','admin.js','admin.css') else 'pin-highlight-2'
+        version='faculty-2' if asset in ('portal.js','admin.js','admin.css') else 'pin-highlight-2'
         html=re.sub(r'('+re.escape(asset)+r')\?v=[\w.-]+',lambda m: m.group(1)+'?v='+version,html)
     file.write_text(html,encoding='utf-8')
