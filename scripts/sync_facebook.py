@@ -58,17 +58,22 @@ def classify(p):
             # Native external links are allowed; a link to another Facebook post is not.
             if fb_permalink(target):return 'shared'
     return 'eligible'
+class GraphError(RuntimeError):pass
 def graph(token,path,params):
     try:
         r=requests.get('https://graph.facebook.com/'+VERSION+'/'+path,params=params,headers={'Authorization':'Bearer '+token},timeout=45,allow_redirects=False)
-    except requests.RequestException:raise RuntimeError('Meta API unavailable') from None
-    if r.status_code!=200:raise RuntimeError('Meta API HTTP '+str(r.status_code))
+    except requests.RequestException:raise GraphError('transport') from None
+    if r.status_code!=200:
+        try:
+            er=r.json().get('error',{});code=er.get('code');sub=er.get('error_subcode')
+        except (ValueError,AttributeError):code=sub=None
+        raise GraphError('HTTP '+str(r.status_code)+' / code '+str(code if type(code) is int else '-')+' / subcode '+str(sub if type(sub) is int else '-'))
     try: obj=r.json()
     except ValueError:raise RuntimeError('Meta API invalid response') from None
     if not isinstance(obj,dict) or 'error' in obj:raise RuntimeError('Meta API rejected the request')
     return obj
 def load_page(token,since):
-    if str(graph(token,'me',{'fields':'id'}).get('id'))!=PAGE:raise RuntimeError('Page token does not match the authorized Page')
+    if str(graph(token,'me',{'fields':'id'}).get('id'))!=PAGE:raise GraphError('page-id-mismatch')
     p={'fields':FIELDS,'limit':50,'since':int(since.timestamp())};out=[];seen=set()
     for _ in range(40):
         obj=graph(token,PAGE+'/published_posts',p)
@@ -149,7 +154,7 @@ def synchronize(root,items,now,fetch=photo_bytes):
             page=render_article(template,post,body);staged.update(imgs);staged[path]=page;posts.append(post);historic.append(post);reserved.add(path)
             state['posts'][pid]={'path':path,'localBlob':blobsha(page)};counts['new']+=1
         except (ValueError,TypeError,KeyError,RuntimeError,AttributeError):counts['errors']+=1
-    state['status']='connected';old=state.get('lastResult') or {}
+    state['status']='connected';state.pop('diagnostic',None);old=state.get('lastResult') or {}
     if counts['new'] or old.get('at','')[:10]!=now.date().isoformat() or any(old.get(k)!=v for k,v in counts.items()):
         state['lastResult']={'at':now.isoformat(timespec='seconds'),**counts}
         staged[STATE]=encode(state)
@@ -159,11 +164,11 @@ def synchronize(root,items,now,fetch=photo_bytes):
     if counts['new']:
         posts=sorted_posts(posts);staged['data/posts.json']=encode(posts);staged.update(render_lists(root,posts));staged[STATE]=encode(state)
     return staged,counts
-def write_status(root,status):
+def write_status(root,status,diagnostic=None):
     state=read(root,STATE)
-    if state.get('status')!=status:
-        state['status']=status;(root/STATE).write_bytes(encode(state))
-    print('Facebook sync:',status)
+    if state.get('status')!=status or state.get('diagnostic')!=diagnostic:
+        state['status']=status;state['diagnostic']=diagnostic;(root/STATE).write_bytes(encode(state))
+    print('Facebook sync:',status,diagnostic or '')
 def main():
     parser=argparse.ArgumentParser();parser.add_argument('--root',type=Path,default=Path('.'));args=parser.parse_args();root=args.root.resolve()
     cfg=read(root,CONFIG);state=read(root,STATE)
@@ -176,13 +181,16 @@ def main():
     if state.get('lastSuccess'):
         since=max(cutoff,dt.datetime.fromisoformat(state['lastSuccess'])-dt.timedelta(days=30))
     try:
-        staged,counts=synchronize(root,load_page(token,since),now)
+        stage='read-page';items=load_page(token,since)
+        stage='process-posts';staged,counts=synchronize(root,items,now)
+        stage='storage';
         if staged:staged=route(staged,root,state_path=STATE)
+        stage='write-local'
         for path,b in staged.items():
             target=root/path;target.parent.mkdir(parents=True,exist_ok=True);target.write_bytes(b)
         print('Facebook sync:',json.dumps(counts))
-    except Exception:
+    except Exception as error:
         # Do not print exceptions, response bodies, tokens or signed media URLs.
-        write_status(root,'connection-error')
+        write_status(root,'connection-error',stage+(': '+str(error) if isinstance(error,GraphError) else ''))
         print('Facebook sync unable to complete; verify Meta permissions or storage connection.')
 if __name__=='__main__':main()
