@@ -6316,6 +6316,18 @@
     "facebookTimestamp": 1585703737
   },
   {
+    "path": "2020/03/31/thiet-ke-trong-thoi-dai-cua-dich-benh/index.html",
+    "wpId": 6808,
+    "source": "wordpress",
+    "syncLocked": true,
+    "title": "Thiết kế trong thời đại của dịch bệnh",
+    "date": "2020-03-31",
+    "category": "Nghiên cứu",
+    "shortTitle": "",
+    "summary": "",
+    "updated": "2027-01-02T08:49:13.595Z"
+  },
+  {
     "path": "2020/03/31/lich-hoc-ve-ghi-khoa-63/index.html",
     "wpId": 6821,
     "source": "wordpress",
@@ -6326,18 +6338,6 @@
     "shortTitle": "",
     "summary": "",
     "updated": "2020-03-31T13:03:26Z"
-  },
-  {
-    "path": "2020/03/31/thiet-ke-trong-thoi-dai-cua-dich-benh/index.html",
-    "wpId": 6808,
-    "source": "wordpress",
-    "syncLocked": false,
-    "title": "Thiết kế trong thời đại của dịch bệnh",
-    "date": "2020-03-31",
-    "category": "Thông báo",
-    "shortTitle": "",
-    "summary": "",
-    "updated": "2020-03-31T02:26:42Z"
   },
   {
     "title": "Milan và tư tưởng đô thị trong thời kỳ dịch hạch",
