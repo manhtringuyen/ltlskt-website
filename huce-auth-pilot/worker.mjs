@@ -84,7 +84,7 @@ export async function checkSession(token,env,getKey=googleKeys,now=Math.floor(Da
     }
     if(!entry||!['admin','editor'].includes(entry.role)||entry.sub!==identity.sub)
       fail(403,'Tài khoản chưa được cấp quyền quản trị.');
-    return {email:identity.email,role:entry.role,expires:identity.expires,publishingAvailable:true,editorFeatures:['table-album-v1','banner-v1','text-format-v1','faculty-v1','faculty-v2','structure-v1','structure-v2','section-v1','storage-v1','facebook-publish-v1',...(env.MEMBERS?['members-v1']:[]),...(env.AUDIT?['audit-v1']:[])]};
+    return {email:identity.email,role:entry.role,expires:identity.expires,publishingAvailable:true,editorFeatures:['table-album-v1','image-v1','banner-v1','text-format-v1','faculty-v1','faculty-v2','structure-v1','structure-v2','section-v1','storage-v1','facebook-publish-v1',...(env.MEMBERS?['members-v1']:[]),...(env.AUDIT?['audit-v1']:[])]};
   }
   if(!env.PILOT_ENROLL_EMAIL) fail(503,'Cần cấu hình email khởi tạo trong Cloudflare.');
   if(typeof env.PILOT_ENROLL_EMAIL!=='string') fail(503,'Biến PILOT_ENROLL_EMAIL không phải chuỗi văn bản (ENROLL_CONFIG).','ENROLL_CONFIG');
@@ -98,10 +98,10 @@ export default {
     const headers={'Cache-Control':'no-store','Content-Type':'application/json; charset=utf-8','X-Content-Type-Options':'nosniff','Vary':'Origin'};
     const respond=(status,data)=>new Response(JSON.stringify(data),{status,headers});
     if(new URL(req.url).pathname==='/health'&&req.method==='GET'){
-      if(env.MEMBERS_REQUIRED==='1'&&!env.MEMBERS)return respond(503,{service:'huce-auth-pilot',version:'21',publishingAvailable:false});
-      if(env.MEMBERS){try{await memberCall(env,'health');}catch{return respond(503,{service:'huce-auth-pilot',version:'21',publishingAvailable:false});}}
-      if(env.AUDIT_REQUIRED==='1'||env.AUDIT){try{await auditCall(env,'health');}catch{return respond(503,{service:'huce-auth-pilot',version:'21',publishingAvailable:false});}}
-      return respond(200,{service:'huce-auth-pilot',version:'21',publishingAvailable:true,...(env.MEMBERS?{memberRegistryReady:true}:{}),...(env.AUDIT?{auditReady:true}:{})});
+      if(env.MEMBERS_REQUIRED==='1'&&!env.MEMBERS)return respond(503,{service:'huce-auth-pilot',version:'22',publishingAvailable:false});
+      if(env.MEMBERS){try{await memberCall(env,'health');}catch{return respond(503,{service:'huce-auth-pilot',version:'22',publishingAvailable:false});}}
+      if(env.AUDIT_REQUIRED==='1'||env.AUDIT){try{await auditCall(env,'health');}catch{return respond(503,{service:'huce-auth-pilot',version:'22',publishingAvailable:false});}}
+      return respond(200,{service:'huce-auth-pilot',version:'22',publishingAvailable:true,...(env.MEMBERS?{memberRegistryReady:true}:{}),...(env.AUDIT?{auditReady:true}:{})});
     }
     if(new URL(req.url).pathname==='/storage/actions-token'){try{return respond(200,await actionsStorageToken(req,env))}catch(e){return respond(e.status||503,{error:e.status?e.message:'Không thể cấp quyền kho.'})}}
     if(!env.SITE_ORIGIN||origin!==env.SITE_ORIGIN) return respond(403,{error:'Nguồn truy cập không được phép.'});

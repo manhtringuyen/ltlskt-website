@@ -62,7 +62,7 @@ for rel in ('index.html','thong-tin-chung/index.html','dao-tao/index.html','nghi
     if not file.is_file(): continue
     html=file.read_text(encoding='utf-8')
     for asset in ('site-theme.css','taxonomy.js','student-info.js','portal.js'):
-        version='structure-20270102' if asset in ('admin.js','admin.css','portal.js') else 'structure-20270101'
+        version='image-20270102' if asset in ('admin.js','admin.css','portal.js') else 'structure-20270101'
         html=re.sub(r'('+re.escape(asset)+r')\?v=[\w.-]+',lambda m: m.group(1)+'?v='+version,html)
     file.write_text(html,encoding='utf-8')
 
@@ -85,7 +85,7 @@ def order_modules(html):
 # Preserve all article content and only update linked stylesheet versions.
 for file in root.rglob('index.html'):
     html=file.read_text(encoding='utf-8')
-    updated=re.sub(r'(assets/(?:site-theme|articles)\.css)(?:\?v=[\w.-]+)?(?=")',lambda m: m.group(1)+'?v='+('mobile-list-20270102' if m.group(1).endswith('site-theme.css') else 'footer-20270101'),html)
+    updated=re.sub(r'(assets/(?:site-theme|articles)\.css)(?:\?v=[\w.-]+)?(?=")',lambda m: m.group(1)+'?v='+('mobile-list-20270102' if m.group(1).endswith('site-theme.css') else 'image-20270102'),html)
     updated=re.sub(r'(assets/taxonomy\.js)(?:\?v=[\w.-]+)?(?=")',lambda m:m.group(1)+'?v='+taxonomy_version,updated)
     updated=order_modules(updated)
     if updated!=html:

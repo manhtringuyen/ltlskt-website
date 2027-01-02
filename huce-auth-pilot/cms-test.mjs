@@ -36,3 +36,9 @@ test('Facebook publication only queues explicit new native articles',async()=>{
   const s=await f.call('publish',{path:r.post.path,post:{...r.post,title:'Sửa bài',facebookPublish:false},nodes:['Sửa'],attachments:[]});
   assert.equal(s.post.facebookPublishRequested,true);
 });
+test('standalone image keeps only approved size and position classes, in articles and sections',()=>{
+ const node=(tag,attrs={},children=[])=>({tag,attrs,children}),src='https://manhtringuyen.github.io/ltlskt-website/assets/uploads/0123456789abcdef-anh.webp';
+ const figure=node('figure',{class:'cms-image cms-size-medium cms-place-right cms-size-huge is-selected'},[node('img',{src,alt:'Ảnh'}),node('figcaption',{},[node('span',{class:'cms-caption'},['Chú thích'])])]);
+ for(const section of [false,true]){const out=renderBody([figure],sample.path,{section});assert.match(out,/<figure class="cms-image cms-size-medium cms-place-right"><img /);assert.match(out,/cms-caption/)}
+ assert.ok(!renderBody([node('div',{class:'cms-image cms-size-full'},['x'])],sample.path).includes('cms-image'));
+});

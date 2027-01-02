@@ -203,3 +203,8 @@ body>.admin-footer{background:#70241f;color:#fff;border:0;padding:18px 0;font-si
 .structure-publish[hidden]{display:none}#structure-status{position:sticky;top:0;z-index:21;margin-inline:-24px;padding:10px 24px;background:#fff}#structure-status:empty{display:none}.structure-preview-panel{top:56px;max-height:calc(100vh - 160px)}
 @media(max-width:760px){#structure-status{margin-inline:-14px;padding-inline:14px}.structure-publish button{flex:1 1 auto;padding:10px 6px;font-size:13px}}
 .login-fallback[hidden]{display:none}
+
+/* Ảnh đơn và album trong trình soạn thảo */
+#editor figure.cms-image,#section-editor figure.cms-image,#editor img,#section-editor .cms-album{cursor:pointer}#editor .is-selected,#section-editor .is-selected{outline:2px solid var(--accent);outline-offset:3px}
+.image-preview-box{min-height:120px;border:1px solid var(--line);padding:10px;display:flex;flex-direction:column;justify-content:center}.image-preview-box img{display:block;width:100%;max-height:38vh;object-fit:contain;margin-inline:auto}.image-preview-box.cms-size-medium img{width:66.667%}.image-preview-box.cms-size-small img{width:40%}.image-preview-box.cms-size-medium.cms-place-left img,.image-preview-box.cms-size-small.cms-place-left img{margin-left:0}.image-preview-box.cms-size-medium.cms-place-right img,.image-preview-box.cms-size-small.cms-place-right img{margin-right:0}.image-preview-box img[hidden]{display:none}
+#image-dialog{max-height:94vh;overflow:auto}#apply-image{margin-top:12px}.section-media{align-items:center;background:#fff}.section-media[hidden]{display:none}.section-media strong{font-size:12px;padding:0 4px}
