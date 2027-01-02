@@ -369,6 +369,30 @@
       "path": "2019/01/16/kien-truc-art-deco-la-gi/index.html",
       "type": "publication",
       "role": "author"
+    },
+    {
+      "facultyId": "nguyen-manh-tri",
+      "path": "2025/01/16/fb-xuat-ban-sach-maseana-tran-trong-kien-truc-hien-dai-dong-nam-a-2515865/index.html",
+      "type": "project",
+      "role": "author"
+    },
+    {
+      "facultyId": "nguyen-manh-tri",
+      "path": "2019/11/15/di-san-canh-quan-ha-noi/index.html",
+      "type": "project",
+      "role": "author"
+    },
+    {
+      "facultyId": "nguyen-manh-tri",
+      "path": "2020/02/02/kien-truc-hien-dai-ha-noi-di-san-cua-mot-thoi-gian-kho/index.html",
+      "type": "project",
+      "role": "author"
+    },
+    {
+      "facultyId": "nguyen-manh-tri",
+      "path": "2019/06/06/nhung-nha-thiet-ke-kien-truc-viet-nam-dau-tien-ho-la-ai/index.html",
+      "type": "project",
+      "role": "author"
     }
   ]
 }
