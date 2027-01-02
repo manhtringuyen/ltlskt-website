@@ -144,6 +144,25 @@
           "alt": "20250819_084604"
         }
       ]
+    },
+    "tin-tuc": {
+      "mode": "static",
+      "height": 250,
+      "opacity": 60,
+      "interval": 7,
+      "position": "center",
+      "transition": "fade",
+      "autoplay": true,
+      "fixedTitle": true,
+      "start": "",
+      "end": "",
+      "images": [
+        {
+          "path": "assets/banners/567a4f1b8f2f4db19160478dee743160.webp",
+          "title": "",
+          "alt": "PXL_20250112_041105653"
+        }
+      ]
     }
   },
   "previous": {
@@ -193,7 +212,8 @@
           "alt": "IMG_20261114_152059"
         }
       ]
-    }
+    },
+    "tin-tuc": null
   },
   "library": [
     "assets/banners/492019b2633342c58e74db40ccfb6f40.webp",
@@ -218,6 +238,7 @@
     "assets/banners/00175a4a2200451cb2442077ea00949a.webp",
     "assets/banners/cd825a81aa8d4cef98da86565134359a.webp",
     "assets/banners/2910487261d646018e1f1ef65c7f5a2d.webp",
-    "assets/banners/9f93de7525d748c48d41cf3af0492709.webp"
+    "assets/banners/9f93de7525d748c48d41cf3af0492709.webp",
+    "assets/banners/567a4f1b8f2f4db19160478dee743160.webp"
   ]
 }
