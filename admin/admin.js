@@ -214,8 +214,14 @@ const TEXT_BLOCK=new Set(['p','div','h2','h3','h4','li','blockquote','td','th'])
     if(sessionIdentity&&sessionIdentity!==identity)throw Error('Phiên trước thuộc tài khoản khác. Tải lại trang để đổi tài khoản.');
   }
   async function refreshStorage(){
-    const out=$('storage-rows'),status=$('storage-status');out.replaceChildren();if(!googleToken){status.textContent='Đăng nhập Google HUCE để kiểm tra dung lượng.';return}status.textContent='Đang kiểm tra…';
-    try{const r=await cms('/cms/storage-status');if(!connected())return;for(const x of r.repositories){const tr=document.createElement('tr');for(const value of [x.name,x.bytes==null?'—':(x.bytes/1e6).toFixed(2)+' MB',x.files??'—',({ok:'Bình thường',warning:'Cảnh báo ≥ 700 MB',full:'Đầy ≥ 800 MB',unavailable:'Chưa sẵn sàng'})[x.status]||x.status]){const td=document.createElement('td');td.textContent=value;tr.append(td)}out.append(tr)}status.textContent='Kiểm tra: '+new Date(r.measuredAt).toLocaleString('vi-VN')+' · Dung lượng tệp, không phải băng thông hay lịch sử Git.';}catch(e){status.textContent='Không kiểm tra được: '+e.message;}
+    const out=$('storage-rows'),status=$('storage-status'),chart=$('storage-chart'),alerts=$('storage-alerts'),button=$('storage-refresh');
+    out.replaceChildren();chart.replaceChildren();chart.hidden=true;alerts.replaceChildren();
+    if(!googleToken){status.textContent='Đăng nhập Google HUCE để kiểm tra dung lượng.';return}
+    button.disabled=true;status.textContent='Đang kiểm tra…';
+    try{const r=await cms('/cms/storage-status');if(!connected())return;
+      window.LTLSKTStorageDashboard.render(r,{out,chart,alerts});
+      status.textContent='Kiểm tra: '+new Date(r.measuredAt).toLocaleString('vi-VN')+' · Dung lượng tệp, không phải băng thông hay lịch sử Git.';
+    }catch(e){status.textContent='Không kiểm tra được: '+e.message;}finally{button.disabled=false;}
   }
   $('storage-refresh').onclick=refreshStorage;
   function showSession(identity,label,expires=0){

@@ -3,7 +3,7 @@ No branch changes or public test files: create a Git blob and verify its SHA.
 """
 import base64
 from storage_router import Repository,token_for,sha
-for name in ('ltlskt-media-01','ltlskt-documents'):
+for name in ('ltlskt-media-01','ltlskt-media-02','ltlskt-documents'):
     token=token_for(name)
     if not token:raise SystemExit('Missing storage authorization: '+name)
     r=Repository(name,token)
