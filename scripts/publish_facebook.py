@@ -10,7 +10,7 @@ from pathlib import Path
 
 import requests
 
-from sync_facebook import PAGE, VERSION, graph
+from sync_facebook import PAGE, VERSION, graph, clean_token
 
 STATE = Path("data/fb-publish-state.json")
 POSTS = Path("data/posts.json")
@@ -67,7 +67,7 @@ def is_live(p):
         return False
 
 def main():
-    token=os.environ.get("FACEBOOK_PAGE_ACCESS_TOKEN","")
+    token=clean_token(os.environ.get("FACEBOOK_PAGE_ACCESS_TOKEN",""))
     state=json.loads(STATE.read_text())
     posts=json.loads(POSTS.read_text())
     if not queued(posts,state["posts"]):
