@@ -4335,13 +4335,13 @@
     "path": "2022/09/07/van-hoa-va-kien-truc/index.html",
     "wpId": 8306,
     "source": "wordpress",
-    "syncLocked": false,
-    "title": "VĂN HÓA VÀ KIẾN TRÚC",
+    "syncLocked": true,
+    "title": "Văn hoá và Kiến trúc",
     "date": "2022-09-07",
-    "category": "Thông báo",
+    "category": "Nghiên cứu",
     "shortTitle": "",
     "summary": "",
-    "updated": "2022-09-07T06:46:52Z"
+    "updated": "2027-01-02T08:48:14.984Z"
   },
   {
     "path": "2022/08/29/thong-bao-nghi-le-quoc-khanh-02-thang-9/index.html",
