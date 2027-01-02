@@ -70,7 +70,7 @@ for rel in ('index.html','thong-tin-chung/index.html','dao-tao/index.html','nghi
 # Preserve all article content and only update linked stylesheet versions.
 for file in root.rglob('index.html'):
     html=file.read_text(encoding='utf-8')
-    updated=re.sub(r'(assets/(?:site-theme|articles)\.css)(?:\?v=[\w.-]+)?(?=")',r'\g<1>?v=footer-20270101',html)
+    updated=re.sub(r'(assets/(?:site-theme|articles)\.css)(?:\?v=[\w.-]+)?(?=")',lambda m: m.group(1)+'?v='+('mobile-list-20270102' if m.group(1).endswith('site-theme.css') else 'footer-20270101'),html)
     if file.relative_to(root).as_posix()=='admin/index.html':
         updated=re.sub(r'(href="admin\.css)(?:\?v=[\w.-]+)?(?=")',r'\g<1>?v=section-20270101',updated)
     updated=re.sub(r'(assets/taxonomy\.js)(?:\?v=[\w.-]+)?(?=")',lambda m:m.group(1)+'?v='+taxonomy_version,updated)
