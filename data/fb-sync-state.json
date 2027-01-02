@@ -1,5 +1,6 @@
 {
   "status": "connection-error",
   "posts": {},
-  "lastResult": null
+  "lastResult": null,
+  "diagnostic": "read-page: transport"
 }
