@@ -134,11 +134,11 @@ export async function cms(req,env,actor,route,connect=session){
   if(route==='/cms/faculty-read'||route==='/cms/faculty-save')return facultyRequest(g,h,actor,route,data);
   if(route==='/cms/banner-read'||route==='/cms/banner-save')return bannerRequest(g,h,actor,route,data);
   if(route==='/cms/read'){
-    const p=data.path;if(!['data/posts.json','data/trash.json','data/wp-sync-config.json','data/wp-sync-state.json'].includes(p)&&!validPath(p))fail(403,'Không được đọc tệp này.');
+    const p=data.path;if(!['data/posts.json','data/trash.json','data/wp-sync-config.json','data/wp-sync-state.json','data/fb-sync-config.json','data/fb-sync-state.json'].includes(p)&&!validPath(p))fail(403,'Không được đọc tệp này.');
     if(validPath(p)){const posts=validatePosts(JSON.parse((await g.file('data/posts.json',h)).text));if(!posts.some(x=>x.path===p))fail(404,'Bài viết không tồn tại.');}
     const r=await g.file(p,h,p==='data/trash.json');return {text:r&&validPath(p)?rewriteLegacyHTML(r.text):r?.text||json({items:[],purged:[]})};
   }
-  if(route==='/cms/sync'){if(typeof data.enabled!=='boolean')fail(400,'Cấu hình không hợp lệ.');const cfg=JSON.parse((await g.file('data/wp-sync-config.json',h)).text);cfg.enabled=data.enabled;return {head:await g.commit(h,[blob('data/wp-sync-config.json',json(cfg))],'HUCE CMS: cấu hình đồng bộ'),config:cfg};}
+  if(route==='/cms/sync'){if(typeof data.enabled!=='boolean'||(data.source!==undefined&&!['wordpress','facebook'].includes(data.source)))fail(400,'Cấu hình không hợp lệ.');const path=data.source==='facebook'?'data/fb-sync-config.json':'data/wp-sync-config.json';const cfg=JSON.parse((await g.file(path,h)).text);cfg.enabled=data.enabled;return {head:await g.commit(h,[blob(path,json(cfg))],'HUCE CMS: cấu hình đồng bộ'),config:cfg};}
   const [ps,ts,home,archive]=await Promise.all([g.file('data/posts.json',h),g.file('data/trash.json',h,true),g.file('index.html',h),g.file('tin-tuc/index.html',h)]);
   let posts=validatePosts(JSON.parse(ps.text)),trash=validateTrash(ts?JSON.parse(ts.text):{items:[],purged:[]}),entries=[],post=null,attachmentURLs={};
   const reserved=new Set([...posts.map(p=>p.path),...trash.items.map(x=>x.post.path),...trash.purged.map(x=>x.path)]);

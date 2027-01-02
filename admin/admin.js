@@ -13,7 +13,7 @@
   $('remember-session').checked=remembered();
   $('remember-session').addEventListener('change',()=>{if(!$('remember-session').checked){rememberAutoSignIn(false);window.google?.accounts?.id?.cancel();}});
   const connected=()=>sessionReady, admin=()=>sessionReady&&(!!token||googleRole==='admin');
-  let token='', head='', posts=[], editing=null, dirty=false, busy=false, savedRange=null, syncConfig=null;
+  let token='', head='', posts=[], editing=null, dirty=false, busy=false, savedRange=null, syncConfig=null,fbSyncConfig=null;
   const pending=new Map();
   const isStoragePDF=u=>u.origin===SITE.origin&&/\/(?:ltlskt-website|ltlskt-documents)\/assets\/uploads\/[A-Za-z0-9._-]+\.pdf$/i.test(u.pathname);
 
@@ -46,7 +46,7 @@
     $('dashboard-members').hidden=view!=='members';
     $('dashboard-workspace').hidden=!['posts','trash'].includes(view);
     $('dashboard-workspace').classList.toggle('trash-mode',view==='trash');
-    $('dashboard-title').textContent={overview:'Quản lý website',posts:'Quản lý bài viết',sync:'Đồng bộ WordPress',trash:'Thùng rác',structure:'Quản lý cấu trúc và nội dung',members:'Quản lý thành viên'}[view];
+    $('dashboard-title').textContent={overview:'Quản lý website',posts:'Quản lý bài viết',sync:'Đồng bộ nội dung',trash:'Thùng rác',structure:'Quản lý cấu trúc và nội dung',members:'Quản lý thành viên'}[view];
     for(const b of document.querySelectorAll('.dashboard-nav-button')){const active=b.dataset.adminView===view||(view==='trash'&&b.id==='trash-nav');if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')}
     if(view==='overview')renderDashboard();
     if(view==='members')refreshMembers();
@@ -147,7 +147,7 @@
   const fileRoute=(path,ref)=>apiPath('contents/'+path.split('/').map(encodeURIComponent).join('/')+'?ref='+encodeURIComponent(ref));
   const display=(id,message,kind='')=>{$(id).textContent=message;$(id).className='status'+(kind?' '+kind:'')};
   const markDirty=()=>{dirty=true;$('edit-status').textContent='Chưa lưu'};
-  const setBusy=v=>{busy=v;$('post-form').classList.toggle('busy',v);$('post-form').inert=v||!connected();$('publish').disabled=v||!connected()||editBlocked;$('new-post').disabled=v||!connected();$('connect').disabled=v;$('disconnect').disabled=v;$('sync-toggle').disabled=v||!connected()||!admin()||!syncConfig;$('trash-post').disabled=v||!googleToken||!editing;$('show-trash').disabled=v||!googleToken;for(const b of document.querySelectorAll('#dashboard-overview button,.dashboard-nav button'))b.disabled=v||!connected()};
+  const setBusy=v=>{busy=v;$('post-form').classList.toggle('busy',v);$('post-form').inert=v||!connected();$('publish').disabled=v||!connected()||editBlocked;$('new-post').disabled=v||!connected();$('connect').disabled=v;$('disconnect').disabled=v;$('sync-toggle').disabled=v||!connected()||!admin()||!syncConfig;$('fb-sync-toggle').disabled=v||!connected()||googleRole!=='admin'||!fbSyncConfig;$('trash-post').disabled=v||!googleToken||!editing;$('show-trash').disabled=v||!googleToken;for(const b of document.querySelectorAll('#dashboard-overview button,.dashboard-nav button'))b.disabled=v||!connected()};
   function verifyPosts(data){if(!Array.isArray(data)||data.some(p=>!validPath(p.path)||!validDate(p.date)||typeof p.title!=='string'||typeof p.category!=='string')||new Set(data.map(p=>p.path)).size!==data.length)throw Error('Danh mục bài viết không hợp lệ. Không xuất bản để tránh ghi đè dữ liệu.');return sortPosts(data)}
   async function api(route,method='GET',data){if(!token)throw Error('Chưa kết nối GitHub.');if(!route.startsWith('/')||route.startsWith('//'))throw Error('Địa chỉ API không hợp lệ.');const res=await fetch(API+route,{method,headers:{Accept:'application/vnd.github+json',Authorization:'Bearer '+token,'X-GitHub-Api-Version':'2022-11-28',...(data?{'Content-Type':'application/json'}:{})},body:data?JSON.stringify(data):undefined,cache:'no-store',credentials:'omit',redirect:'error'});let j;try{j=await res.json()}catch{j={}}if(!res.ok){let e=new Error(res.status===401?'Mã truy cập không hợp lệ hoặc đã hết hạn.':res.status===403?'GitHub từ chối quyền truy cập. Kiểm tra quyền Contents: Read and write.':res.status===409||res.status===422?'GitHub phát hiện xung đột hoặc dữ liệu chưa hợp lệ. Tải lại trước khi đăng.':'GitHub trả về lỗi '+res.status+'.');e.status=res.status;throw e}return j}
   async function cms(route,data={}){if(!googleToken)throw Error('Hãy đăng nhập Google HUCE.');const r=await fetch(WORKER+route,{method:'POST',headers:{Authorization:'Bearer '+googleToken,'Content-Type':'application/json'},body:JSON.stringify(data),credentials:'omit',cache:'no-store',redirect:'error'});let j;try{j=await r.json()}catch{throw Error('Worker trả phản hồi không hợp lệ.')}if(!r.ok){const e=Error(j.error||'Worker trả lỗi '+r.status);e.status=r.status;throw e}return j}
@@ -267,7 +267,7 @@ const TEXT_BLOCK=new Set(['p','div','h2','h3','h4','li','blockquote','td','th'])
   $('members-form').onsubmit=async e=>{e.preventDefault();const email=$('members-email').value.trim().toLowerCase(),role=$('members-role').value;if(!/@huce\.edu\.vn$/.test(email)){$('members-status').textContent='Chỉ chấp nhận tài khoản HUCE.';return}if(await mutateMember('invite',{email,role}))$('members-email').value=''};
   function showSession(identity,label,expires=0){
     sessionIdentity=identity;sessionReady=true;
-    $('auth-chip').textContent=label;$('sync-admin-controls').hidden=!admin();$('banner-open').hidden=!(googleRole==='admin'&&bannerSupported);$('faculty-open').hidden=!['admin','editor'].includes(googleRole);
+    $('auth-chip').textContent=label;$('sync-admin-controls').hidden=!admin();$('fb-sync-admin-controls').hidden=googleRole!=='admin';$('banner-open').hidden=!(googleRole==='admin'&&bannerSupported);$('faculty-open').hidden=!['admin','editor'].includes(googleRole);
     $('login-screen').hidden=true;$('login-screen').inert=true;
     $('management-area').hidden=false;$('management-area').inert=false;enableDashboard();refreshStorage();
     clearTimeout(sessionTimer);
@@ -276,7 +276,7 @@ const TEXT_BLOCK=new Set(['p','div','h2','h3','h4','li','blockquote','td','th'])
   function expireSession(){
     if(busy){sessionTimer=setTimeout(expireSession,1000);return}
     sectionManager.suspend();
-    sessionReady=false;googleToken='';googleRole='';token='';syncConfig=null;membersSupported=false;$('members-rows').replaceChildren();$('members-email').value='';
+    sessionReady=false;googleToken='';googleRole='';token='';syncConfig=null;fbSyncConfig=null;membersSupported=false;$('members-rows').replaceChildren();$('members-email').value='';
     for(const id of ['preview-dialog','link-dialog','youtube-dialog','table-dialog','merge-dialog','album-dialog','banner-dialog','faculty-dialog'])if($(id).open)$(id).close();
     $('management-area').hidden=true;$('management-area').inert=true;
     $('login-screen').hidden=false;$('login-screen').inert=false;$('google-help').hidden=true;
@@ -341,6 +341,22 @@ const TEXT_BLOCK=new Set(['p','div','h2','h3','h4','li','blockquote','td','th'])
     try{const get=async path=>JSON.parse(await readFile(path,head));
       const [cfg,state]=await Promise.all([get('data/wp-sync-config.json'),get('data/wp-sync-state.json')]);if(typeof cfg.enabled!=='boolean')throw Error();syncConfig=cfg; $('sync-info').textContent=cfg.enabled?'Đồng bộ tự động: BẬT':'Đồng bộ tự động: TẮT';$('sync-toggle').textContent=cfg.enabled?'Tắt đồng bộ':'Bật đồng bộ';const r=state.lastResult;$('sync-result').textContent=r?'Nhật ký đã lưu: '+new Date(r.at).toLocaleString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh'})+' · Mới '+r.new+' · Sửa '+r.updated+' · Khóa '+r.locked+' · Không còn công khai '+r.missing+' · Lỗi '+r.errors+(r.remaining!=null?' · Còn '+r.remaining+' bài':'')+'. Xem Actions để biết lần kiểm tra mới nhất.':'';if(!busy)$('sync-toggle').disabled=!connected()||!admin();
     }catch{$('sync-info').textContent='Không tải được trạng thái đồng bộ.';}
+    try{
+      const [cfg,state]=await Promise.all(['data/fb-sync-config.json','data/fb-sync-state.json'].map(p=>readFile(p,head).then(JSON.parse)));
+      if(typeof cfg.enabled!=='boolean')throw Error('Cấu hình không hợp lệ');
+      fbSyncConfig=cfg;const connected=state.status==='connected';
+      $('fb-sync-info').textContent=!cfg.enabled?'Đồng bộ tự động: TẮT':connected?'Đồng bộ tự động: BẬT · Đã kết nối':state.status==='connection-error'?'Cần kiểm tra lại kết nối Meta hoặc kho lưu trữ':'Chờ kết nối Meta Page Access Token';
+      $('fb-sync-info').className='status '+(cfg.enabled&&connected?'ok':cfg.enabled?'warning':'');
+      $('fb-sync-toggle').textContent=cfg.enabled?'Tắt đồng bộ':'Bật đồng bộ';
+      $('fb-sync-connect').hidden=connected;
+      const r=state.lastResult;
+      $('fb-sync-result').textContent=r?'Lần kiểm tra: '+new Date(r.at).toLocaleString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh'})+' · Mới '+r.new+' · Bỏ qua link WordPress '+r.wordpress+' · Trùng '+r.duplicate+' · Bài chia sẻ/không rõ nguồn '+r.shared+' · Không công khai '+r['not-public']+' · Lỗi '+r.errors+' · Còn '+r.remaining+' bài.':'Chưa có lượt lấy bài qua API Facebook.';
+    }catch{$('fb-sync-info').textContent='Chưa tải được cấu hình Facebook.';}
+  }
+  async function toggleFbSync(){
+    if(!connected()||googleRole!=='admin'||busy||!fbSyncConfig)return;
+    const enabled=!fbSyncConfig.enabled;if(!confirm(enabled?'Bật đồng bộ tự động từ Facebook?':'Tạm dừng lấy bài từ Facebook?'))return;
+    setBusy(true);try{const r=await cms('/cms/sync',{expectedHead:head,source:'facebook',enabled});head=r.head;await loadSync(true);display('fb-sync-action-status','Đã lưu cấu hình.','ok')}catch(e){display('fb-sync-action-status',e.message,'error')}finally{setBusy(false)}
   }
   async function toggleSync(){
     if(!connected()||!admin()||busy||!syncConfig)return;
@@ -499,7 +515,7 @@ const TEXT_BLOCK=new Set(['p','div','h2','h3','h4','li','blockquote','td','th'])
   $('trash-post').onclick=()=>trashAction('trash',editing);
   $('show-trash').onclick=async()=>{if(!googleToken||busy)return;setBusy(true);try{const h=await getHead();if(h!==head&&(dirty||editing))throw Error('Website đã thay đổi. Lưu bản nháp và tải lại.');posts=await currentPosts(h);trash=await currentTrash(h);head=h;trashView=true;setAdminView('trash');renderList()}catch(e){display('trash-status',e.message,'error')}finally{setBusy(false)}};
   $('show-posts').onclick=()=>{trashView=false;setAdminView('posts');renderList()};
-  $('sync-toggle').onclick=toggleSync;$('sync-lock').onchange=markDirty;
+  $('sync-toggle').onclick=toggleSync;$('fb-sync-toggle').onclick=toggleFbSync;$('sync-lock').onchange=markDirty;
   $('connect').addEventListener('click',connect);$('disconnect').addEventListener('click',disconnect);$('new-post').addEventListener('click',()=>newPost());$('post-search').addEventListener('input',renderList);$('post-form').addEventListener('submit',publish);
   for(const e of Object.values(els))e.addEventListener('input',()=>markDirty());ed.addEventListener('input',()=>{markDirty();storeSelection();renderFiles();refreshContext()});ed.addEventListener('keyup',storeSelection);ed.addEventListener('mouseup',storeSelection);ed.addEventListener('blur',storeSelection);
   ed.addEventListener('paste',e=>{try{pasteContent(e)}catch(err){display('publish-status',err.message,'error')}});ed.addEventListener('drop',e=>{e.preventDefault();if(e.dataTransfer.files.length)addFiles(e.dataTransfer.files);else insertNode(document.createTextNode(e.dataTransfer.getData('text/plain')))});

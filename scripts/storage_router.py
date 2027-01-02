@@ -41,7 +41,7 @@ def repositories(names):
     for name in names:
         token=token_for(name)
         if token:yield Repository(name,token)
-def route(staged,root,get_repositories=repositories):
+def route(staged,root,get_repositories=repositories,state_path='data/wp-sync-state.json'):
     pages={p:b for p,b in staged.items() if p.endswith('/index.html') and p[:4].isdigit()}
     paths={m[1].decode() for b in pages.values() for m in ATTR.finditer(b)}
     paths.update(p for p in staged if p.startswith('assets/uploads/'))
@@ -68,7 +68,6 @@ def route(staged,root,get_repositories=repositories):
             todo.clear();break
         if todo:raise RuntimeError('No writable storage repository with enough capacity; no posts committed')
     result={p:b for p,b in staged.items() if not p.startswith('assets/uploads/')}
-    state_path='data/wp-sync-state.json'
     if pages:
         state=json.loads(result[state_path])
         changes={}

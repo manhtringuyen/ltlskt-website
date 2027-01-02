@@ -97,9 +97,9 @@ export default {
     const headers={'Cache-Control':'no-store','Content-Type':'application/json; charset=utf-8','X-Content-Type-Options':'nosniff','Vary':'Origin'};
     const respond=(status,data)=>new Response(JSON.stringify(data),{status,headers});
     if(new URL(req.url).pathname==='/health'&&req.method==='GET'){
-      if(env.MEMBERS_REQUIRED==='1'&&!env.MEMBERS)return respond(503,{service:'huce-auth-pilot',version:'18',publishingAvailable:false});
-      if(env.MEMBERS){try{await memberCall(env,'health');}catch{return respond(503,{service:'huce-auth-pilot',version:'18',publishingAvailable:false});}}
-      return respond(200,{service:'huce-auth-pilot',version:'18',publishingAvailable:true,...(env.MEMBERS?{memberRegistryReady:true}:{})});
+      if(env.MEMBERS_REQUIRED==='1'&&!env.MEMBERS)return respond(503,{service:'huce-auth-pilot',version:'19',publishingAvailable:false});
+      if(env.MEMBERS){try{await memberCall(env,'health');}catch{return respond(503,{service:'huce-auth-pilot',version:'19',publishingAvailable:false});}}
+      return respond(200,{service:'huce-auth-pilot',version:'19',publishingAvailable:true,...(env.MEMBERS?{memberRegistryReady:true}:{})});
     }
     if(new URL(req.url).pathname==='/storage/actions-token'){try{return respond(200,await actionsStorageToken(req,env))}catch(e){return respond(e.status||503,{error:e.status?e.message:'Không thể cấp quyền kho.'})}}
     if(!env.SITE_ORIGIN||origin!==env.SITE_ORIGIN) return respond(403,{error:'Nguồn truy cập không được phép.'});
