@@ -1,3 +1,5 @@
+import {MemberRegistry,memberCall,MEMBER_ROUTES} from './members.mjs';
+export {MemberRegistry};
 import {actionsStorageToken} from './actions-auth.mjs';
 import {checkGitHub} from './github.mjs';
 import {cms,CMS_ROUTES} from './cms.mjs';
@@ -52,32 +54,36 @@ export async function verifyGoogle(token, env, getKey=googleKeys, now=Math.floor
   return {email:p.email.toLowerCase(),sub:p.sub,expires:p.exp};
 }
 export async function verifyIdentity(token, env, getKey=googleKeys, now=Math.floor(Date.now()/1000)) {
+  if(env.MEMBERS_REQUIRED==='1'&&!env.MEMBERS)fail(503,'Kho quản lý thành viên chưa sẵn sàng.');
   if (!env.AUTHORIZED_USERS_JSON) fail(503,'Xác thực chưa được cấu hình.');
   const identity=await verifyGoogle(token,env,getKey,now);
   let allow;
   try {allow=JSON.parse(env.AUTHORIZED_USERS_JSON);} catch {fail(503,'Danh sách phân quyền chưa hợp lệ.');}
   const {email,sub,expires}=identity;
   if(!allow||typeof allow!=='object'||Array.isArray(allow)) fail(503,'Danh sách phân quyền chưa hợp lệ.');
-  const entry=Object.hasOwn(allow,email)?allow[email]:null;
+  const entry=env.MEMBERS?await memberCall(env,'lookup',identity):Object.hasOwn(allow,email)?allow[email]:null;
   // Pin Google's immutable subject as well as the verified email to protect against reassignments.
   if(!entry||!['admin','editor'].includes(entry.role)||entry.sub!==sub) fail(403,'Tài khoản chưa được cấp quyền quản trị.');
   return {email,role:entry.role,sub,expires};
 }
 // Enrollment does not grant a role or write access. It is disabled once the allowlist exists.
 export async function checkSession(token,env,getKey=googleKeys,now=Math.floor(Date.now()/1000)) {
+  if(env.MEMBERS_REQUIRED==='1'&&!env.MEMBERS)fail(503,'Kho quản lý thành viên chưa sẵn sàng.');
   if(env.AUTHORIZED_USERS_JSON) {
     const identity=await verifyGoogle(token,env,getKey,now);
     let allow;
     try {allow=JSON.parse(env.AUTHORIZED_USERS_JSON);} catch {fail(503,'Danh sách phân quyền chưa hợp lệ.');}
     if(!allow||typeof allow!=='object'||Array.isArray(allow)) fail(503,'Danh sách phân quyền chưa hợp lệ.');
-    const entry=Object.hasOwn(allow,identity.email)?allow[identity.email]:null;
+    const entry=env.MEMBERS?await memberCall(env,'lookup',identity):Object.hasOwn(allow,identity.email)?allow[identity.email]:null;
     // An explicitly pending editor may identify their Google subject, but has no privileges.
     // verifyIdentity continues to reject this record until the administrator pins the subject.
-    if(entry?.role==='editor'&&entry.sub===null)
-      return {...identity,enrollmentOnly:true,enrollmentRole:'editor',publishingAvailable:false};
+    if(entry&&['admin','editor'].includes(entry.role)&&entry.sub===null&&(env.MEMBERS||entry.role==='editor')){
+      if(env.MEMBERS)await memberCall(env,'enroll',identity);
+      return {...identity,enrollmentOnly:true,enrollmentRole:entry.role,publishingAvailable:false,awaitingApproval:!!env.MEMBERS};
+    }
     if(!entry||!['admin','editor'].includes(entry.role)||entry.sub!==identity.sub)
       fail(403,'Tài khoản chưa được cấp quyền quản trị.');
-    return {email:identity.email,role:entry.role,expires:identity.expires,publishingAvailable:true,editorFeatures:['table-album-v1','banner-v1','text-format-v1','faculty-v1','faculty-v2','structure-v1','section-v1','storage-v1']};
+    return {email:identity.email,role:entry.role,expires:identity.expires,publishingAvailable:true,editorFeatures:['table-album-v1','banner-v1','text-format-v1','faculty-v1','faculty-v2','structure-v1','section-v1','storage-v1',...(env.MEMBERS?['members-v1']:[])]};
   }
   if(!env.PILOT_ENROLL_EMAIL) fail(503,'Cần cấu hình email khởi tạo trong Cloudflare.');
   if(typeof env.PILOT_ENROLL_EMAIL!=='string') fail(503,'Biến PILOT_ENROLL_EMAIL không phải chuỗi văn bản (ENROLL_CONFIG).','ENROLL_CONFIG');
@@ -90,17 +96,29 @@ export default {
     const origin=req.headers.get('Origin');
     const headers={'Cache-Control':'no-store','Content-Type':'application/json; charset=utf-8','X-Content-Type-Options':'nosniff','Vary':'Origin'};
     const respond=(status,data)=>new Response(JSON.stringify(data),{status,headers});
-    if(new URL(req.url).pathname==='/health'&&req.method==='GET') return respond(200,{service:'huce-auth-pilot',version:'16',publishingAvailable:true});
+    if(new URL(req.url).pathname==='/health'&&req.method==='GET'){
+      if(env.MEMBERS_REQUIRED==='1'&&!env.MEMBERS)return respond(503,{service:'huce-auth-pilot',version:'17',publishingAvailable:false});
+      if(env.MEMBERS){try{await memberCall(env,'health');}catch{return respond(503,{service:'huce-auth-pilot',version:'17',publishingAvailable:false});}}
+      return respond(200,{service:'huce-auth-pilot',version:'17',publishingAvailable:true,...(env.MEMBERS?{memberRegistryReady:true}:{})});
+    }
     if(new URL(req.url).pathname==='/storage/actions-token'){try{return respond(200,await actionsStorageToken(req,env))}catch(e){return respond(e.status||503,{error:e.status?e.message:'Không thể cấp quyền kho.'})}}
     if(!env.SITE_ORIGIN||origin!==env.SITE_ORIGIN) return respond(403,{error:'Nguồn truy cập không được phép.'});
     Object.assign(headers,{'Access-Control-Allow-Origin':origin,'Access-Control-Allow-Methods':'POST, OPTIONS','Access-Control-Allow-Headers':'Authorization, Content-Type'});
     const route=new URL(req.url).pathname;
-    if(!['/session','/github-check',...CMS_ROUTES].includes(route)) return respond(404,{error:'Không tìm thấy.'});
+    if(!['/session','/github-check',...CMS_ROUTES,...Object.keys(MEMBER_ROUTES)].includes(route)) return respond(404,{error:'Không tìm thấy.'});
     if(req.method==='OPTIONS') return new Response(null,{status:204,headers});
     if(req.method!=='POST') return respond(405,{error:'Phương thức không hợp lệ.'});
     try {
       const auth=req.headers.get('Authorization')||'';
       if(!auth.startsWith('Bearer ')) fail(401,'Hãy đăng nhập Google.');
+      if(Object.hasOwn(MEMBER_ROUTES,route)){
+        const actor=await verifyIdentity(auth.slice(7),env);
+        if(actor.role!=='admin')fail(403,'Chỉ Admin được quản lý thành viên.');
+        let data;try{const raw=await req.text();if(raw.length>4096)fail(413,'Yêu cầu quá lớn.');data=JSON.parse(raw);}
+        catch(e){if(e.status)throw e;fail(400,'Yêu cầu không hợp lệ.');}
+        if(!data||typeof data!=='object'||Array.isArray(data))fail(400,'Yêu cầu không hợp lệ.');
+        return respond(200,await memberCall(env,MEMBER_ROUTES[route],actor,data));
+      }
       if(CMS_ROUTES.includes(route)) {
         const actor=await verifyIdentity(auth.slice(7),env);
         return respond(200,await cms(req,env,actor,route));

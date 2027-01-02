@@ -29,7 +29,7 @@ test('enrollment cannot bypass pinned subject',async()=>assert.rejects(checkSess
 
 test('JWKS network error is explicit and no token is returned',async()=>{const old=globalThis.fetch;globalThis.fetch=async()=>{throw new Error('network')};try{const req=new Request('https://worker.example/session',{method:'POST',headers:{Origin:env.SITE_ORIGIN,Authorization:'Bearer '+await token()}});const r=await worker.fetch(req,enrollmentEnv);const body=await r.json();assert.equal(r.status,503);assert.equal(body.code,'JWKS_FETCH');assert.equal(body.token,undefined);}finally{globalThis.fetch=old;}});
 test('bad JWKS response fails closed',async()=>{const old=globalThis.fetch;globalThis.fetch=async()=>new Response('not-json');try{const req=new Request('https://worker.example/session',{method:'POST',headers:{Origin:env.SITE_ORIGIN,Authorization:'Bearer '+await token()}});const r=await worker.fetch(req,enrollmentEnv);assert.equal((await r.json()).code,'JWKS_JSON');assert.equal(r.status,503);}finally{globalThis.fetch=old;}});
-test('health identifies version without configuration values',async()=>{const r=await worker.fetch(new Request('https://worker.example/health'),env);assert.deepEqual(await r.json(),{service:'huce-auth-pilot',version:'16',publishingAvailable:true});});
+test('health identifies version without configuration values',async()=>{const r=await worker.fetch(new Request('https://worker.example/health'),env);assert.deepEqual(await r.json(),{service:'huce-auth-pilot',version:'17',publishingAvailable:true});});
 
 test('Google key fetch uses compatible manual redirect mode and rejects redirects',async()=>{const old=globalThis.fetch;globalThis.fetch=async (url,opts)=>{assert.equal(url,'https://www.googleapis.com/oauth2/v3/certs');assert.equal(opts.redirect,'manual');return new Response(null,{status:302,headers:{Location:'https://untrusted.example'}});};try{const req=new Request('https://worker.example/session',{method:'POST',headers:{Origin:env.SITE_ORIGIN,Authorization:'Bearer '+await token()}});const r=await worker.fetch(req,enrollmentEnv);assert.equal((await r.json()).code,'JWKS_HTTP');assert.equal(r.status,503);}finally{globalThis.fetch=old;}});
 test('successful official JWKS fetch verifies enrollment',async()=>{const old=globalThis.fetch;globalThis.fetch=async (url,opts)=>{assert.equal(url,'https://www.googleapis.com/oauth2/v3/certs');assert.equal(opts.redirect,'manual');return Response.json({keys:[{...jwk,kid:'test-key',alg:'RS256',use:'sig'}]},{headers:{'cache-control':'max-age=60'}});};try{const req=new Request('https://worker.example/session',{method:'POST',headers:{Origin:env.SITE_ORIGIN,Authorization:'Bearer '+await token()}});const r=await worker.fetch(req,enrollmentEnv);assert.equal(r.status,200);assert.equal((await r.json()).enrollmentOnly,true);}finally{globalThis.fetch=old;}});
@@ -64,3 +64,28 @@ test('pinned editor receives role and a different subject is rejected',async()=>
 
 
 
+
+test('registry is authoritative for existing users and blocks revoked identity',async()=>{
+  let entry={role:'editor',sub:'123'};
+  const e={...env,MEMBERS:{idFromName:x=>x,get:()=>({fetch:async()=>Response.json({result:entry})})}};
+  assert.equal((await check({},e)).role,'editor');
+  entry=null;await assert.rejects(check({},e),{status:403});
+});
+test('registry pending Admin can verify subject but cannot access CMS until approval',async()=>{
+  const calls=[];const e={...env,MEMBERS:{idFromName:x=>x,get:()=>({fetch:async(url,opts)=>{
+    const x=JSON.parse(opts.body);calls.push(x.op);return Response.json({result:x.op==='lookup'?{role:'admin',sub:null}:{role:'admin'}})
+  }})}};
+  const s=await checkSession(await token(),e,getKey,now);
+  assert.equal(s.awaitingApproval,true);assert.equal(s.publishingAvailable,false);assert.deepEqual(calls,['lookup','enroll']);
+  await assert.rejects(check({},e),{status:403});
+});
+test('member endpoints reject unauthenticated requests without accessing registry',async()=>{
+  const e={...env,MEMBERS:{idFromName:()=>{throw Error('must not access registry')}}};
+  for(const route of ['list','invite','approve','role','remove']){
+    const r=await worker.fetch(new Request('https://worker.example/members/'+route,{method:'POST',headers:{Origin:env.SITE_ORIGIN},body:'{}'}),e);assert.equal(r.status,401)
+  }
+});
+test('configured member registry missing fails closed',async()=>{
+  await assert.rejects(check({}, {...env,MEMBERS_REQUIRED:'1'}),{status:503});
+  await assert.rejects(checkSession(await token(),{...env,MEMBERS_REQUIRED:'1'},getKey,now),{status:503});
+});
