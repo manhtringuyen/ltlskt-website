@@ -62,7 +62,7 @@ class GraphError(RuntimeError):pass
 def graph(token,path,params):
     try:
         r=requests.get('https://graph.facebook.com/'+VERSION+'/'+path,params=params,headers={'Authorization':'Bearer '+token},timeout=45,allow_redirects=False)
-    except requests.RequestException:raise GraphError('transport') from None
+    except requests.RequestException as exc:raise GraphError('transport '+type(exc).__name__) from None
     if r.status_code!=200:
         try:
             er=r.json().get('error',{});code=er.get('code');sub=er.get('error_subcode')
@@ -73,7 +73,9 @@ def graph(token,path,params):
     if not isinstance(obj,dict) or 'error' in obj:raise RuntimeError('Meta API rejected the request')
     return obj
 def load_page(token,since):
-    if str(graph(token,'me',{'fields':'id'}).get('id'))!=PAGE:raise GraphError('page-id-mismatch')
+    try: identity=graph(token,'me',{'fields':'id'})
+    except GraphError as exc:raise GraphError('identity '+str(exc)) from None
+    if str(identity.get('id'))!=PAGE:raise GraphError('page-id-mismatch')
     p={'fields':FIELDS,'limit':50,'since':int(since.timestamp())};out=[];seen=set()
     for _ in range(40):
         obj=graph(token,PAGE+'/published_posts',p)
