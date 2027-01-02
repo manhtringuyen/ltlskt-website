@@ -1,3 +1,4 @@
+import {legacyURL,rewriteLegacyHTML} from './legacy.mjs';
 import {storageURL,storeAttachments,storageStatus,rewriteAttachmentURLs} from './storage.mjs';
 import {structureRequest} from './structure.mjs';
 import {gh,installationToken,REPO} from './github.mjs';
@@ -21,7 +22,7 @@ const allowed=new Set('p div span br h2 h3 h4 ul ol li b strong i em u s strike 
 const voids=new Set(['br','hr','img']);
 const uploadPath=p=>typeof p==='string'&&/^assets\/uploads\/[a-f0-9]{16}-[a-z0-9][a-z0-9-]{0,80}\.(pdf|jpe?g|png|webp|gif|docx?|xlsx?|pptx?|dwg|zip|csv)$/.test(p);
 function string(v,max,required=false){if(typeof v!=='string'||v.length>max||required&&!v.trim())fail(400,'Nội dung không hợp lệ hoặc vượt giới hạn.');return v.trim()}
-function safeURL(raw,tag,section=false){if(typeof raw!=='string'||raw.length>4000)return null;try{const u=new URL(raw,ROOT);if(u.username||u.password)return null;if(tag==='a'&&u.protocol==='mailto:')return u.href;if(u.protocol!=='https:'&&!(section&&tag==='a'&&u.protocol==='http:'))return null;if(tag==='iframe'&&(!(u.href.startsWith(ROOT+'assets/uploads/')||storageURL(u.href,'pdf'))||!u.pathname.toLowerCase().endsWith('.pdf')))return null;return u.href}catch{return null}}
+function safeURL(raw,tag,section=false){if(typeof raw!=='string'||raw.length>4000)return null;try{const u=new URL(legacyURL(raw),ROOT);if(u.username||u.password)return null;if(tag==='a'&&u.protocol==='mailto:')return u.href;if(u.protocol!=='https:'&&!(section&&tag==='a'&&u.protocol==='http:'))return null;if(tag==='iframe'&&(!(u.href.startsWith(ROOT+'assets/uploads/')||storageURL(u.href,'pdf'))||!u.pathname.toLowerCase().endsWith('.pdf')))return null;return u.href}catch{return null}}
 export function renderBody(nodes,path,{section=false}={}){
   let total=0, visible=false;
   const visit=(n,depth=0)=>{
@@ -91,7 +92,7 @@ async function sectionRequest(g,h,actor,route,data){
      const prior=oldSettings?JSON.parse(oldSettings.text)[key]||{}:{};
      body=dynamic&&!prior.mode?'':JSON.parse(oldBody.text)[key]||'';heading=prior.heading||'';mode=prior.mode||(dynamic?'combined':body?'content':'combined');
    }
-   return {head:h,key,body,heading,mode,history,dynamic,publicPath:gr.slug+'/?muc='+topic+'&tab='+t};
+   return {head:h,key,body:rewriteLegacyHTML(body),heading,mode,history,dynamic,publicPath:gr.slug+'/?muc='+topic+'&tab='+t};
  }
  if(route!=='/cms/section-save')fail(404,'Không tìm thấy.');
  const heading=string(data.heading||'',160),mode=data.mode;
@@ -135,7 +136,7 @@ export async function cms(req,env,actor,route,connect=session){
   if(route==='/cms/read'){
     const p=data.path;if(!['data/posts.json','data/trash.json','data/wp-sync-config.json','data/wp-sync-state.json'].includes(p)&&!validPath(p))fail(403,'Không được đọc tệp này.');
     if(validPath(p)){const posts=validatePosts(JSON.parse((await g.file('data/posts.json',h)).text));if(!posts.some(x=>x.path===p))fail(404,'Bài viết không tồn tại.');}
-    const r=await g.file(p,h,p==='data/trash.json');return {text:r?.text||json({items:[],purged:[]})};
+    const r=await g.file(p,h,p==='data/trash.json');return {text:r&&validPath(p)?rewriteLegacyHTML(r.text):r?.text||json({items:[],purged:[]})};
   }
   if(route==='/cms/sync'){if(typeof data.enabled!=='boolean')fail(400,'Cấu hình không hợp lệ.');const cfg=JSON.parse((await g.file('data/wp-sync-config.json',h)).text);cfg.enabled=data.enabled;return {head:await g.commit(h,[blob('data/wp-sync-config.json',json(cfg))],'HUCE CMS: cấu hình đồng bộ'),config:cfg};}
   const [ps,ts,home,archive]=await Promise.all([g.file('data/posts.json',h),g.file('data/trash.json',h,true),g.file('index.html',h),g.file('tin-tuc/index.html',h)]);

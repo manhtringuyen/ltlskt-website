@@ -1,3 +1,4 @@
+import {legacyURL} from './legacy.mjs';
 import {storageURL} from './storage.mjs';
 const fail=(status,message)=>{throw Object.assign(new Error(message),{status})};
 const PATH=/^\d{4}\/\d{2}\/\d{2}\/[a-z0-9][a-z0-9-]*\/index\.html$/;
@@ -7,7 +8,7 @@ const roles=['author','coauthor','lead','member','advisor','participant','relate
 const fields=['title','position','email','bio','photo','cv','googleScholar','orcid'];
 const lists=['education','teaching','researchInterests','professional'];
 function str(v,max=300){if(typeof v!=='string'||v.length>max)fail(400,'Trường dữ liệu hồ sơ không hợp lệ.');return v.trim()}
-function url(v,photo=false){if(!v)return '';if(photo&&storageURL(v,'image'))return v;if(/^assets\/uploads\/[a-zA-Z0-9._-]+$/.test(v)&&(!photo||/\.(jpe?g|png|webp|gif)$/i.test(v)))return v;if(!photo){try{const u=new URL(v);if(u.protocol==='https:'&&!u.username&&!u.password)return u.href}catch{}}fail(400,'Đường dẫn ảnh hoặc CV không hợp lệ.')}
+function url(v,photo=false){if(!v)return '';v=legacyURL(v);if(photo&&storageURL(v,'image'))return v;if(/^assets\/uploads\/[a-zA-Z0-9._-]+$/.test(v)&&(!photo||/\.(jpe?g|png|webp|gif)$/i.test(v)))return v;if(!photo){try{const u=new URL(v);if(u.protocol==='https:'&&!u.username&&!u.password)return u.href}catch{}}fail(400,'Đường dẫn ảnh hoặc CV không hợp lệ.')}
 function academicURL(v,kind){if(!v)return '';let u;try{u=new URL(v)}catch{fail(400,'Đường dẫn '+kind+' không hợp lệ.')}if(u.protocol!=='https:'||u.username||u.password||u.port)fail(400,'Đường dẫn '+kind+' phải là HTTPS.');if(kind==='Google Scholar'){if(!['scholar.google.com','scholar.google.com.vn','scholar.google.co.uk','scholar.google.ca','scholar.google.fr','scholar.google.com.au'].includes(u.hostname)||u.pathname!=='/citations'||!/^[A-Za-z0-9_-]{5,80}$/.test(u.searchParams.get('user')||''))fail(400,'Hãy dán đường dẫn hồ sơ tác giả Google Scholar.');}else if(!['orcid.org','www.orcid.org'].includes(u.hostname)||!/^\/[0-9]{4}-[0-9]{4}-[0-9]{4}-[0-9]{3}[0-9X]\/?$/.test(u.pathname))fail(400,'Hãy dán đường dẫn ORCID hợp lệ.');return u.href}
 export function validateFaculty(d,posts,previous){if(!d||d.version!==1||!Array.isArray(d.profiles)||!Array.isArray(d.relations)||d.profiles.length>250||d.relations.length>15000)fail(400,'Danh mục giảng viên không hợp lệ.');
 const ids=new Set(),paths=new Set(posts.map(p=>p.path)),oldPaths=new Set((previous?.relations||[]).map(r=>r.path));

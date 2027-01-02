@@ -46,12 +46,19 @@ def route(staged,root,get_repositories=repositories):
     paths={m[1].decode() for b in pages.values() for m in ATTR.finditer(b)}
     paths.update(p for p in staged if p.startswith('assets/uploads/'))
     urls={}
+    # The four migrated JPEGs are pixel-identical but use smaller lossless byte representations.
+    # Only allow the exact old/new Git blob SHA pairs that were independently verified.
+    equivalences_path=root/'scripts/legacy-optimized-shas.json'
+    equivalences=json.loads(equivalences_path.read_text()) if equivalences_path.is_file() else {}
     for image,names in [(True,MEDIA),(False,DOCS)]:
         todo={p for p in paths if (Path(p).suffix.lower() in IMAGE)==image}
         if not todo:continue
         for repo in get_repositories(names):
             for p in sorted(todo & repo.files.keys()):
-                if p in staged and sha(staged[p])!=repo.files[p]['sha']:raise RuntimeError('Storage filename collision: '+p)
+                if p in staged and sha(staged[p])!=repo.files[p]['sha']:
+                    pair=equivalences.get(p,{})
+                    if repo.name!='ltlskt-media-01' or pair.get('source')!=sha(staged[p]) or pair.get('destination')!=repo.files[p]['sha']:
+                        raise RuntimeError('Storage filename collision: '+p)
                 urls[p]=ROOT+repo.name+'/'+p;todo.remove(p)
             if not todo:break
             files={p:staged[p] if p in staged else (root/p).read_bytes() for p in todo}

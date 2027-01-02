@@ -1,5 +1,5 @@
 {
-  "_huong_dan": "description: mô tả ngắn học phần; syllabus: đường dẫn đề cương (vd. assets/uploads/ten-tep.pdf). Để trống thì trang không hiển thị mục đó.",
+  "_huong_dan": "description: mô tả ngắn học phần; syllabus: đường dẫn đề cương (vd. https://manhtringuyen.github.io/ltlskt-documents/assets/uploads/ten-tep.pdf). Để trống thì trang không hiển thị mục đó.",
   "courses": [
     {
       "title": "Lịch sử kiến trúc 1",
@@ -8,19 +8,19 @@
       "books": [
         {
           "title": "Nguyễn Đình Thi (chủ biên). Giáo trình Lịch sử kiến trúc. Hà Nội, NXB Xây dựng, 2020.",
-          "image": "https://manhtringuyen.github.io/ltlskt-media-01/assets/uploads/a020b253ac1a-11.jpg"
+          "image": "assets/uploads/a020b253ac1a-11.jpg"
         },
         {
           "title": "Bộ môn Lý thuyết và lịch sử kiến trúc, Trường Đại học Xây dựng Hà nội. Giáo trình Lịch sử kiến trúc thế giới. Hà Nội, NXB KH&KT, 2011.",
-          "image": "https://manhtringuyen.github.io/ltlskt-media-01/assets/uploads/f6ca4689b562-06-1.jpg"
+          "image": "assets/uploads/f6ca4689b562-06-1.jpg"
         },
         {
           "title": "Bộ môn Lý thuyết và lịch sử kiến trúc, Trường Đại học Xây dựng Hà nội. Giáo trình Lịch sử kiến trúc thế giới tập 2. Hà Nội, NXB Xây dựng, 2013.",
-          "image": "https://manhtringuyen.github.io/ltlskt-media-01/assets/uploads/073af230c7b3-02.jpg"
+          "image": "assets/uploads/073af230c7b3-02.jpg"
         },
         {
           "title": "Bộ môn Lý thuyết và lịch sử kiến trúc, Trường Đại học Xây dựng Hà nội. Giáo trình Lịch sử kiến trúc thế giới tập 1. Hà Nội, NXB Xây dựng, 2009.",
-          "image": "https://manhtringuyen.github.io/ltlskt-media-01/assets/uploads/41d09277a27e-01-1.jpg"
+          "image": "assets/uploads/41d09277a27e-01-1.jpg"
         }
       ]
     },
@@ -31,19 +31,19 @@
       "books": [
         {
           "title": "Nguyễn Đình Thi (chủ biên). Giáo trình Lịch sử kiến trúc. Hà Nội, NXB Xây dựng, 2020.",
-          "image": "https://manhtringuyen.github.io/ltlskt-media-01/assets/uploads/a020b253ac1a-11.jpg"
+          "image": "assets/uploads/a020b253ac1a-11.jpg"
         },
         {
           "title": "Bộ môn Lý thuyết và lịch sử kiến trúc, Trường Đại học Xây dựng Hà nội. Giáo trình Lịch sử kiến trúc thế giới. Hà Nội, NXB KH&KT, 2011.",
-          "image": "https://manhtringuyen.github.io/ltlskt-media-01/assets/uploads/f6ca4689b562-06-1.jpg"
+          "image": "assets/uploads/f6ca4689b562-06-1.jpg"
         },
         {
           "title": "Bộ môn Lý thuyết và lịch sử kiến trúc, Trường Đại học Xây dựng Hà nội. Giáo trình Lịch sử kiến trúc thế giới tập 2. Hà Nội, NXB Xây dựng, 2013.",
-          "image": "https://manhtringuyen.github.io/ltlskt-media-01/assets/uploads/073af230c7b3-02.jpg"
+          "image": "assets/uploads/073af230c7b3-02.jpg"
         },
         {
           "title": "Bộ môn Lý thuyết và lịch sử kiến trúc, Trường Đại học Xây dựng Hà nội. Giáo trình Lịch sử kiến trúc thế giới tập 1. Hà Nội, NXB Xây dựng, 2009.",
-          "image": "https://manhtringuyen.github.io/ltlskt-media-01/assets/uploads/41d09277a27e-01-1.jpg"
+          "image": "assets/uploads/41d09277a27e-01-1.jpg"
         }
       ]
     },
@@ -54,7 +54,7 @@
       "books": [
         {
           "title": "Nguyễn Đình Thi. Giáo trình chuyên đề lý thuyết kiến trúc. Hà Nội, NXB Xây dựng, 2017.",
-          "image": "https://manhtringuyen.github.io/ltlskt-media-01/assets/uploads/5bc771478e06-09.jpg"
+          "image": "assets/uploads/5bc771478e06-09.jpg"
         }
       ]
     },
@@ -71,7 +71,7 @@
       "books": [
         {
           "title": "Nguyễn Đình Thi. Giáo trình vẽ ghi kiến trúc. Hà Nội, NXB Xây dựng, 2018.",
-          "image": "https://manhtringuyen.github.io/ltlskt-media-01/assets/uploads/980cdd642d82-10.jpg"
+          "image": "assets/uploads/980cdd642d82-10.jpg"
         }
       ]
     }
