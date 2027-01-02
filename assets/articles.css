@@ -27,6 +27,9 @@ footer .department-contact{margin:8px 0 0}footer .department-contact a{text-deco
 .cms-slide figure{flex:0 0 100%;scroll-snap-align:start}.cms-slide figure img{aspect-ratio:16/10}
 .cms-gallery-controls{display:flex;gap:10px;justify-content:center;margin:-5px 0 24px}.cms-gallery-controls button,.cms-lightbox button{font:inherit;cursor:pointer;border:1px solid #777;background:white;color:#222;padding:8px 15px}
 .cms-lightbox{padding:14px;border:0;background:#181818;color:#fff;width:min(96vw,1200px);max-height:95vh}.cms-lightbox::backdrop{background:rgba(0,0,0,.85)}.cms-lightbox img{display:block;max-width:100%;height:auto;max-height:74vh;margin:12px auto;object-fit:contain}.cms-lightbox p{margin:8px 0;text-align:center}.cms-lightbox nav{display:flex;align-items:center;justify-content:space-between;gap:10px}
+/* Album chỉ có một ảnh: rộng bằng phần chữ, giữ tỉ lệ gốc, không có khung xám. */
+.cms-album.cms-album>figure:only-child{grid-column:1/-1}
+.cms-album.cms-album>figure:only-child img,#editor .cms-album>figure:only-child img{width:100%;height:auto;max-height:90vh;aspect-ratio:auto;object-fit:contain;background:none}
 @media(max-width:640px){.cms-album.cms-cols-3,.cms-album.cms-cols-4{grid-template-columns:repeat(2,minmax(0,1fr))}.cms-album{gap:7px}.body .cms-table{min-width:100%;width:max-content;max-width:none}}
 
 /* Text formatting approved by CMS. Applies to editor, preview and public article. */

@@ -12,7 +12,10 @@
   prev.onclick=()=>show(index-1);next.onclick=()=>show(index+1);close.onclick=()=>dialog.close();
   dialog.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();show(index-1)}else if(e.key==='ArrowRight'){e.preventDefault();show(index+1)}});
   dialog.addEventListener('close',()=>{image.removeAttribute('src');opener?.focus()});
-  for(const album of albums){const items=[...album.querySelectorAll(':scope > figure > a[href]')];for(const [i,a] of items.entries())a.addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();links=items;opener=a;show(i);dialog.showModal()});
+  for(const album of albums){const items=[...album.querySelectorAll(':scope > figure > a[href]')];
+    // Ảnh đơn hiển thị rộng hết cột nên dùng bản lớn thay cho thumbnail.
+    if(items.length===1&&album.querySelectorAll(':scope > figure').length===1){const img=items[0].querySelector('img');if(img&&/\.(webp|jpe?g|png|gif)$/i.test(new URL(items[0].href).pathname))img.src=items[0].href}
+for(const [i,a] of items.entries())a.addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();links=items;opener=a;show(i);dialog.showModal()});
     if(album.classList.contains('cms-slide')&&items.length>1){const controls=document.createElement('div');controls.className='cms-gallery-controls';for(const [label,dir] of [['← Ảnh trước',-1],['Ảnh sau →',1]]){const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=()=>album.scrollBy({left:dir*(album.clientWidth+12),behavior:'smooth'});controls.append(b)}album.after(controls)}
   }
 })();
