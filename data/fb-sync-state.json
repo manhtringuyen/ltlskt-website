@@ -1,5 +1,5 @@
 {
-  "status": "not-connected",
+  "status": "connection-error",
   "posts": {},
   "lastResult": null
 }
