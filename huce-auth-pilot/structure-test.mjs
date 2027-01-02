@@ -92,3 +92,18 @@ test('page content is appended to the destination while the original stays recov
  await save(r,[{...del,to:{section:'general',topic:'hoat-dong',subtopic:0}}]);const c=JSON.parse(r.state.files['data/section-content.json']),s=JSON.parse(r.state.files['data/section-content-settings.json']);
  assert.equal(c['general/hoat-dong/0'],'<p>Sẵn có</p><h3>Thư viện ảnh – Năm 2026</h3><p>Ảnh 2026</p>');assert.equal(c['general/thu-vien-anh/1'],'<p>Ảnh 2026</p>');assert.equal(s['general/hoat-dong/0'].history[0].ref,head);assert.equal(s['general/hoat-dong/0'].heading,'H');
 });
+
+/* ---------- Giữ thay đổi khi người khác vừa công bố ---------- */
+test('pending changes are replayed on a newer structure with new ids remapped',()=>{
+ const mine=[{type:'add-tab',group:'training',topic:'bai-tap',name:'Của tôi'},{type:'rename-tab',group:'training',topic:'bai-tap',tab:4,name:'Của tôi (sửa)'},{type:'place-tab',group:'training',topic:'bai-tap',tab:4,before:1},{type:'add-topic',group:'general',name:'Kho ảnh'},{type:'add-tab',group:'general',topic:'kho-anh',name:'2027'},{type:'delete-tab',group:'training',topic:'bai-tap',tab:4,to:{section:'general',topic:'kho-anh',subtopic:1}}];
+ const theirs=from(groups,[{type:'add-tab',group:'training',topic:'bai-tap',name:'Người khác'},{type:'add-topic',group:'general',name:'Kho ảnh!'}]);
+ const r=model.rebase(groups,theirs,mine);assert.deepEqual(r.failed,[]);assert.deepEqual(r.kept.map(k=>k.index),[0,1,2,3,4,5]);
+ const tab=find(r.groups,'training','bai-tap');assert.deepEqual(tab[3].slice(4),['Người khác','Của tôi (sửa)']);assert.equal(tab[4].deletedTabs[4],undefined);assert.deepEqual(tab[4].deletedTabs[5],{section:'general',topic:'kho-anh-2',subtopic:1});
+ assert.deepEqual(from(theirs,r.kept.map(k=>k.op)),r.groups);
+});
+test('replay drops only operations that no longer apply, including those depending on them',()=>{
+ const mine=[{type:'add-tab',group:'training',topic:'bai-tap',name:'Trùng tên'},{type:'rename-tab',group:'training',topic:'bai-tap',tab:4,name:'X'},{type:'place-tab',group:'training',topic:'bai-tap',tab:1,before:4},{type:'rename-tab',group:'training',topic:'hoc-phan',tab:1,name:'Lịch sử I'}];
+ const theirs=from(groups,[{type:'add-tab',group:'training',topic:'bai-tap',name:'Trùng tên'}]),r=model.rebase(groups,theirs,mine);
+ assert.deepEqual(r.failed.map(f=>f.index),[0,1,2]);assert.deepEqual(r.kept.map(k=>k.index),[3]);assert.equal(find(r.groups,'training','bai-tap')[3][4],'Trùng tên');assert.equal(find(r.groups,'training','hoc-phan')[3][1],'Lịch sử I');
+});
+test('replay on an identical structure changes nothing',()=>{const r=model.rebase(groups,groups,added);assert.deepEqual(r.kept.map(k=>k.op),added);assert.deepEqual(r.groups,start)});

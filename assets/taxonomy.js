@@ -33,7 +33,20 @@ const orderedTabs=i=>{const ids=i[3].map((_,j)=>j),order=i[4]?.order||[];return 
 const visibleTabs=(i,current=-1)=>orderedTabs(i).filter(j=>!i[4]?.deletedTabs?.[j]&&(j===current||!i[4]?.hiddenTabs?.includes(j)));
 const visibleItems=(g,current='')=>g.items.filter(i=>!i[4]?.parent&&!i[4]?.deleted&&(i[0]===current||!i[4]?.hidden));
 const directions=g=>g.items.filter(i=>i[4]?.parent==='huong-nghien-cuu'&&!i[4]?.hidden);
-window.LTLSKTTaxonomy={visibleTabs,visibleItems,directions,routes,inGroup,explicitRoutes,groups,courses,works,norm,group,sub,tabMatch,locate,resolve,legacy,canonical,moved};
+const courseMatch=(p,t)=>{const i=training().items.find(i=>i[0]==='hoc-phan'),name=norm(i[4]?.originalLabels?.[t]||i[3][t]),title=norm(p.title);const pos=title.indexOf(name);return !!name&&pos>=0&&!/[0-9]/.test(title[pos+name.length]||'')||t===5&&norm(p.category)==='ve ghi'};
+/* Bài xuất hiện tại một trang chuyên mục. Trang công khai và số đếm trong trang quản lý dùng chung quy tắc này.
+   auto=false: trang có nội dung soạn riêng chỉ nhận bài đã gán chuyên mục. */
+function listed(p,g,item,t,auto=true){
+ if(!inGroup(p,g.key))return false;
+ const explicit=explicitRoutes(p);
+ if(explicit.length)return explicit.some(r=>r.section===g.key&&(g.key==='architecture'&&item[0]==='all'||r.topic===item[0]||item[0]==='huong-nghien-cuu'&&directions(g).some(d=>d[0]===r.topic))&&(item[3][0]==='Tất cả'&&t===0||r.subtopic===t));
+ if(!auto)return false;
+ if(g.key==='training'&&item[0]==='hoc-phan')return t===0?courses.some((c,n)=>courseMatch(p,n+1)):courseMatch(p,t);
+ if(!(g.key==='architecture'&&item[0]==='all')&&sub(p,g.key)!==item[0])return false;
+ if(g.key==='training'&&item[0]==='tai-lieu')return t===1?/bai giang/.test(norm(p.title)):t===2?/tai lieu|hoa cu|tham khao/.test(norm(p.title)):false;
+ return item[0]==='thong-tin-hoc-tap'&&g.key==='training'?(t===0||locate(p).subtopic===t):tabMatch(p,g,item,t);
+}
+window.LTLSKTTaxonomy={courseMatch,listed,visibleTabs,visibleItems,directions,routes,inGroup,explicitRoutes,groups,courses,works,norm,group,sub,tabMatch,locate,resolve,legacy,canonical,moved};
 })();
 
 

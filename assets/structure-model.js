@@ -120,5 +120,29 @@ function change(groups,op){
  if(type==='move-tab'){const order=orderedTabs(i),live=order.filter(k=>activeTab(i,k)),q=live.indexOf(j)+op.step;if(![-1,1].includes(op.step)||q<=0||q>=live.length)die('Không thể đổi vị trí này.');const at=order.indexOf(live[q]);order.splice(order.indexOf(j),1);order.splice(at,0,j);meta(i).order=order;return out}
  die('Thao tác không được hỗ trợ.');
 }
-globalThis.LTLSKTStructure={clone,change,courseList,orderedTabs,visibleTabs,visibleItems,assignableItems,directions,fixedTabs,protectedTopics,ownTopic,ownTab,activeTopic,activeTab,tabDeleted,canReceive,defaultTarget,follow,linkedPosts,linkedContent,contentRoute};
+/* Áp lại thay đổi đang soạn lên cấu trúc mới hơn. Mục thêm mới có thể nhận mã/chỉ số khác với lúc soạn,
+   nên mọi thao tác sau đó được đổi sang mã mới. Thao tác không còn hợp lệ được trả về trong failed. */
+function rebase(oldBase,newBase,ops){
+ let was=clone(oldBase),now=clone(newBase);const topics=new Map(),tabs=new Map(),kept=[],failed=[];
+ const key=(...a)=>a.join('/'),topicOf=(g,t)=>topics.has(key(g,t))?topics.get(key(g,t)):t,tabOf=(g,t,j)=>tabs.has(key(g,t,j))?tabs.get(key(g,t,j)):j;
+ ops.forEach((op,n)=>{
+  const g=op.group,next=clone(op);
+  try{
+   const before=was,after=change(was,op);was=after;
+   if(op.topic!==undefined)next.topic=topicOf(g,op.topic);
+   if(op.tab!==undefined&&op.tab!==null)next.tab=tabOf(g,op.topic,op.tab);
+   if(op.type==='place-topic'&&op.before!==null)next.before=topicOf(g,op.before);
+   if(op.type==='place-tab'&&op.before!==null)next.before=tabOf(g,op.topic,op.before);
+   if(op.to)next.to={section:op.to.section,topic:topicOf(op.to.section,op.to.topic),subtopic:tabOf(op.to.section,op.to.topic,op.to.subtopic)};
+   // Thao tác phụ thuộc vào một mục thêm mới đã thất bại.
+   if(next.topic===null||next.tab===null||next.before===null&&op.before!==null&&op.before!==undefined||next.to&&(next.to.topic===null||next.to.subtopic===null))die('Mục liên quan không thêm được.');
+   const find=(gs,t)=>gs.find(x=>x.key===g).items.find(i=>i[0]===t),created=op.type==='add-tab'?find(after,op.topic)[3].length-1:['add-topic','add-direction'].includes(op.type)?after.find(x=>x.key===g).items.at(-1)[0]:undefined;
+   let result;try{result=change(now,next)}catch(e){if(op.type==='add-tab')tabs.set(key(g,op.topic,created),null);else if(created)topics.set(key(g,created),null);throw e}
+   if(op.type==='add-tab')tabs.set(key(g,op.topic,created),find(result,next.topic)[3].length-1);else if(created)topics.set(key(g,created),result.find(x=>x.key===g).items.at(-1)[0]);
+   now=result;kept.push({op:next,index:n});
+  }catch(e){failed.push({index:n,reason:e.message})}
+ });
+ return {groups:now,kept,failed};
+}
+globalThis.LTLSKTStructure={rebase,clone,change,courseList,orderedTabs,visibleTabs,visibleItems,assignableItems,directions,fixedTabs,protectedTopics,ownTopic,ownTab,activeTopic,activeTab,tabDeleted,canReceive,defaultTarget,follow,linkedPosts,linkedContent,contentRoute};
 })();
