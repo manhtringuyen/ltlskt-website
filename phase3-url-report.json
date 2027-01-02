@@ -1,0 +1,1832 @@
+{
+  "changed_files": 455,
+  "references": 3562,
+  "unmatched": [
+    {
+      "file": "data/courses.json",
+      "path": "assets/uploads/ten-tep.pdf"
+    }
+  ],
+  "files": [
+    {
+      "path": "2013/03/15/cap-nhat-danh-sach-phan-cong-do-an-tot-nghiep-khoa-53kd-dot-1-va-ke-hoach-quy-dinh-lam-do-an-ngay-15-3-2013/index.html",
+      "references": 2
+    },
+    {
+      "path": "2013/03/17/de-do-an-dd2-khoa-56kd-hoc-lai/index.html",
+      "references": 3
+    },
+    {
+      "path": "2013/03/17/dieu-chinh-danh-sach-phan-cong-do-an-tong-hop-khoa-53kd-hoc-lai-lop-mo-them-lophl-10-co-de-do-an/index.html",
+      "references": 3
+    },
+    {
+      "path": "2013/04/05/lich-nop-ve-ghi-khoa-56kd-qh/index.html",
+      "references": 1
+    },
+    {
+      "path": "2013/06/05/thong-bao-ve-viec-hoc-lai-do-an-1vaf-2-hoc-ky-3-nam-hoc-2012-2013/index.html",
+      "references": 2
+    },
+    {
+      "path": "2013/07/22/thong-bao-ve-viec-nop-do-an-dd1-va-dd2-hoc-ky-3/index.html",
+      "references": 2
+    },
+    {
+      "path": "2013/08/31/phong-van-richard-meier/index.html",
+      "references": 8
+    },
+    {
+      "path": "2013/09/05/nha-nguyen-saint-benedict-kts-peter-zumthor/index.html",
+      "references": 2
+    },
+    {
+      "path": "2013/09/08/trung-tam-truyen-thong-va-toa-soan-bao-shizuoka-kenzo-tange/index.html",
+      "references": 10
+    },
+    {
+      "path": "2013/09/12/khu-dan-cu-ramot-polin-kts-zavi-hecker/index.html",
+      "references": 14
+    },
+    {
+      "path": "2013/09/15/truong-nghe-thuat-quoc-gia-cuba-kts-ricardo-porro-vittorio-garatti-va-roberto-gottardi/index.html",
+      "references": 24
+    },
+    {
+      "path": "2013/09/18/can-nha-dymaxion-kts-buckminster-fuller/index.html",
+      "references": 14
+    },
+    {
+      "path": "2013/09/21/nha-tre-mo-coi-amsterdam-kts-aldo-van-eyck/index.html",
+      "references": 16
+    },
+    {
+      "path": "2013/09/23/danh-sach-sinh-vien-lam-do-an-tot-nghiep-kts-khoa-53kd-dot-2-tai-bo-mon-ly-thuyet-lich-su-kien-truc/index.html",
+      "references": 1
+    },
+    {
+      "path": "2013/09/26/kien-truc-su-sieu-sao-calatrava-lam-mot-so-khach-hang-noi-gian/index.html",
+      "references": 10
+    },
+    {
+      "path": "2013/09/26/vom-odate-kts-toyo-ito/index.html",
+      "references": 10
+    },
+    {
+      "path": "2013/09/29/biet-thu-milam-kts-paul-rudolph/index.html",
+      "references": 16
+    },
+    {
+      "path": "2013/09/30/kts-seven-holl-va-nhung-ban-ve-mau-nuoc/index.html",
+      "references": 6
+    },
+    {
+      "path": "2013/10/02/phong-van-kts-thom-mayne/index.html",
+      "references": 6
+    },
+    {
+      "path": "2013/10/07/can-nha-cua-melnikov-kts-konstantin-melnikov/index.html",
+      "references": 30
+    },
+    {
+      "path": "2013/10/18/khu-can-ho-kanchanjunga-kts-charles-correa/index.html",
+      "references": 12
+    },
+    {
+      "path": "2013/10/22/giang-duong-educatorium-kts-rem-koolhaas/index.html",
+      "references": 29
+    },
+    {
+      "path": "2013/11/04/chuyen-de-thiet-ke-nha-tre-do-an-k2/index.html",
+      "references": 4
+    },
+    {
+      "path": "2013/11/08/dien-bien-ket-cau-nha-o-nong-thon-vung-dong-bang-bac-bo/index.html",
+      "references": 30
+    },
+    {
+      "path": "2013/11/11/tram-cuu-hoa-vitra-kts-zaha-hadid/index.html",
+      "references": 29
+    },
+    {
+      "path": "2013/12/16/qua-trinh-bien-doi-kien-truc-nha-o-thi-dan-ha-noi-thoi-phap-thuoc/index.html",
+      "references": 10
+    },
+    {
+      "path": "2013/12/20/quy-ford-kts-kevin-roche/index.html",
+      "references": 25
+    },
+    {
+      "path": "2013/12/24/muoi-kien-truc-tam-doc-dao-nhat-nam-2013-lua-chon-cua-designboom/index.html",
+      "references": 20
+    },
+    {
+      "path": "2013/12/27/muoi-thiet-ke-bang-tre-doc-dao-nhat-cua-nam-2013-binh-chon-cua-designboom/index.html",
+      "references": 20
+    },
+    {
+      "path": "2014/01/03/trien-lam-bien-doi-khong-gian-kts-santiago-calavatra/index.html",
+      "references": 24
+    },
+    {
+      "path": "2014/01/05/huong-dan-ve-lam-mo-hinh-cho-sinh-vien/index.html",
+      "references": 10
+    },
+    {
+      "path": "2014/01/06/bao-tang-neue-staatsgalerie-kts-james-stirling/index.html",
+      "references": 14
+    },
+    {
+      "path": "2014/01/08/1775/index.html",
+      "references": 20
+    },
+    {
+      "path": "2014/01/08/kts-yakov-chernikhov-va-nhung-ban-ve/index.html",
+      "references": 28
+    },
+    {
+      "path": "2014/01/10/tru-so-hiep-hoi-tho-det-o-ahmedabad-kts-le-corbusier/index.html",
+      "references": 33
+    },
+    {
+      "path": "2014/01/14/vien-bao-tang-nghe-thuat-high-kts-richard-meier/index.html",
+      "references": 10
+    },
+    {
+      "path": "2014/01/18/su-dien-loan-o-bac-kinh-kts-rem-koolhaas/index.html",
+      "references": 8
+    },
+    {
+      "path": "2014/01/21/nha-tho-ronchamp-bi-pha-hoai/index.html",
+      "references": 4
+    },
+    {
+      "path": "2014/02/19/nhung-cay-den-tu-mon-hoc-lich-su-kien-truc/index.html",
+      "references": 17
+    },
+    {
+      "path": "2014/02/22/ngoi-nha-o-amagansett-kts-charles-gwathmey/index.html",
+      "references": 18
+    },
+    {
+      "path": "2014/02/26/nguoi-phien-dich-cac-ban-ve/index.html",
+      "references": 18
+    },
+    {
+      "path": "2014/03/03/danh-sach-sinh-vien-lam-do-an-tot-nghiep-va-hoc-lai-do-an-tong-hop/index.html",
+      "references": 1
+    },
+    {
+      "path": "2014/03/04/danh-sach-phan-cong-huong-dan-sinh-vien-lam-do-an-tot-nghiep-khoa-54kd-tai-bo-mon-ly-thuyet-va-lich-su-kien-truc/index.html",
+      "references": 1
+    },
+    {
+      "path": "2014/03/16/de-do-an-tong-hop-hoc-lai-lop-nv19-thuoc-bo-mon-ly-thuyet-va-lich-su-kien-truc/index.html",
+      "references": 2
+    },
+    {
+      "path": "2014/03/18/cac-kien-truc-su-chung-tay-cuu-mot-kiet-tac-kien-truc-sap-bi-pha-bo/index.html",
+      "references": 6
+    },
+    {
+      "path": "2014/03/19/le-corbusier-va-e-1027/index.html",
+      "references": 10
+    },
+    {
+      "path": "2014/05/12/danh-sach-sinh-vien-hoc-lai-do-an-co-so-2/index.html",
+      "references": 2
+    },
+    {
+      "path": "2014/05/26/thong-bao-lich-bao-ve-so-khao-do-an-tot-nghiep-khoa-54kd-tai-bo-mon-ly-thuyet-va-lich-su-kien-truc/index.html",
+      "references": 2
+    },
+    {
+      "path": "2014/06/02/nhung-phong-cach-chu-dao-trong-kien-truc-ha-noi-thoi-ky-phap-thuoc/index.html",
+      "references": 14
+    },
+    {
+      "path": "2014/06/26/thong-bao-khan-thay-doi-lich-kiem-tra-cuoi-mon-do-an-tong-hop-lop-nv18-nhom-thay-thi/index.html",
+      "references": 2
+    },
+    {
+      "path": "2014/07/01/thong-bao-lich-nop-bai-do-an-tong-hop-hoc-lai-lop-nv18-nhom-thay-nguyen-dinh-thi/index.html",
+      "references": 2
+    },
+    {
+      "path": "2014/07/28/can-nha-so-14-va-15-khu-weissenhofsiedlung-kts-le-corbusier/index.html",
+      "references": 32
+    },
+    {
+      "path": "2014/08/21/de-do-an-tong-hop-khoa-55kd-bo-mon-ly-thuyet-va-lich-su-kien-truc/index.html",
+      "references": 2
+    },
+    {
+      "path": "2014/09/05/muoi-mot-dieu-ban-nen-biet-truoc-khi-buoc-chan-vao-truong-kien-truc/index.html",
+      "references": 20
+    },
+    {
+      "path": "2014/09/16/nhung-toa-nha-kinh-ngac-nhat-the-gioi-chua-duoc-xay-dung/index.html",
+      "references": 20
+    },
+    {
+      "path": "2014/10/22/do-an-kien-truc-co-so-2-khoa-58-nam-2014/index.html",
+      "references": 2
+    },
+    {
+      "path": "2014/11/12/tu-ban-ve-phac-thao-den-cong-trinh/index.html",
+      "references": 40
+    },
+    {
+      "path": "2014/12/08/bai-giang-mon-lich-su-kien-truc-phan-kien-truc-viet-nam/index.html",
+      "references": 1
+    },
+    {
+      "path": "2014/12/18/kts-oscar-niemeyer/index.html",
+      "references": 24
+    },
+    {
+      "path": "2015/01/13/bai-tap-mon-co-so-tao-hinh/index.html",
+      "references": 30
+    },
+    {
+      "path": "2015/02/02/nhung-chiec-thung-tu-mon-lich-su-kien-truc/index.html",
+      "references": 18
+    },
+    {
+      "path": "2015/03/13/danh-sach-sinh-vien-lop-hoc-lai-nv19-lam-do-an-tong-hop-tai-bo-mon-ly-thuyet-lich-su-kien-truc/index.html",
+      "references": 3
+    },
+    {
+      "path": "2015/06/07/kie-cc-a3t-tac-kien-truc-cua-charles-rennie-mackintosh/index.html",
+      "references": 15
+    },
+    {
+      "path": "2015/06/16/2549/index.html",
+      "references": 2
+    },
+    {
+      "path": "2015/07/03/michael-graves-noi-ve-kham-pha-kien-truc-cac-phan-thuong-cua-viec-thuc-hanh-kien-truc-va-nhung-yeu-to-quan-trong-nhat-cua-nghe-thiet-ke/index.html",
+      "references": 9
+    },
+    {
+      "path": "2015/07/05/kts-etienne-louis-boullee-lang-mo-newton/index.html",
+      "references": 10
+    },
+    {
+      "path": "2015/08/10/do-an-dan-dung-1-khoa-59kd-nam-2015/index.html",
+      "references": 2
+    },
+    {
+      "path": "2015/08/15/do-an-tong-hop-khoa-56kd/index.html",
+      "references": 2
+    },
+    {
+      "path": "2015/08/20/trien-khai-nghien-cuu-khoa-hoc-sinh-vien-nam-hoc-2015-2016/index.html",
+      "references": 4
+    },
+    {
+      "path": "2015/08/25/kien-truc-su-lien-xo-nguoi-da-ve-cuoc-dua-vu-tru/index.html",
+      "references": 20
+    },
+    {
+      "path": "2015/09/13/kts-tadao-ando/index.html",
+      "references": 17
+    },
+    {
+      "path": "2015/09/14/kts-renzo-piano/index.html",
+      "references": 15
+    },
+    {
+      "path": "2015/09/21/thay-doi-quy-dinh-ve-the-hien-do-an-1-khoa-59kd/index.html",
+      "references": 1
+    },
+    {
+      "path": "2015/09/28/kts-ken-yeang-thap-mesiniaga/index.html",
+      "references": 18
+    },
+    {
+      "path": "2015/10/15/lich-nop-va-cham-do-an-01-khoa-59kd-qh/index.html",
+      "references": 2
+    },
+    {
+      "path": "2015/10/21/do-an-dan-dung-2-khoa-59-nam-2015/index.html",
+      "references": 4
+    },
+    {
+      "path": "2015/11/12/to-chuc-khong-gian-sinh-hoat-cong-dong-cac-lang-nghe-truyen-thong-ven-do-gan-voi-phat-trien-du-lich/index.html",
+      "references": 6
+    },
+    {
+      "path": "2015/11/13/mot-so-giai-phap-cho-to-chuc-moi-truong-o-nong-thon-vung-dong-bang-song-hong-theo-huong-hien-dai-va-phat-huy-gia-tri-truyen-thong/index.html",
+      "references": 20
+    },
+    {
+      "path": "2015/11/14/kien-truc-truyen-thong-dan-toc-tay-thai-nguyen-duoi-goc-nhin-phan-tich-sinh-khi-hau-hoc/index.html",
+      "references": 20
+    },
+    {
+      "path": "2015/11/15/giai-phap-bao-ton-ben-vung-kien-truc-thuoc-dia-phap-o-ha-noi/index.html",
+      "references": 10
+    },
+    {
+      "path": "2015/11/18/gia-tri-kien-truc-cua-nha-pho-phap-trong-khu-pho-phap-tai-ha-noi/index.html",
+      "references": 17
+    },
+    {
+      "path": "2015/11/19/gia-tri-truyen-thong-va-hien-dai-cua-kien-truc-nha-anh-sang/index.html",
+      "references": 10
+    },
+    {
+      "path": "2015/11/20/cac-yeu-to-de-xac-dinh-va-danh-gia-phong-cach-cong-trinh-kien-truc/index.html",
+      "references": 1
+    },
+    {
+      "path": "2015/11/22/mot-so-van-de-ve-bao-ton-va-quan-ly-di-tich-dinh-lang-khu-vuc-ha-noi/index.html",
+      "references": 8
+    },
+    {
+      "path": "2015/11/23/kiem-tra-tien-do-lan-2-do-an-tot-nghiep-55kd-dot-1-2015-2016/index.html",
+      "references": 1
+    },
+    {
+      "path": "2015/11/23/kien-truc-thap-trong-ngoi-chua-mien-bac-viet-nam/index.html",
+      "references": 15
+    },
+    {
+      "path": "2015/11/26/ung-dung-hinh-the-cua-cau-truc-tu-nhien-trong-tao-hinh-kien-truc/index.html",
+      "references": 22
+    },
+    {
+      "path": "2015/11/27/3093/index.html",
+      "references": 7
+    },
+    {
+      "path": "2015/11/30/danh-sach-thuc-tap-can-bo-ky-thuat-khoa-56kd/index.html",
+      "references": 1
+    },
+    {
+      "path": "2016/01/04/lich-nop-va-cham-do-an-2-khoa-59kd-qh/index.html",
+      "references": 1
+    },
+    {
+      "path": "2016/01/20/qua-trinh-bien-doi-khong-gian-kien-truc-nha-o-nong-thon-vung-dong-bang-bac-bo/index.html",
+      "references": 14
+    },
+    {
+      "path": "2016/03/01/ke-hoach-lam-do-an-tot-nghiep-dot-3-nam-hoc-2015-2016-cua-sinh-vien-khoa-56kd-qh-nganh-kien-truc-quy-hoach/index.html",
+      "references": 2
+    },
+    {
+      "path": "2016/03/09/3352/index.html",
+      "references": 5
+    },
+    {
+      "path": "2016/03/12/nhiem-vu-thiet-ke-do-an-2-hoc-lai-lop-nv19/index.html",
+      "references": 2
+    },
+    {
+      "path": "2016/03/14/toa-thi-chinh-saynatsalo-kts-alvar-aalto/index.html",
+      "references": 12
+    },
+    {
+      "path": "2016/03/15/do-an-1-lop-nv20-hoc-lai/index.html",
+      "references": 1
+    },
+    {
+      "path": "2016/03/17/nhiem-vu-thiet-ke-do-an-tong-hop-lop-nguyen-vong-nam-2016/index.html",
+      "references": 1
+    },
+    {
+      "path": "2016/05/12/de-do-an-1-2-hoc-lai-ki-3-nam-2016/index.html",
+      "references": 2
+    },
+    {
+      "path": "2016/07/09/goc-khuat-cua-nhung-nguoi-hung/index.html",
+      "references": 8
+    },
+    {
+      "path": "2016/07/26/cac-ban-ve-x-quang-bang-but-bi-ve-nha-ga-duong-sat-tokyo/index.html",
+      "references": 3
+    },
+    {
+      "path": "2016/08/07/nhiem-vu-do-an-1-nam-2016-cac-lop-60kdntqh/index.html",
+      "references": 1
+    },
+    {
+      "path": "2016/08/13/gian-nhac-giao-huong-thinh-phong-szczecin/index.html",
+      "references": 14
+    },
+    {
+      "path": "2016/08/17/toi-muon-lam-mot-kien-truc-su-vay-phai-bat-dau-tu-dau/index.html",
+      "references": 3
+    },
+    {
+      "path": "2016/09/19/thoi-gian-khong-gian-va-ton-tai-peter-eisenman-noi-ve-suc-manh-cua-ve-tay-doc-va-tu-duy-phan-bien/index.html",
+      "references": 3
+    },
+    {
+      "path": "2016/10/17/de-do-an-2-danh-cho-cac-lop-60kd/index.html",
+      "references": 1
+    },
+    {
+      "path": "2016/11/17/toan-canh-newyork-mo-hinh-lon-nhat-the-gioi/index.html",
+      "references": 12
+    },
+    {
+      "path": "2016/11/20/cham-giua-ky-do-an-2-lop-60kdef/index.html",
+      "references": 1
+    },
+    {
+      "path": "2017/02/17/lich-nop-va-de-cuong-bao-cao-tham-quan-thuc-tap-mien-bac-nam-2017-cho-khoa-59kd-qh-nt/index.html",
+      "references": 1
+    },
+    {
+      "path": "2017/08/07/do-an-kien-truc-dan-dung-1-nam-hoc-2017-2018/index.html",
+      "references": 2
+    },
+    {
+      "path": "2017/08/10/nhiem-vu-thiet-ke-do-an-tong-hop-khoa-58kd/index.html",
+      "references": 1
+    },
+    {
+      "path": "2017/09/07/lich-cham-giua-ki-do-an-1-khoa-61kd/index.html",
+      "references": 1
+    },
+    {
+      "path": "2017/10/02/lich-cham-do-an-1-khoa-61kd-qh-nt/index.html",
+      "references": 1
+    },
+    {
+      "path": "2017/10/18/de-do-an-kien-truc-dan-dung-2-nam-hoc-2017-2017/index.html",
+      "references": 1
+    },
+    {
+      "path": "2017/10/22/do-an-tong-hop-hoc-lai-va-do-an-1-hoc-lai-ki-1/index.html",
+      "references": 2
+    },
+    {
+      "path": "2017/12/09/lich-thi-khoa-61kd-qh/index.html",
+      "references": 1
+    },
+    {
+      "path": "2017/12/17/bao-tang-gugenheim-mot-cuoc-cach-mang-my/index.html",
+      "references": 17
+    },
+    {
+      "path": "2018/01/06/5296/index.html",
+      "references": 2
+    },
+    {
+      "path": "2018/03/07/balkrishna-doshi-va-12-dieu-can-biet-ve-chu-nhan-giai-thuong-pritzker-2018/index.html",
+      "references": 6
+    },
+    {
+      "path": "2018/07/19/mat-bao-lau-de-tro-thanh-mot-kien-truc-su/index.html",
+      "references": 4
+    },
+    {
+      "path": "2018/07/24/phong-trung-bay-nghe-thuat-dai-hoc-yale-cua-louis-kahn/index.html",
+      "references": 15
+    },
+    {
+      "path": "2018/08/06/danh-sach-sinh-vien-kd59-lam-do-an-tong-hop/index.html",
+      "references": 1
+    },
+    {
+      "path": "2018/08/06/do-an-kien-truc-dan-dung-1-kd62/index.html",
+      "references": 1
+    },
+    {
+      "path": "2018/08/16/mot-so-luu-y-thiet-ke-phong-khan-gia/index.html",
+      "references": 7
+    },
+    {
+      "path": "2018/09/19/tru-so-dang-cong-san-phap-kts-oscar-niemeyer/index.html",
+      "references": 60
+    },
+    {
+      "path": "2018/09/27/su-phan-bo-co-the-con-nguoi-trong-kien-truc-truong-hop-modulor-cua-le-corbusier/index.html",
+      "references": 5
+    },
+    {
+      "path": "2018/10/05/danh-sach-sinh-vien-do-an-1-2-lopnv28/index.html",
+      "references": 1
+    },
+    {
+      "path": "2018/10/11/chi-tiet-qua-muc-tri-tue-nhan-tao-va-hoc-may-trong-thiet-ke-kien-truc/index.html",
+      "references": 3
+    },
+    {
+      "path": "2018/10/15/cham-tien-do-dot-2-datn-dot-1-nam-hoc-2018-2019/index.html",
+      "references": 1
+    },
+    {
+      "path": "2018/10/21/lich-su-kien-truc-hien-dai-ha-noi/index.html",
+      "references": 19
+    },
+    {
+      "path": "2018/10/30/nhung-ban-ve-doc-duong-cau-chuyen-ve-chuyen-du-lich-xuyen-chau-au-cua-chang-trai-tre-le-corbusier/index.html",
+      "references": 14
+    },
+    {
+      "path": "2018/11/05/trung-tam-cham-soc-suc-khoe-cong-dong-ballarat-designinc/index.html",
+      "references": 23
+    },
+    {
+      "path": "2018/11/06/lich-cham-kiem-tra-tien-do-dot-3/index.html",
+      "references": 1
+    },
+    {
+      "path": "2018/11/14/paul-rudolph-kien-truc-su-hien-dai-don-doc/index.html",
+      "references": 16
+    },
+    {
+      "path": "2018/11/28/khai-niem-ve-khong-gian-cua-nhat-ban/index.html",
+      "references": 1
+    },
+    {
+      "path": "2018/12/26/lich-cham-do-an-dan-dung-2-khoa-62kd-qh-nt/index.html",
+      "references": 1
+    },
+    {
+      "path": "2019/01/05/fb-hinh-anh-hoat-dong-hoc-tap-thang-1-2019-8948100/index.html",
+      "references": 6
+    },
+    {
+      "path": "2019/03/16/fb-trao-doi-hoc-thuat-voi-sinh-vien-dai-hoc-columbia-9623978/index.html",
+      "references": 3
+    },
+    {
+      "path": "2019/03/18/zaha-hadid-nha-kien-tao-cua-the-ky-21/index.html",
+      "references": 6
+    },
+    {
+      "path": "2019/03/24/kien-truc-dinh-lang-viet/index.html",
+      "references": 22
+    },
+    {
+      "path": "2019/03/26/fb-ghi-chep-ve-cac-cong-trinh-den-dai-co-cua-bac-viet-nam-1598031/index.html",
+      "references": 3
+    },
+    {
+      "path": "2019/04/01/trung-tam-van-hoa-stavros-niarchos-renzo-piano/index.html",
+      "references": 22
+    },
+    {
+      "path": "2019/04/07/ngoi-nha-nguyen-tao-nen-boi-61-khuc-go-o-rung-xu-bavarian/index.html",
+      "references": 7
+    },
+    {
+      "path": "2019/04/17/fb-lich-hoc-mo-hinh-co-so-kien-truc-2-khoa-63kd-5336222/index.html",
+      "references": 1
+    },
+    {
+      "path": "2019/04/18/do-an-tot-nghiep-dot-4-nam-2019/index.html",
+      "references": 2
+    },
+    {
+      "path": "2019/04/26/fb-kiem-tra-tien-do-lan-1-do-an-tot-nghiep-dot-4-0694020/index.html",
+      "references": 1
+    },
+    {
+      "path": "2019/04/28/qua-trinh-sang-tao-qua-cac-tac-pham-tranh-ve-cua-zaha-hadid/index.html",
+      "references": 10
+    },
+    {
+      "path": "2019/04/29/ben-trong-mon-trang-suc-cua-san-bay-changi/index.html",
+      "references": 45
+    },
+    {
+      "path": "2019/05/02/tong-qua-ve-kien-truc-duong-dai-trung-quoc/index.html",
+      "references": 1
+    },
+    {
+      "path": "2019/05/04/fb-sinh-vien-kien-truc-truong-my-thuat-dong-duong-6222287/index.html",
+      "references": 1
+    },
+    {
+      "path": "2019/05/06/danh-sach-sinh-vien-lop-nv17-do-an-12-hoc-ky-3/index.html",
+      "references": 4
+    },
+    {
+      "path": "2019/05/08/nha-quoc-hoi-malta/index.html",
+      "references": 15
+    },
+    {
+      "path": "2019/05/11/de-do-an-1-2-hoc-ki-3/index.html",
+      "references": 4
+    },
+    {
+      "path": "2019/05/16/fb-ke-hoach-bao-ve-do-an-tot-nghiep-kd59-7800585/index.html",
+      "references": 1
+    },
+    {
+      "path": "2019/05/17/fb-tuong-niem-kien-truc-su-i-m-pei-1008331/index.html",
+      "references": 2
+    },
+    {
+      "path": "2019/06/21/fb-kiem-tra-tien-do-lan-3-datn-dot-4-nam-hoc-2018-2019-8753518/index.html",
+      "references": 1
+    },
+    {
+      "path": "2019/08/30/nang-cao-chat-luong-giang-day-mon-hoc-co-so-tao-hinh-kien-truc-trong-dao-tao-kien-truc-su/index.html",
+      "references": 106
+    },
+    {
+      "path": "2019/09/04/kien-truc-su-zaha-zadid/index.html",
+      "references": 20
+    },
+    {
+      "path": "2019/09/06/fb-cham-giua-ky-do-an-1-lop-63kde-f-6222354/index.html",
+      "references": 3
+    },
+    {
+      "path": "2019/09/07/qua-trinh-phat-trien-cua-kien-truc-hien-dai-an-do/index.html",
+      "references": 12
+    },
+    {
+      "path": "2019/09/12/fb-thong-tin-danh-cho-sinh-vien-nam-thu-nam-8528155/index.html",
+      "references": 1
+    },
+    {
+      "path": "2019/09/16/hoat-dong-nckh-sinh-vien-nam-hoc-2019-2020/index.html",
+      "references": 1
+    },
+    {
+      "path": "2019/09/30/cong-trinh-mo-rong-bao-tang-ordrupgaard/index.html",
+      "references": 16
+    },
+    {
+      "path": "2019/10/12/khach-san-bao-tang-antakya-tho-nhi-ki/index.html",
+      "references": 47
+    },
+    {
+      "path": "2019/10/15/fb-tuong-niem-nha-ly-luan-va-su-hoc-kien-truc-charles-jencks-2563503/index.html",
+      "references": 1
+    },
+    {
+      "path": "2019/10/21/kien-truc-su-louis-kahn/index.html",
+      "references": 2
+    },
+    {
+      "path": "2019/10/25/fb-lich-hoc-tai-xuong-mo-hinh-3928977/index.html",
+      "references": 1
+    },
+    {
+      "path": "2019/11/12/fb-kiem-tra-tien-do-lan-3-do-an-tot-nghiep-dot-1-nam-hoc-2019-2020-0438926/index.html",
+      "references": 1
+    },
+    {
+      "path": "2019/11/13/fb-phoi-canh-dai-hoc-y-duoc-tp-ho-chi-minh-nam-1961-3677220/index.html",
+      "references": 1
+    },
+    {
+      "path": "2019/11/14/fb-lich-cham-giua-ky-do-an-2-lop-63kde-f-0075130/index.html",
+      "references": 3
+    },
+    {
+      "path": "2019/11/15/di-san-canh-quan-ha-noi/index.html",
+      "references": 11
+    },
+    {
+      "path": "2019/11/16/h2-h3-thanh-xuan-cua-chung-ta/index.html",
+      "references": 35
+    },
+    {
+      "path": "2019/11/17/fb-bao-tang-nghe-thuat-everson-i-m-pei-6144317/index.html",
+      "references": 7
+    },
+    {
+      "path": "2019/11/25/fb-helmut-jacoby-tac-pham-dien-hoa-kien-truc-1192857/index.html",
+      "references": 18
+    },
+    {
+      "path": "2019/12/03/fb-dieu-chinh-lich-thi-mon-lich-su-kien-truc-kd63-9424650/index.html",
+      "references": 1
+    },
+    {
+      "path": "2019/12/11/bo-nhiem-chuc-danh/index.html",
+      "references": 3
+    },
+    {
+      "path": "2019/12/15/fb-john-portman-phu-thuy-cua-khong-gian-thong-tang-khach-san-7097570/index.html",
+      "references": 13
+    },
+    {
+      "path": "2020/01/04/fb-hinh-anh-hoat-dong-hoc-tap-dau-nam-2020-3073410/index.html",
+      "references": 3
+    },
+    {
+      "path": "2020/01/31/fb-thong-bao-nghi-hoc-do-dich-benh-corona-4643587/index.html",
+      "references": 1
+    },
+    {
+      "path": "2020/02/02/kien-truc-hien-dai-ha-noi-di-san-cua-mot-thoi-gian-kho/index.html",
+      "references": 10
+    },
+    {
+      "path": "2020/02/21/fb-bo-nhiem-pho-truong-don-vi-cap-2-nhiem-ky-2019-2024-0622881/index.html",
+      "references": 2
+    },
+    {
+      "path": "2020/02/29/fb-khi-cac-huyen-thoai-gap-nhau-kts-walter-gropius-dung-ngoai-cung-ben-trai-truong-khoa-kien-truc-cua-d-9099907/index.html",
+      "references": 1
+    },
+    {
+      "path": "2020/03/05/fb-bo-nhiem-truong-va-pho-truong-bo-mon-nam-2020-1492402/index.html",
+      "references": 1
+    },
+    {
+      "path": "2020/03/11/fb-khi-cac-huyen-thoai-gap-nhau-hoc-ki-mua-thu-nam-1961-kts-paul-rudolph-truong-khoa-kien-truc-cua-dai--3768337/index.html",
+      "references": 2
+    },
+    {
+      "path": "2020/03/14/fb-khi-cac-huyen-thoai-gap-nhau-nam-1937-truoc-ap-luc-cua-hitler-va-dang-quoc-xa-duc-mies-van-der-rohe--3087158/index.html",
+      "references": 1
+    },
+    {
+      "path": "2020/03/21/fb-khi-cac-huyen-thoai-gap-nhau-nam-1907-peter-behrens-duoc-bo-nhiem-lam-giam-doc-thiet-ke-cua-allgemei-8535267/index.html",
+      "references": 1
+    },
+    {
+      "path": "2020/03/24/fb-khi-cac-huyen-thoai-gap-nhau-nam-1972-mot-sinh-vien-nguoi-ha-lan-tot-nghiep-xuat-sac-truong-kien-tru-7735875/index.html",
+      "references": 1
+    },
+    {
+      "path": "2020/03/27/fb-milan-va-tu-tuong-do-thi-trong-thoi-ky-dich-hach-0604389/index.html",
+      "references": 1
+    },
+    {
+      "path": "2020/04/03/fb-khi-cac-huyen-thoai-gap-nhau-nam-1928-co-mot-thanh-nien-tre-vua-tot-nghiep-truong-dai-hoc-havard-chu-5728113/index.html",
+      "references": 1
+    },
+    {
+      "path": "2020/04/07/fb-khi-cac-huyen-thoai-gap-nhau-nam-1929-le-corbusier-duoc-moi-sang-brazil-thiet-ke-cong-trinh-tru-so-b-4918378/index.html",
+      "references": 1
+    },
+    {
+      "path": "2020/04/16/fb-khi-cac-huyen-thoai-gap-nhau-nam-1955-tien-si-jonas-salk-1-la-nguoi-dau-tien-che-tao-thanh-cong-vacx-2966255/index.html",
+      "references": 1
+    },
+    {
+      "path": "2020/04/29/fb-khi-cac-huyen-thoai-gap-nhau-nam-1971-mot-kien-truc-su-nguoi-anh-hon-30-tuoi-len-soi-phai-di-kham-ba-9891910/index.html",
+      "references": 1
+    },
+    {
+      "path": "2020/05/29/ke-hoach-bao-ve-do-an-tot-nghiep-dot-3-nam-hoc-2019-2020-chi-tiet-danh-cho-sinh-vien/index.html",
+      "references": 1
+    },
+    {
+      "path": "2020/06/01/fb-do-an-tram-canh-sat-cua-eero-saarinen-nam-1932-5671999/index.html",
+      "references": 1
+    },
+    {
+      "path": "2020/07/28/fb-ban-ve-thi-tuyen-trung-tam-pompidou-nam-1971-8086829/index.html",
+      "references": 1
+    },
+    {
+      "path": "2020/08/20/fb-hinh-anh-tren-facebook-cua-bo-mon-1788388/index.html",
+      "references": 1
+    },
+    {
+      "path": "2020/10/22/cham-cuoi-ky-do-an-dan-dung-1-va-do-an-kien-truc-1-nam-hoc-2020-2021/index.html",
+      "references": 2
+    },
+    {
+      "path": "2020/12/03/thong-bao-lich-hoc-cac-lop-tai-xuong-mo-hinh-hoc-ky-1/index.html",
+      "references": 2
+    },
+    {
+      "path": "2020/12/29/fb-chuc-mung-ncs-le-hong-dan-bao-ve-thanh-cong-luan-an-tien-si-5716721/index.html",
+      "references": 4
+    },
+    {
+      "path": "2020/12/29/fb-do-vui-nhan-dien-cong-trinh-dang-xay-dung-5889451/index.html",
+      "references": 1
+    },
+    {
+      "path": "2021/01/05/cham-cuoi-ky-do-an-dan-dung-2-64kd-qh1-va-do-an-kien-truc-64qhc/index.html",
+      "references": 2
+    },
+    {
+      "path": "2021/01/11/fb-de-xuat-xay-dung-dai-tuong-niem-tai-thap-eiffel-nam-1936-9394336/index.html",
+      "references": 1
+    },
+    {
+      "path": "2021/01/13/fb-de-xuat-kim-tu-thap-tai-bao-tang-louvre-nam-1889-2226635/index.html",
+      "references": 2
+    },
+    {
+      "path": "2021/03/22/lich-hoc-ve-ghi-khoa-64/index.html",
+      "references": 2
+    },
+    {
+      "path": "2021/05/06/trung-tam-van-hoa-nghe-thuat-quoc-te-changsha-meixihu/index.html",
+      "references": 14
+    },
+    {
+      "path": "2021/06/03/fb-dieu-chinh-ke-hoach-giang-day-va-hoc-tap-nam-hoc-2020-2022-6754686/index.html",
+      "references": 1
+    },
+    {
+      "path": "2021/06/05/toa-nha-one-thousand-museum-zha/index.html",
+      "references": 14
+    },
+    {
+      "path": "2021/07/13/thong-bao-tiep-theo-ve-quy-dinh-trong-bao-ve-chinh-thuc-datn-dot-3-nam-hoc-2020-2021/index.html",
+      "references": 8
+    },
+    {
+      "path": "2021/08/27/trung-tam-cong-dong-thebarton-adelaide-australia/index.html",
+      "references": 16
+    },
+    {
+      "path": "2021/08/29/trung-tam-cong-dong-o-tu-hoi-thuong-hai/index.html",
+      "references": 28
+    },
+    {
+      "path": "2021/08/31/fb-vong-quanh-the-gioi-voi-do-an-sinh-vien-8380335/index.html",
+      "references": 1
+    },
+    {
+      "path": "2021/09/06/fb-hoc-bong-thac-si-chevening-tai-vuong-quoc-anh-3191549/index.html",
+      "references": 1
+    },
+    {
+      "path": "2021/09/08/thong-bao-dieu-chinh-thoi-gian-cham-so-khao-va-bao-ve-do-an-tot-nghiep-dot-4-nam-hoc-2020-2021/index.html",
+      "references": 2
+    },
+    {
+      "path": "2021/09/22/tuyen-sinh-chuong-trinh-dao-tao-kien-truc-anh-ngu-66kde-va-phap-ngu-66kdf/index.html",
+      "references": 2
+    },
+    {
+      "path": "2021/09/28/fb-webinar-mot-vong-trai-dat-lam-do-an-kien-truc-phan-2-2516198/index.html",
+      "references": 1
+    },
+    {
+      "path": "2021/11/17/diem-hoc-ky-i-nam-hoc-2021-2022/index.html",
+      "references": 108
+    },
+    {
+      "path": "2021/12/20/fb-nhan-xet-ve-sinh-vien-richard-rogers-nam-1958-4551081/index.html",
+      "references": 1
+    },
+    {
+      "path": "2022/04/06/thong-bao-lich-hoc-tai-xuong-mo-hinh-mon-co-so-kien-truc-2-66kd-hoc-ky-2/index.html",
+      "references": 2
+    },
+    {
+      "path": "2022/05/13/thong-bao-ke-hoach-cham-do-an-tot-nghiep-dot-2-nam-hoc-2021-2022/index.html",
+      "references": 2
+    },
+    {
+      "path": "2022/05/23/thong-bao-lich-hoc-tai-xuong-mo-hinh-mon-dien-hoa-trinh-bay-66kd-hoc-ky-2-nam-hoc-2021-2022/index.html",
+      "references": 2
+    },
+    {
+      "path": "2022/06/18/fb-chuc-mung-ba-nghien-cuu-sinh-nhan-bang-tien-si-9839541/index.html",
+      "references": 1
+    },
+    {
+      "path": "2022/06/27/thong-bao-cham-cuoi-ky-do-an-kien-truc-1-lop-66kdcqc-66kdnc-66kdntc-va-do-an-kien-truc-66qhc/index.html",
+      "references": 2
+    },
+    {
+      "path": "2022/06/29/diem-block-2-hoc-ky-2-nam-hoc-2021-2022/index.html",
+      "references": 39
+    },
+    {
+      "path": "2022/07/01/thong-bao-chuan-bi-trien-lam-do-an-tot-nghiep-2021-2022/index.html",
+      "references": 5
+    },
+    {
+      "path": "2022/07/22/fb-mo-hinh-den-nu-than-artemis-o-ephesus-6838015/index.html",
+      "references": 1
+    },
+    {
+      "path": "2022/08/15/thong-bao-ke-hoach-va-giang-vien-day-phu-dao-cac-lop-bao-luu-dqt-hoc-ky-1-nam-hoc-2022-2023/index.html",
+      "references": 3
+    },
+    {
+      "path": "2022/08/16/fb-cac-phuong-an-du-thi-thap-eiffel-nam-1886-3446901/index.html",
+      "references": 1
+    },
+    {
+      "path": "2022/08/23/fb-den-sri-ranganathswamy-an-do-8012971/index.html",
+      "references": 1
+    },
+    {
+      "path": "2022/08/28/fb-canh-cua-thep-cua-phong-thi-nghiem-lawrence-livermore-0157319/index.html",
+      "references": 1
+    },
+    {
+      "path": "2022/08/29/fb-nhung-buc-chan-dung-mona-lisa-2996809/index.html",
+      "references": 1
+    },
+    {
+      "path": "2022/08/29/thong-bao-nghi-le-quoc-khanh-02-thang-9/index.html",
+      "references": 2
+    },
+    {
+      "path": "2022/09/07/van-hoa-va-kien-truc/index.html",
+      "references": 14
+    },
+    {
+      "path": "2022/09/13/fb-thap-cau-kinh-jam-afghanistan-2259423/index.html",
+      "references": 1
+    },
+    {
+      "path": "2022/09/14/fb-thanh-co-timgad-algeria-2063666/index.html",
+      "references": 1
+    },
+    {
+      "path": "2022/09/16/fb-nha-nha-si-curutchet-le-corbusier-8114052/index.html",
+      "references": 1
+    },
+    {
+      "path": "2022/09/21/thong-bao-ve-ke-hoach-xet-giao-datn-dot-1-nam-hoc-2022-2023/index.html",
+      "references": 2
+    },
+    {
+      "path": "2022/10/05/fb-chi-tiet-mai-nha-tho-o-munich-duc-1724524/index.html",
+      "references": 1
+    },
+    {
+      "path": "2022/10/08/thong-bao-cham-cuoi-ky-do-an-dan-dung-1-nam-hoc-2022-2023/index.html",
+      "references": 2
+    },
+    {
+      "path": "2022/10/09/fb-tham-quan-cong-trinh-thuc-te-phuc-vu-do-an-mon-hoc-8000135/index.html",
+      "references": 12
+    },
+    {
+      "path": "2022/10/11/fb-khong-anh-to-hop-san-xuat-thep-gwangyang-han-quoc-1154374/index.html",
+      "references": 1
+    },
+    {
+      "path": "2022/10/18/thiet-ke-khong-gian-khoa-dieu-tri-bang-phuong-phap-phong-xatrong-cac-benh-vien-hien-dai/index.html",
+      "references": 6
+    },
+    {
+      "path": "2022/10/30/fb-tu-ban-ve-phac-thao-den-cong-trinh-cua-eero-saarinen-2636118/index.html",
+      "references": 12
+    },
+    {
+      "path": "2022/11/02/fb-hoi-thao-mo-rong-luan-an-tien-si-ncs-hoang-duc-anh-vu-5730487/index.html",
+      "references": 14
+    },
+    {
+      "path": "2022/11/15/cau-truc-dam-chuyen-yeu-to-lam-thay-doi-tu-duy-thiet-ke-nha-cao-tang/index.html",
+      "references": 21
+    },
+    {
+      "path": "2022/12/08/thong-bao-ve-viec-dang-ky-ky-thuat-cua-datn-dot-1-nam-hoc-2022-2023/index.html",
+      "references": 2
+    },
+    {
+      "path": "2022/12/09/cham-cuoi-ky-do-an-dan-dung-2-va-do-an-kien-truc-1-nam-hoc-2022-2023/index.html",
+      "references": 2
+    },
+    {
+      "path": "2022/12/13/le-ky-niem-55-thanh-lap-khoa-kien-truc-va-quy-hoach/index.html",
+      "references": 6
+    },
+    {
+      "path": "2022/12/19/fb-moi-du-thao-luan-khoa-hoc-ung-bien-hien-dai-8052708/index.html",
+      "references": 1
+    },
+    {
+      "path": "2022/12/22/fb-thao-luan-khoa-hoc-cung-dien-gia-christina-schwenkel-1059742/index.html",
+      "references": 5
+    },
+    {
+      "path": "2022/12/22/lich-hoc-ve-ghi-khoa-66/index.html",
+      "references": 2
+    },
+    {
+      "path": "2023/01/17/fb-kien-truc-su-raoul-wallenberg-8869772/index.html",
+      "references": 1
+    },
+    {
+      "path": "2023/01/17/nha-ga-twa-new-york-nam-bat-tinh-than-cua-chuyen-bay/index.html",
+      "references": 10
+    },
+    {
+      "path": "2023/02/06/fb-su-bien-doi-cua-san-van-dong-san-siro-7129366/index.html",
+      "references": 3
+    },
+    {
+      "path": "2023/02/10/fb-kien-truc-va-am-nhac-khong-gian-ben-trong-nhac-cu-0177667/index.html",
+      "references": 8
+    },
+    {
+      "path": "2023/02/17/fb-seminar-cua-cac-nghien-cuu-sinh-tai-bo-mon-9597202/index.html",
+      "references": 3
+    },
+    {
+      "path": "2023/03/07/fb-nha-tho-cologne-qua-cac-thoi-ky-4838418/index.html",
+      "references": 3
+    },
+    {
+      "path": "2023/03/08/fb-denise-scott-brown-va-robert-venturi-8104635/index.html",
+      "references": 1
+    },
+    {
+      "path": "2023/03/11/fb-bologna-thanh-pho-cua-cac-thap-thoi-trung-co-4547597/index.html",
+      "references": 3
+    },
+    {
+      "path": "2023/04/09/fb-giacomo-boni-kiem-tra-mai-vom-pantheon-nam-1925-5896924/index.html",
+      "references": 1
+    },
+    {
+      "path": "2023/04/10/fb-toa-nha-chang-o-bangkok-5846031/index.html",
+      "references": 1
+    },
+    {
+      "path": "2023/04/21/mot-so-cong-trinh-tieu-bieu-thiet-ke-theo-dang-kien-truc-dia-hinh-cua-kts-zaha-hadid/index.html",
+      "references": 10
+    },
+    {
+      "path": "2023/04/24/thong-bao-lich-hoc-cac-mon-ki-3-nam-hoc-2022-2023/index.html",
+      "references": 2
+    },
+    {
+      "path": "2023/04/29/fb-hoi-thao-bao-cao-de-cuong-ncs-doan-minh-thu-4508541/index.html",
+      "references": 3
+    },
+    {
+      "path": "2023/04/29/fb-hoi-thao-bao-cao-de-cuong-ncs-luong-thi-hien-7841803/index.html",
+      "references": 2
+    },
+    {
+      "path": "2023/06/05/thong-bao-cham-cuoi-ky-do-an-kien-truc-1-lop-67kdnc-do-an-kien-truc-lop-67kdcqc-67qhc-do-an-kien-truc-noi-that-1-lop-67kdntc2-67kdntc1/index.html",
+      "references": 2
+    },
+    {
+      "path": "2023/06/21/cong-trinh-tru-so-dai-truyen-hinh-trung-uong-trung-quoc-chien-thang-hay-that-bai/index.html",
+      "references": 46
+    },
+    {
+      "path": "2023/07/12/cau-chuyen-ve-toa-nha-xoay-vong-va-dich-chuyen-dau-the-ki-20/index.html",
+      "references": 2
+    },
+    {
+      "path": "2023/08/21/fb-quang-truong-mayor-madrid-tay-ban-nha-3171711/index.html",
+      "references": 1
+    },
+    {
+      "path": "2023/08/26/fb-ziggurat-ur-trong-qua-trinh-phuc-dung-nam-1925-9507312/index.html",
+      "references": 1
+    },
+    {
+      "path": "2023/08/30/fb-chuc-mung-tan-tien-si-hoang-duc-anh-vu-5929553/index.html",
+      "references": 6
+    },
+    {
+      "path": "2023/09/05/dac-diem-to-chuc-khong-gian-kien-truc-nha-o-truyen-thong-dan-toc-muong-vung-tay-bac/index.html",
+      "references": 18
+    },
+    {
+      "path": "2023/09/10/fb-trung-tam-thong-tin-du-lich-treehugger-modusarchitects-1891578/index.html",
+      "references": 3
+    },
+    {
+      "path": "2023/09/13/fb-khong-khi-xuong-do-an-1684381/index.html",
+      "references": 1
+    },
+    {
+      "path": "2023/09/23/fb-workshop-mo-hinh-tim-y-do-an-kien-truc-7640413/index.html",
+      "references": 4
+    },
+    {
+      "path": "2023/10/03/cham-cuoi-ky-do-an-kien-truc-dan-dung-1-67kd-va-67qh-nam-hoc-2023-2024/index.html",
+      "references": 2
+    },
+    {
+      "path": "2023/10/08/bao-ton-di-san-do-thi-o-ha-noi-va-loi-ich-cong-dong-qua-vai-du-an/index.html",
+      "references": 10
+    },
+    {
+      "path": "2023/10/18/nhiem-vu-thiet-ke-do-an-noi-that-1-cac-lop-68nt/index.html",
+      "references": 11
+    },
+    {
+      "path": "2023/10/20/fb-do-an-1-san-pham-hoc-tap-cua-sinh-vien-9110445/index.html",
+      "references": 7
+    },
+    {
+      "path": "2023/10/20/fb-hinh-anh-sinh-vien-k67-2440492/index.html",
+      "references": 1
+    },
+    {
+      "path": "2023/10/23/thong-bao-cham-tien-do-lan-2-do-an-tot-nghiep-dot-1-nam-hoc-2023-2024/index.html",
+      "references": 3
+    },
+    {
+      "path": "2023/10/29/fb-mo-hinh-dinh-chu-quyen-sinh-vien-67kdcqc-8499001/index.html",
+      "references": 1
+    },
+    {
+      "path": "2023/10/30/fb-moi-du-bai-trinh-bay-cua-gs-miki-desai-1788860/index.html",
+      "references": 1
+    },
+    {
+      "path": "2023/11/02/fb-giang-vien-tham-du-hoi-thao-cua-khoa-dao-tao-quoc-te-8264438/index.html",
+      "references": 4
+    },
+    {
+      "path": "2023/11/02/fb-tham-quan-thuc-te-phuc-vu-do-an-mon-hoc-1596799/index.html",
+      "references": 5
+    },
+    {
+      "path": "2023/11/07/thong-bao-ve-viec-dang-ky-ky-thuat-cua-datn-dot-1-nam-hoc-2023-2024/index.html",
+      "references": 2
+    },
+    {
+      "path": "2023/11/22/fb-do-an-1-cua-sinh-vien-k68-3640348/index.html",
+      "references": 1
+    },
+    {
+      "path": "2023/12/11/lich-hoc-ve-ghi-khoa-67/index.html",
+      "references": 2
+    },
+    {
+      "path": "2023/12/13/cham-cuoi-ky-do-an-dan-dung-2-va-do-an-kien-truc-1-nam-hoc-2023-2024/index.html",
+      "references": 2
+    },
+    {
+      "path": "2023/12/15/cham-cuoi-ky-do-an-dan-dung-1-68kd-68qh-do-an-kien-truc-1-lop-68kdcnc-do-an-kien-truc-68kdcqc-va-do-an-thiet-ke-noi-that-1-lop-68kdntc1-68kdntc2-nam-hoc-2023-2024/index.html",
+      "references": 2
+    },
+    {
+      "path": "2023/12/17/fb-tat-ca-bat-dau-tu-nhung-net-ve-trung-tam-thong-tin-sendai-8627517/index.html",
+      "references": 3
+    },
+    {
+      "path": "2023/12/20/fb-tat-ca-bat-dau-tu-nhung-net-ve-nha-trien-lam-menil-5077767/index.html",
+      "references": 3
+    },
+    {
+      "path": "2023/12/22/fb-tat-ca-bat-dau-tu-nhung-net-ve-san-van-dong-quoc-gia-bac-kinh-4938844/index.html",
+      "references": 3
+    },
+    {
+      "path": "2023/12/23/fb-hinh-anh-sinh-vien-k67-1509681/index.html",
+      "references": 2
+    },
+    {
+      "path": "2023/12/24/fb-cay-thong-noel-theo-co-so-kien-truc-1445877/index.html",
+      "references": 1
+    },
+    {
+      "path": "2023/12/25/fb-hinh-anh-sinh-vien-k67-8052268/index.html",
+      "references": 2
+    },
+    {
+      "path": "2023/12/30/fb-cham-do-an-cuoi-nam-2023-7708652/index.html",
+      "references": 10
+    },
+    {
+      "path": "2023/12/30/fb-hinh-anh-cham-do-an-cuoi-nam-1044661/index.html",
+      "references": 1
+    },
+    {
+      "path": "2023/12/31/fb-phia-sau-mot-nguoi-thay-4308106/index.html",
+      "references": 1
+    },
+    {
+      "path": "2024/01/02/fb-seminar-cua-ncs-doan-minh-thu-7526499/index.html",
+      "references": 2
+    },
+    {
+      "path": "2024/01/04/fb-so-khao-do-an-tot-nghiep-dot-1-nam-hoc-2023-2024-4074016/index.html",
+      "references": 2
+    },
+    {
+      "path": "2024/01/10/fb-do-an-2-hinh-anh-bai-tap-cua-sinh-vien-67kdqh-6990167/index.html",
+      "references": 3
+    },
+    {
+      "path": "2024/01/13/fb-hinh-anh-sinh-vien-k67-6765008/index.html",
+      "references": 1
+    },
+    {
+      "path": "2024/01/15/fb-do-an-2-sinh-vien-67kdqh-6598627/index.html",
+      "references": 1
+    },
+    {
+      "path": "2024/01/16/lich-kiem-tra-tien-do-cua-datn-dot-2-khoa-64-va-dot-1-khoa-65-dieu-chinh/index.html",
+      "references": 2
+    },
+    {
+      "path": "2024/01/18/fb-ncs-luong-thi-hien-bao-cao-tieu-luan-tong-quan-9748015/index.html",
+      "references": 3
+    },
+    {
+      "path": "2024/01/20/ve-dep-va-nhung-cuon-sach/index.html",
+      "references": 27
+    },
+    {
+      "path": "2024/01/21/fb-mat-bang-thu-vien-do-an-kien-truc-2848932/index.html",
+      "references": 8
+    },
+    {
+      "path": "2024/01/24/thong-bao-cham-tien-do-1-do-an-tot-nghiep-dot-2-khoa-64-nam-hoc-2023-2024/index.html",
+      "references": 3
+    },
+    {
+      "path": "2024/01/24/thu-vien-va-trung-tam-van-hoa-cong-dong-charles-negre-phap/index.html",
+      "references": 26
+    },
+    {
+      "path": "2024/01/27/fb-hinh-anh-sinh-vien-k68-5767822/index.html",
+      "references": 1
+    },
+    {
+      "path": "2024/01/29/fb-hinh-anh-sinh-vien-k67-8933316/index.html",
+      "references": 1
+    },
+    {
+      "path": "2024/01/30/fb-ve-ghi-khue-van-cac-sinh-vien-k67-8853565/index.html",
+      "references": 19
+    },
+    {
+      "path": "2024/02/08/fb-chuc-mung-nam-moi-giap-thin-2024-8233999/index.html",
+      "references": 1
+    },
+    {
+      "path": "2024/03/04/cham-cuoi-ky-do-an-dan-dung-2-cac-lop-68kd-68qh-nam-hoc-2023-2024/index.html",
+      "references": 2
+    },
+    {
+      "path": "2024/03/08/thong-bao-ve-viec-dang-ky-ky-thuat-cua-datn-dot-1-k65-nam-hoc-2023-2024/index.html",
+      "references": 2
+    },
+    {
+      "path": "2024/03/19/thong-bao-cham-tien-do-lan-2-do-an-tot-nghiep-dot-2-nam-hoc-2023-2024/index.html",
+      "references": 3
+    },
+    {
+      "path": "2024/03/21/ly-thuyet-giai-quyet-cac-van-de-sang-tao-triz-va-kien-truc/index.html",
+      "references": 14
+    },
+    {
+      "path": "2024/03/27/fb-hoi-thao-de-cuong-chi-tiet-cua-ncs-nguyen-phuong-anh-4958279/index.html",
+      "references": 3
+    },
+    {
+      "path": "2024/04/03/thong-bao-ve-viec-dang-ky-ky-thuat-cua-datn-dot-2-k64-nam-hoc-2023-2024/index.html",
+      "references": 2
+    },
+    {
+      "path": "2024/04/12/thong-bao-cham-tien-do-3-do-an-tot-nghiep-dot-2-k64-nam-hoc-2023-2024/index.html",
+      "references": 3
+    },
+    {
+      "path": "2024/04/12/thong-bao-lich-nghi-gio-to-hung-vuong/index.html",
+      "references": 2
+    },
+    {
+      "path": "2024/04/27/fb-chuc-mung-76-nam-thanh-lap-hoi-kien-truc-su-viet-nam-2721227/index.html",
+      "references": 8
+    },
+    {
+      "path": "2024/05/09/thong-bao-lich-hoc-cac-mon-do-an-hoc-ky-3-nam-hoc-2023-2024/index.html",
+      "references": 16
+    },
+    {
+      "path": "2024/05/15/fb-quy-dinh-ky-thi-ket-thuc-hoc-phan-hoc-ky-2-nam-hoc-2023-2024-4746799/index.html",
+      "references": 4
+    },
+    {
+      "path": "2024/05/15/thong-bao-mot-so-thong-tin-can-luu-y-danh-cho-nguoi-hoc-du-thi-ket-thuc-hoc-phan-hoc-ky-ii-nam-hoc-2023-2024/index.html",
+      "references": 3
+    },
+    {
+      "path": "2024/05/16/fb-hoi-thao-danh-gia-tieu-luan-tong-quan-cua-ncs-nguyen-ngoc-huong-9301532/index.html",
+      "references": 7
+    },
+    {
+      "path": "2024/05/17/fb-hoi-thao-so-khao-luan-van-cao-hoc-cua-hoc-vien-nguyen-tran-tra-my-1221134/index.html",
+      "references": 3
+    },
+    {
+      "path": "2024/05/22/fb-ncs-luong-thi-hien-bao-cao-chuyen-de-tien-si-so-1-7491977/index.html",
+      "references": 8
+    },
+    {
+      "path": "2024/05/28/lich-su-phat-trien-kien-truc-benh-vien-tai-viet-nam/index.html",
+      "references": 3
+    },
+    {
+      "path": "2024/06/11/thong-bao-cham-tien-do-lan-2-do-an-tot-nghiep-dot-3-nam-hoc-2023-2024/index.html",
+      "references": 3
+    },
+    {
+      "path": "2024/06/21/fb-lich-nop-do-an-hoc-lai-hoc-ky-3-nam-hoc-2023-2024-8773029/index.html",
+      "references": 1
+    },
+    {
+      "path": "2024/06/21/lich-nop-do-an-hoc-ki-3-nam-hoc-2023-2024/index.html",
+      "references": 2
+    },
+    {
+      "path": "2024/07/03/thong-bao-ve-viec-dang-ky-ky-thuat-cua-datn-dot-3-nam-hoc-2023-2024/index.html",
+      "references": 2
+    },
+    {
+      "path": "2024/07/24/thong-bao-cham-tien-do-3-do-an-tot-nghiep-dot-3-nam-hoc-2023-2024/index.html",
+      "references": 3
+    },
+    {
+      "path": "2024/07/27/fb-ket-qua-xet-tuyen-khoa-kien-truc-va-quy-hoach-2024-6154927/index.html",
+      "references": 1
+    },
+    {
+      "path": "2024/08/06/fb-chao-mung-nam-hoc-moi-5459616/index.html",
+      "references": 1
+    },
+    {
+      "path": "2024/08/08/fb-chuc-mung-sinh-nhat-truong-dai-hoc-xay-dung-ha-noi-8614080/index.html",
+      "references": 4
+    },
+    {
+      "path": "2024/08/13/giang-duong-dai-hoc-bach-khoa-mohammed-vi-marocco/index.html",
+      "references": 14
+    },
+    {
+      "path": "2024/08/22/fb-ncs-huyen-anh-trinh-bay-tieu-luan-tong-quan-0916609/index.html",
+      "references": 3
+    },
+    {
+      "path": "2024/08/23/thong-bao-nghi-dip-quoc-khanh-02-thang-9/index.html",
+      "references": 3
+    },
+    {
+      "path": "2024/08/26/fb-ncs-le-tien-thuan-trinh-bay-tieu-luan-tong-quan-0622542/index.html",
+      "references": 3
+    },
+    {
+      "path": "2024/08/29/fb-ncs-nguyen-thi-phuong-anh-trinh-bay-tieu-luan-tong-quan-7061102/index.html",
+      "references": 3
+    },
+    {
+      "path": "2024/09/17/thong-bao-lich-hoc-cac-mon-do-an-lopnv52-hoc-ky-1-nam-hoc-2024-2025/index.html",
+      "references": 11
+    },
+    {
+      "path": "2024/09/20/thong-bao-tuyen-sinh-dao-tao-trinh-do-thac-si-cho-thi-sinh-tot-nghiep-chuong-trinh-pfiev-dot-2-nam-2024/index.html",
+      "references": 3
+    },
+    {
+      "path": "2024/10/10/fb-ncs-luong-thi-hien-bao-cao-chuyen-de-tien-si-so-2-3638521/index.html",
+      "references": 2
+    },
+    {
+      "path": "2024/10/26/thu-moi-tham-du-workshop-gioi-thieu-chuong-trinh-va-chia-se-kinh-nghiem-du-hoc-thac-si-han-quoc-he-vua-hoc-vua-lam-theo-dien-e-visa/index.html",
+      "references": 2
+    },
+    {
+      "path": "2024/10/28/fb-chuc-mung-hoc-vien-le-trinh-hong-uc-bao-ve-de-an-tot-nghiep-thac-si-5451317/index.html",
+      "references": 3
+    },
+    {
+      "path": "2024/11/11/fb-cong-bo-chuong-trinh-thuc-tap-tham-quan-kien-truc-xuyen-viet-k67-0944109/index.html",
+      "references": 1
+    },
+    {
+      "path": "2024/11/15/thong-bao-ve-viec-dang-ky-ky-thuat-cua-datn-dot-1-nam-hoc-2024-2025/index.html",
+      "references": 2
+    },
+    {
+      "path": "2024/11/17/fb-chuc-mung-cac-thay-dat-danh-hieu-nha-giao-uu-tu-7151647/index.html",
+      "references": 4
+    },
+    {
+      "path": "2024/11/20/fb-chuc-mung-ngay-nha-giao-viet-nam-20-11-6949546/index.html",
+      "references": 1
+    },
+    {
+      "path": "2024/11/26/thong-bao-cham-tien-do-3-do-an-tot-nghiep-dot-1-nam-hoc-2024-2025/index.html",
+      "references": 3
+    },
+    {
+      "path": "2024/12/01/fb-biet-thu-tren-thac-cua-frank-lloyd-wright-2730195/index.html",
+      "references": 1
+    },
+    {
+      "path": "2024/12/27/do-an-lop-nguyen-vong-nv51-hoc-ky-2-nam-hoc-2024-2025/index.html",
+      "references": 12
+    },
+    {
+      "path": "2025/01/07/fb-chuc-mung-ncs-nguyen-ngoc-huong-bao-cao-chuyen-de-tien-si-so-2-6552013/index.html",
+      "references": 6
+    },
+    {
+      "path": "2025/01/07/fb-chuc-mung-nhom-nghien-cuu-pgs-ts-nguyen-dinh-thi-nghiem-thu-de-tai-cap-bo-xuat-sac-9843072/index.html",
+      "references": 4
+    },
+    {
+      "path": "2025/01/15/bao-cao-tham-quan-xuyen-viet-2025/index.html",
+      "references": 3
+    },
+    {
+      "path": "2025/01/16/fb-xuat-ban-sach-maseana-tran-trong-kien-truc-hien-dai-dong-nam-a-2515865/index.html",
+      "references": 2
+    },
+    {
+      "path": "2025/01/25/fb-chuc-mung-ncs-le-my-quoc-bao-cao-chuyen-de-tien-si-so-2-8448950/index.html",
+      "references": 5
+    },
+    {
+      "path": "2025/01/26/fb-chuc-mung-nam-moi-at-ty-5070321/index.html",
+      "references": 1
+    },
+    {
+      "path": "2025/02/10/fb-xuyen-viet-k67-tham-quan-nha-hat-song-huong-3803750/index.html",
+      "references": 10
+    },
+    {
+      "path": "2025/02/15/fb-hinh-anh-hoat-dong-xuyen-viet-2025-0078807/index.html",
+      "references": 1
+    },
+    {
+      "path": "2025/02/17/fb-xuyen-viet-2025-trung-tam-hoi-nghi-tinh-binh-dinh-9903716/index.html",
+      "references": 13
+    },
+    {
+      "path": "2025/02/21/fb-hoan-thanh-hanh-trinh-xuyen-viet-2025-6227828/index.html",
+      "references": 1
+    },
+    {
+      "path": "2025/02/22/fb-dem-gala-va-trao-giai-an-tuong-xuyen-viet-2025-tai-da-lat-6145437/index.html",
+      "references": 41
+    },
+    {
+      "path": "2025/03/11/fb-chuc-mung-ban-chu-nhiem-khoa-kien-truc-va-quy-hoach-nhiem-ky-moi-1355370/index.html",
+      "references": 3
+    },
+    {
+      "path": "2025/03/27/fb-hoat-dong-do-an-kien-truc-con-bao-so-1-3235236/index.html",
+      "references": 4
+    },
+    {
+      "path": "2025/04/03/fb-bo-anh-du-thi-an-tuong-xuyen-viet-2025-cua-ban-dao-quang-son-lop-67kd5-9251504/index.html",
+      "references": 4
+    },
+    {
+      "path": "2025/04/03/fb-bo-anh-du-thi-an-tuong-xuyen-viet-2025-cua-ban-le-minh-quan-2585682/index.html",
+      "references": 5
+    },
+    {
+      "path": "2025/04/03/fb-bo-anh-du-thi-an-tuong-xuyen-viet-2025-cua-ban-nguyen-ba-hoang-lop-67kd3-9251993/index.html",
+      "references": 5
+    },
+    {
+      "path": "2025/04/03/fb-bo-anh-du-thi-an-tuong-xuyen-viet-2025-cua-ban-nguyen-duy-anh-lop-67kd2-2585544/index.html",
+      "references": 5
+    },
+    {
+      "path": "2025/04/03/fb-bo-anh-du-thi-an-tuong-xuyen-viet-2025-cua-ban-nguyen-phuc-hai-lop-67kd1-5917875/index.html",
+      "references": 5
+    },
+    {
+      "path": "2025/04/03/fb-bo-anh-du-thi-an-tuong-xuyen-viet-2025-cua-ban-nguyen-tuan-long-lop-67kd2-2584354/index.html",
+      "references": 3
+    },
+    {
+      "path": "2025/04/03/fb-bo-anh-du-thi-an-tuong-xuyen-viet-2025-cua-ban-nguyen-van-loc-lop-67kd2-2583986/index.html",
+      "references": 4
+    },
+    {
+      "path": "2025/04/03/fb-bo-anh-du-thi-an-tuong-xuyen-viet-2025-cua-ban-pham-nguyen-tung-lop-67kd4-2585058/index.html",
+      "references": 5
+    },
+    {
+      "path": "2025/04/09/fb-bai-ky-hoa-du-thi-an-tuong-xuyen-viet-2025-cua-ban-kieu-duc-dai-lop-67kdntc2-1934973/index.html",
+      "references": 5
+    },
+    {
+      "path": "2025/04/09/fb-bo-ky-hoa-du-thi-an-tuong-xuyen-viet-2025-cua-ban-bui-van-quan-lop-67kdcqc-8608378/index.html",
+      "references": 5
+    },
+    {
+      "path": "2025/04/09/fb-bo-ky-hoa-du-thi-an-tuong-xuyen-viet-2025-cua-ban-le-thi-huyen-lop-67kdec1-5275430/index.html",
+      "references": 5
+    },
+    {
+      "path": "2025/04/09/fb-bo-ky-hoa-du-thi-an-tuong-xuyen-viet-2025-cua-ban-nguyen-trung-duc-lop-67kd3-1942631/index.html",
+      "references": 5
+    },
+    {
+      "path": "2025/04/09/fb-bo-ky-hoa-du-thi-an-tuong-xuyen-viet-2025-cua-ban-nguyen-truong-lam-lop-67kd1-8608243/index.html",
+      "references": 4
+    },
+    {
+      "path": "2025/04/09/fb-bo-ky-hoa-du-thi-an-tuong-xuyen-viet-2025-cua-ban-pham-duc-anh-lop-67kdcqc-8608906/index.html",
+      "references": 5
+    },
+    {
+      "path": "2025/04/09/fb-bo-ky-hoa-du-thi-an-tuong-xuyen-viet-2025-cua-ban-pham-thi-mai-lop-67kdntc1-5275302/index.html",
+      "references": 5
+    },
+    {
+      "path": "2025/04/09/fb-poster-do-hoa-du-thi-an-tuong-xuyen-viet-2025-cua-ban-nguyen-van-loc-lop-67kd2-8608111/index.html",
+      "references": 1
+    },
+    {
+      "path": "2025/04/09/fb-thiet-ke-do-hoa-du-thi-an-tuong-xuyen-viet-2025-cua-ban-nguyen-tien-hoang-lop-67kdntc2-1941197/index.html",
+      "references": 1
+    },
+    {
+      "path": "2025/04/09/thong-bao-lich-hoc-cac-mon-do-an-va-cac-lop-nguyen-vong-hoc-ky-3-nam-hoc-2024-2025/index.html",
+      "references": 12
+    },
+    {
+      "path": "2025/04/17/thong-bao-cham-tien-do-3-do-an-tot-nghiep-dot-2-k65-nam-hoc-2024-2025/index.html",
+      "references": 3
+    },
+    {
+      "path": "2025/04/21/thong-bao-do-an-kien-truc-dan-dung-2-69kdqh-hoc-ky-2-nam-hoc-2024-2025/index.html",
+      "references": 6
+    },
+    {
+      "path": "2025/04/23/fb-ncs-bui-thi-thuy-dung-bao-cao-tieu-luan-tong-quan-chuyen-de-tien-si-3935094/index.html",
+      "references": 5
+    },
+    {
+      "path": "2025/04/23/fb-ncs-nguyen-thi-phuong-anh-danh-gia-chuyen-de-tien-si-so-1-0600611/index.html",
+      "references": 2
+    },
+    {
+      "path": "2025/04/25/fb-chuc-mung-cac-hoc-vien-bao-ve-thanh-cong-de-an-tot-nghiep-thac-si-0369097/index.html",
+      "references": 7
+    },
+    {
+      "path": "2025/05/05/thong-bao-cham-tien-do-3-do-an-tot-nghiep-dot-2-k64-nam-hoc-2024-2025/index.html",
+      "references": 3
+    },
+    {
+      "path": "2025/05/24/bo-mon-ly-thuyet-va-lich-su-kien-truc-20-nam-mot-chang-duong/index.html",
+      "references": 2
+    },
+    {
+      "path": "2025/05/25/fb-ky-niem-20-nam-thanh-lap-bo-mon-hinh-anh-su-kien-0951800/index.html",
+      "references": 42
+    },
+    {
+      "path": "2025/05/30/ke-hoach-va-danh-sach-sinh-vien-thuc-hien-chuyen-de-tong-hop-k66-hoc-ky-2-nam-hoc-2024-2025/index.html",
+      "references": 7
+    },
+    {
+      "path": "2025/06/06/thong-bao-cham-cuoi-ky-do-an-kien-truc-1-69kd-69kdcnc-69kdcqc-69kdec1-69kdec2-do-an-thiet-ke-noi-that-1-69kdntc12-va-do-an-kien-truc-dan-dung-2-69kdqh/index.html",
+      "references": 2
+    },
+    {
+      "path": "2025/06/29/fb-nhung-do-an-kien-truc-dau-tien-cua-sinh-vien-k69-1191515/index.html",
+      "references": 35
+    },
+    {
+      "path": "2025/07/16/fb-chuc-mung-ncs-luong-thi-hien-bao-cao-tai-hoi-thao-bo-mon-6330616/index.html",
+      "references": 7
+    },
+    {
+      "path": "2025/07/28/thong-bao-lich-hoc-cac-mon-do-an-va-cac-lop-nguyen-vong-hoc-ky-1-nam-hoc-2025-2026/index.html",
+      "references": 19
+    },
+    {
+      "path": "2025/07/29/san-sang-cho-tuong-lai-thap-velasca-cua-milan-duoc-trung-tu-ket-noi-lai-voi-thanh-pho/index.html",
+      "references": 14
+    },
+    {
+      "path": "2025/07/31/thong-bao-ke-hoach-danh-sach-sinh-vien-ttcbkt-va-lam-do-an-tot-nghiep-dot-1-nam-hoc-2025-2026/index.html",
+      "references": 3
+    },
+    {
+      "path": "2025/08/13/do-an-tong-hop-lop-nv55-hoc-ky-1-nam-hoc-2025-2026/index.html",
+      "references": 3
+    },
+    {
+      "path": "2025/08/13/thong-bao-cham-tien-do-3-do-an-tot-nghiep-dot-3-k64-nam-hoc-2024-2025/index.html",
+      "references": 3
+    },
+    {
+      "path": "2025/08/18/thong-bao-ke-hoach-va-danh-sach-sinh-vien-thuc-hien-chuyen-de-tong-hop-hoc-ky-1-nam-hoc-2025-2026/index.html",
+      "references": 3
+    },
+    {
+      "path": "2025/09/08/lich-hoc-ve-ghi-khoa-68/index.html",
+      "references": 4
+    },
+    {
+      "path": "2025/09/09/fb-ra-mat-nhom-chuyen-mon-ly-thuyet-va-lich-su-kien-truc-nhiem-ky-2025-2030-7924476/index.html",
+      "references": 2
+    },
+    {
+      "path": "2025/09/15/fb-thong-bao-tim-chu-nhan-ba-lo-de-quen-7412005/index.html",
+      "references": 1
+    },
+    {
+      "path": "2025/09/23/fb-ve-di-san-kien-truc-ghi-lai-qua-khu-nuoi-duong-tuong-lai-9922553/index.html",
+      "references": 4
+    },
+    {
+      "path": "2025/09/26/fb-ve-ghi-kien-truc-qua-trinh-doc-va-hieu-kien-truc-6337009/index.html",
+      "references": 2
+    },
+    {
+      "path": "2025/10/25/fb-paulo-mendes-da-rocha-kien-truc-vi-cong-dong-3382623/index.html",
+      "references": 4
+    },
+    {
+      "path": "2025/10/31/fb-zaha-hadid-dong-chay-khong-gian-kien-truc-9498899/index.html",
+      "references": 5
+    },
+    {
+      "path": "2025/11/26/thong-bao-lich-hoc-lop-nguyen-vong-do-an-dan-dung-1-2-va-do-an-kien-truc-dot-2-nam-hoc-2025-2026/index.html",
+      "references": 17
+    },
+    {
+      "path": "2025/12/06/fb-frank-owen-gehry-di-san-kien-truc-giai-cau-truc-9620674/index.html",
+      "references": 1
+    },
+    {
+      "path": "2025/12/30/thong-bao-do-an-kien-truc-dan-dung-1-70kdqh-hoc-ky-2-nam-hoc-2025-2026/index.html",
+      "references": 3
+    },
+    {
+      "path": "2026/01/20/thong-bao-ke-hoach-danh-sach-sinh-vien-ttcbkt-va-lam-do-an-tot-nghiep-dot-2-nam-hoc-2025-2026/index.html",
+      "references": 12
+    },
+    {
+      "path": "2026/01/26/thong-bao-design-studio-1-hoc-ky-2-nam-hoc-2025-2026/index.html",
+      "references": 3
+    },
+    {
+      "path": "2026/02/05/fb-ncs-luong-thi-hien-bao-cao-tai-hoi-thao-mo-rong-luan-an-tien-si-1007037/index.html",
+      "references": 11
+    },
+    {
+      "path": "2026/02/06/fb-cong-bo-ket-qua-cuoc-thi-an-tuong-xuyen-viet-2025-0884453/index.html",
+      "references": 14
+    },
+    {
+      "path": "2026/02/09/fb-xuong-thiet-ke-design-studio-hoat-dong-hoc-tap-cua-sinh-vien-7242032/index.html",
+      "references": 32
+    },
+    {
+      "path": "2026/02/11/thong-bao-do-an-kien-truc-noi-that-1-lop-70kdnt1-va-lop-70kdnt2-hoc-ky-2-nam-hoc-2025-2026/index.html",
+      "references": 3
+    },
+    {
+      "path": "2026/03/10/fb-hanh-trinh-tham-quan-thuc-te-kien-truc-va-di-san-2026-4574257/index.html",
+      "references": 26
+    },
+    {
+      "path": "2026/03/13/fb-trao-doi-hoc-thuat-voi-giao-su-mark-wasiuta-va-sinh-vien-dai-hoc-columbia-7699174/index.html",
+      "references": 4
+    },
+    {
+      "path": "2026/03/28/fb-trao-doi-chuyen-mon-voi-kts-nguyen-hong-quang-toob-studio-2908785/index.html",
+      "references": 5
+    },
+    {
+      "path": "2026/04/01/thong-bao-lich-hoc-cac-mon-do-an-va-cac-lop-nguyen-vong-hoc-ky-3-nam-hoc-2025-2026/index.html",
+      "references": 9
+    },
+    {
+      "path": "2026/04/13/thong-bao-ke-hoach-danh-sach-sinh-vien-ttcbkt-va-lam-do-an-tot-nghiep-dot-3-nam-hoc-2025-2026/index.html",
+      "references": 6
+    },
+    {
+      "path": "2026/04/15/do-an-tong-hop-lop-nv55-hoc-ky-3-nam-hoc-2025-2026/index.html",
+      "references": 3
+    },
+    {
+      "path": "2026/04/17/thong-bao-do-an-kien-truc-lop-70kdcq-hoc-ky-2-nam-hoc-2025-2026/index.html",
+      "references": 3
+    },
+    {
+      "path": "2026/04/24/fb-chuc-mung-ncs-doan-minh-thu-danh-gia-luan-an-tien-si-tai-don-vi-chuyen-mon-0453053/index.html",
+      "references": 4
+    },
+    {
+      "path": "2026/05/06/thong-bao-ke-hoach-va-giang-vien-day-phu-dao-cac-lop-bao-luu-dqt-hoc-ky-3-nam-hoc-2025-2026/index.html",
+      "references": 2
+    },
+    {
+      "path": "2026/05/20/fb-chuc-mung-ncs-truong-thi-huyen-anh-danh-gia-luan-an-tien-si-cap-truong-1323664/index.html",
+      "references": 2
+    },
+    {
+      "path": "2026/05/27/fb-chuc-mung-ncs-le-tien-thuan-danh-gia-luan-an-tien-si-tai-don-vi-chuyen-mon-3997126/index.html",
+      "references": 4
+    },
+    {
+      "path": "2026/05/27/thong-bao-ke-hoach-va-danh-sach-sinh-vien-thuc-hien-chuyen-de-tong-hop-k67-hoc-ky-2-nam-hoc-2025-2026/index.html",
+      "references": 8
+    },
+    {
+      "path": "2026/06/04/fb-chuc-mung-ncs-luong-thi-hien-danh-gia-luan-an-tien-si-tai-don-vi-chuyen-mon-3184857/index.html",
+      "references": 5
+    },
+    {
+      "path": "2026/06/10/thong-bao-lich-cham-cuoi-ky-design-studio-1-70kd-70kde12-do-an-kien-truc-1-70kdcn-do-an-thiet-ke-noi-that-1-70kdntc12-do-an-kien-truc-70kdcq-va-do-an-kien-truc-dan-du/index.html",
+      "references": 3
+    },
+    {
+      "path": "2026/06/11/thong-bao-cham-tien-do-lan-2-do-an-tot-nghiep-dot-3-he-cu-nhan-nam-hoc-2025-2026/index.html",
+      "references": 3
+    },
+    {
+      "path": "2026/07/02/thong-bao-cham-tien-do-3-do-an-tot-nghiep-dot-3-he-cu-nhan-nam-hoc-2025-2026/index.html",
+      "references": 3
+    },
+    {
+      "path": "2026/07/08/fb-nhung-do-an-kien-truc-dau-tien-cua-sinh-vien-nam-thu-nhat-3205486/index.html",
+      "references": 55
+    },
+    {
+      "path": "2026/07/31/thong-bao-ke-hoach-danh-sach-sinh-vien-ttcbkt-va-lam-do-an-tot-nghiep-dot-1-nam-hoc-2026-2027/index.html",
+      "references": 6
+    },
+    {
+      "path": "2026/08/04/thong-bao-lich-hoc-cac-mon-do-an-va-cac-lop-nguyen-vong-hoc-ky-1-nam-hoc-2026-2027/index.html",
+      "references": 14
+    },
+    {
+      "path": "2026/08/13/fb-chuc-mung-ncs-le-my-quoc-danh-gia-luan-an-tien-si-cap-truong-3192128/index.html",
+      "references": 6
+    },
+    {
+      "path": "2026/08/28/fb-chuc-mung-ncs-bui-thi-thuy-dung-danh-gia-luan-an-tien-si-tai-don-vi-chuyen-mon-1591936/index.html",
+      "references": 5
+    },
+    {
+      "path": "2026/09/01/fb-hoa-cu-dien-hoa-kien-truc-huong-dan-sinh-vien-k71-7837084/index.html",
+      "references": 10
+    },
+    {
+      "path": "2026/09/25/lich-hoc-ve-ghi-khoa-69/index.html",
+      "references": 4
+    },
+    {
+      "path": "2026/10/23/fb-chuc-mung-ncs-le-tien-thuan-danh-gia-luan-an-tien-si-cap-truong-9090499/index.html",
+      "references": 3
+    },
+    {
+      "path": "2026/11/12/fb-chuc-mung-ncs-doan-minh-thu-danh-gia-luan-an-tien-si-cap-truong-3323626/index.html",
+      "references": 6
+    },
+    {
+      "path": "2026/11/26/thong-bao-lich-hoc-cac-mon-do-an-lop-nguyen-vong-lopnv54-hoc-ky-2-nam-hoc-2026-2027/index.html",
+      "references": 10
+    },
+    {
+      "path": "2026/12/04/thong-bao-ke-hoach-va-danh-sach-sinh-vien-thuc-hien-chuyen-de-tong-hop-hoc-ky-2-nam-hoc-2026-2027/index.html",
+      "references": 7
+    },
+    {
+      "path": "2026/12/29/thong-bao-ke-hoach-danh-sach-sinh-vien-ttcbkt-va-lam-do-an-tot-nghiep-dot-2-nam-hoc-2026-2027/index.html",
+      "references": 6
+    },
+    {
+      "path": "2026/12/31/chuc-mung-nam-moi-2027/index.html",
+      "references": 2
+    },
+    {
+      "path": "2026/12/31/fb-niem-vui-ngay-cuoi-nam-truong-dai-hoc-xay-dung-ha-noi-duoc-phong-tang-danh-hieu-anh-hung-lao-dong-3061397/index.html",
+      "references": 1
+    },
+    {
+      "path": "assets/taxonomy.js",
+      "references": 52
+    },
+    {
+      "path": "data/courses.json",
+      "references": 10
+    },
+    {
+      "path": "data/faculty.json",
+      "references": 14
+    },
+    {
+      "path": "data/section-content.json",
+      "references": 38
+    },
+    {
+      "path": "doi-ngu/index.html",
+      "references": 18
+    },
+    {
+      "path": "giao-trinh/index.html",
+      "references": 24
+    },
+    {
+      "path": "gioithieu/index.html",
+      "references": 9
+    }
+  ]
+}

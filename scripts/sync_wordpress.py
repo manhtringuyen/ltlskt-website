@@ -250,7 +250,7 @@ def sync(root, wp, now, fetch=download):
     if len(by_id)!=sum(isinstance(p.get("wpId"),int) for p in posts):raise ValueError("Duplicate WordPress ID")
     staged={};counts={"new":0,"updated":0,"locked":0,"missing":0,"errors":0,"remaining":0}; warnings=[]
     max_new=int(settings.get("batchSize",25)); byte_budget=100*1024*1024; used=0
-    repo_size=sum(p.stat().st_size for p in (root/"assets").rglob("*") if p.is_file())
+    # Storage limits are checked per destination by storage_router before publishing.
     public={w["id"]:w for w in wp if w.get("status")=="publish" and not w.get("content",{}).get("protected")}
     known_paths={p["path"]:p["path"] for p in posts}; reserved=set(known_paths)
     trash_path=root/"data/trash.json"
@@ -292,7 +292,6 @@ def sync(root, wp, now, fetch=download):
             page=render_article(template,updated,body)
             files[path]=page
             size=sum(len(v) for k,v in files.items() if k.startswith("assets/") and k not in staged)
-            if repo_size+used+size>800*1024*1024:raise ValueError("Repository media storage safety limit (800 MB); review before continuing")
             if used+size>byte_budget and used:continue
             used+=size
             staged.update(files)
@@ -327,6 +326,8 @@ def main():
     wp=read_json(args.fixture) if args.fixture else load_public(settings["cutoff"])
     staged,report=sync(root,wp,dt.datetime.now(TZ))
     if not args.dry_run:
+        from storage_router import route
+        staged=route(staged,root)
         for path,data in staged.items():
             out=root/path;out.parent.mkdir(parents=True,exist_ok=True);out.write_bytes(data)
     print("Files prepared:",len(staged))

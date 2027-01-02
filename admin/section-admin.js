@@ -9,7 +9,7 @@ window.initSectionManager=({cms,getHead,allowed,setBusy,site,canSave,onSaved,onC
  const tell=(s,error=false)=>{status.textContent=s;status.className='status'+(error?' error':'')};
  const report=()=>{changed=true;tell('Có thay đổi chưa công bố.');preview.hidden=true;ed.hidden=false;$('section-preview-button').textContent='Xem trước'};
  const publicBase=()=>new URL(record?.publicPath||'',site);
- function safeURL(s,tag){try{const u=new URL(s,publicBase());if(u.username||u.password)return null;if(tag==='a'&&['http:','https:','mailto:'].includes(u.protocol))return u.href;if(u.protocol==='https:'&&(tag!=='iframe'||u.href.startsWith(new URL('assets/uploads/',site).href)&&u.pathname.endsWith('.pdf')))return u.href}catch{}return null}
+ function safeURL(s,tag){try{const u=new URL(s,publicBase());if(u.username||u.password)return null;if(tag==='a'&&['http:','https:','mailto:'].includes(u.protocol))return u.href;if(u.protocol==='https:'&&(tag!=='iframe'||u.origin===site.origin&&/\/(?:ltlskt-website|ltlskt-documents)\/assets\/uploads\/[A-Za-z0-9._-]+\.pdf$/i.test(u.pathname)))return u.href}catch{}return null}
  function sanitize(raw){
    const doc=new DOMParser().parseFromString('<body>'+raw+'</body>','text/html'),out=document.createElement('div');
    function copy(n,d){
