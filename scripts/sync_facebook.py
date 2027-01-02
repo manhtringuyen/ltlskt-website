@@ -7,12 +7,12 @@ import requests
 from lxml import html,etree
 from sync_wordpress import TZ,slug,blobsha,render_article,render_lists,sorted_posts
 from storage_router import route
-PAGE='100063565779904'
+PAGE='302994306471348'
 VERSION='v27.0'
 CONFIG='data/fb-sync-config.json'
 STATE='data/fb-sync-state.json'
 FIELDS='id,message,created_time,permalink_url,from{id},is_published,is_hidden,privacy,attachments{media_type,type,url,target{id,url},media,subattachments{media_type,type,url,target{id,url},media}}'
-WP=re.compile(r'(?<![a-z0-9.-])(?:[a-z0-9-]+\.)*(?:ltlskt-dhxd\.com|ltlskt\.wordpress\.com|ltlskt\.files\.wordpress\.com)(?![a-z0-9.-])',re.I)
+WP=re.compile(r'(?<![a-z0-9.-])(?:[a-z0-9-]+\.)*(?:ltlskt-dhxd\.com|ltlskt\.wordpress\.com|ltlskt\.files\.wordpress\.com|manhtringuyen\.github\.io)(?![a-z0-9.-])',re.I)
 SHORT=re.compile(r'(?<![a-z0-9.-])(?:bit\.ly|tinyurl\.com|t\.co|fb\.me|ow\.ly|shorturl\.at)(?![a-z0-9.-])',re.I)
 PAGEPOST=re.compile(r'^'+PAGE+r'_[0-9]+$')
 MAX_IMG=10*1024*1024

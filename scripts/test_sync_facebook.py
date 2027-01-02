@@ -7,7 +7,7 @@ def p(**kwargs):
     return {'id':PAGE+'_12345','message':'Bài công khai gốc','created_time':'2027-01-02T01:00:00+00:00','permalink_url':'https://www.facebook.com/'+PAGE+'/posts/12345','from':{'id':PAGE},'is_published':True,'is_hidden':False,'privacy':{'value':'EVERYONE'},**kwargs}
 class FacebookTests(unittest.TestCase):
     def test_wordpress_exclusion(self):
-        for val in ['https://ltlskt-dhxd.com/bai','WWW.LTLSKT.WORDPRESS.COM/a','https://l.facebook.com/l.php?u=https%3A%2F%2Fltlskt-dhxd.com%2Fabc','https://i0.wp.com/ltlskt.files.wordpress.com/a']:
+        for val in ['https://ltlskt-dhxd.com/bai','WWW.LTLSKT.WORDPRESS.COM/a','https://l.facebook.com/l.php?u=https%3A%2F%2Fltlskt-dhxd.com%2Fabc','https://i0.wp.com/ltlskt.files.wordpress.com/a','https://manhtringuyen.github.io/ltlskt-website/2027/01/02/bai-moi/']:
             self.assertTrue(wordpress_link(val));self.assertEqual(classify(p(message=val)),'wordpress')
         self.assertEqual(classify(p(attachments={'data':[{'type':'link','target':{'url':'https://ltlskt.wordpress.com/abc'}}]})),'wordpress')
         self.assertEqual(classify(p(message='https://example.org')),'eligible')

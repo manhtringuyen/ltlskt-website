@@ -29,3 +29,10 @@ test('table and album formatting survives trusted renderer, without arbitrary cl
  assert.ok(!result.includes('malicious'));assert.ok(!result.includes(' bad'));
  assert.throws(()=>renderBody([node('div',{class:'cms-album'},[node('a',{href:'javascript:alert(1)'},['bad'])])],path),{status:400});
 });
+test('Facebook publication only queues explicit new native articles',async()=>{
+  const f=fixture(),r=await f.call('publish',{post:{title:'Bài Facebook',date:'2027-01-02',category:'Thông báo',facebookPublish:true},nodes:['Nội dung'],attachments:[]});
+  assert.equal(r.post.facebookPublishRequested,true);
+  assert.equal(r.post.source,'github');
+  const s=await f.call('publish',{path:r.post.path,post:{...r.post,title:'Sửa bài',facebookPublish:false},nodes:['Sửa'],attachments:[]});
+  assert.equal(s.post.facebookPublishRequested,true);
+});
