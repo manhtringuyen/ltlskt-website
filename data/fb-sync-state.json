@@ -1,5 +1,5 @@
 {
-  "status": "connected",
+  "status": "connection-error",
   "posts": {},
   "lastResult": {
     "at": "2027-01-02T15:06:59+07:00",
@@ -11,5 +11,6 @@
     "errors": 0,
     "remaining": 0
   },
-  "lastSuccess": "2027-01-02T15:06:59+07:00"
+  "lastSuccess": "2027-01-02T15:06:59+07:00",
+  "diagnostic": "read-page: identity HTTP 401 / code 190 / subcode 463"
 }
