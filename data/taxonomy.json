@@ -156,17 +156,25 @@
           "Tất cả",
           "Hội thảo",
           "Tọa đàm"
-        ]
+        ],
+        {
+          "hidden": false
+        }
       ],
       [
         "sinh-vien",
-        "Nghiên cứu khoa học sinh viên",
+        "Nghiên cứu sinh viên",
         "Hoạt động và kết quả nghiên cứu của sinh viên.",
         [
           "Tất cả",
-          "Đề tài sinh viên",
+          "Các đề tài khoa học",
           "Kết quả và giải thưởng"
-        ]
+        ],
+        {
+          "originalLabels": {
+            "1": "Đề tài sinh viên"
+          }
+        }
       ],
       [
         "du-lieu",
@@ -177,6 +185,28 @@
           "Tư liệu",
           "Bản đồ và GIS"
         ]
+      ],
+      [
+        "huong-theo-chu-de",
+        "Theo chủ đề",
+        "",
+        [
+          "Tất cả"
+        ],
+        {
+          "parent": "huong-nghien-cuu"
+        }
+      ],
+      [
+        "huong-theo-giang-vien",
+        "Theo giảng viên",
+        "",
+        [
+          "Tất cả"
+        ],
+        {
+          "parent": "huong-nghien-cuu"
+        }
       ]
     ]
   },
