@@ -56,7 +56,6 @@ html,body,body *{font-family:Tahoma,Verdana,Arial,sans-serif!important}.hero h1{
  .portal .topic-menu a{flex:0 0 auto;border-left:0;border-bottom:2px solid transparent;padding:9px 12px;white-space:nowrap}
  .portal .topic-menu a[aria-current=page]{border-bottom-color:var(--tone);border-left:0}
  .portal .section-shell .works-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
- .portal .section-shell .post{grid-template-columns:minmax(0,1fr);gap:4px}
 }
 
 /* Editorial layout: content on the left, contextual topics on the right. */
@@ -293,3 +292,14 @@ body:has(>footer)>footer{margin-top:auto}
 .footer .wrap>nav{flex:0 1 auto}
 .footer p{overflow-wrap:anywhere}
 @media(max-width:620px){.footer{padding:24px 0}.footer .wrap{gap:18px}.footer .wrap>div{flex-basis:100%}.footer .wrap>nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));flex:1 1 100%;gap:5px 18px}.footer nav a{font-size:13px;overflow-wrap:anywhere}}
+
+/* Mobile article rows: explicit grid tracks prevent the metadata column from
+   collapsing into an implicit track on narrow section pages. */
+@media(max-width:760px){
+ .portal .post:has(>.post-meta){grid-template-columns:80px minmax(0,1fr);grid-template-areas:"meta main" "meta types";gap:6px 12px;min-width:0}
+ .portal .post>.post-meta{grid-area:meta;min-width:0}
+ .portal .post>.post-main{grid-area:main;min-width:0;overflow-wrap:anywhere}
+ .portal .post>.post-type{grid-area:types;min-width:0;align-self:start}
+ .portal .post>.post-meta time{white-space:nowrap;line-height:1.4}
+ .portal .post>.post-meta .article-thumbnail{width:76px;height:62px;max-width:100%;flex:none}
+}
