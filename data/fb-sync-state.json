@@ -1,6 +1,15 @@
 {
-  "status": "connection-error",
+  "status": "connected",
   "posts": {},
-  "lastResult": null,
-  "diagnostic": "invalid-token-format"
+  "lastResult": {
+    "at": "2027-01-02T15:06:59+07:00",
+    "new": 0,
+    "wordpress": 0,
+    "shared": 0,
+    "not-public": 0,
+    "duplicate": 0,
+    "errors": 0,
+    "remaining": 0
+  },
+  "lastSuccess": "2027-01-02T15:06:59+07:00"
 }
