@@ -12,23 +12,41 @@ const group=p=>{const t=norm(p.title),c=norm(p.category);
  if(c!=='thong bao'||/sinh vien|hoc ky|hoc phan|lop nguy[eê]n vong|lopnv|thuc tap|do an|bao luu|tham quan|diem block|diem hoc|luan van|thac si|thi ket thuc/.test(t))return 'training';
  return 'general';
 };
-const canonical=r=>{if(r?.section==='research'&&r.topic==='huong-nghien-cuu')return {...r,subtopic:0};if(r?.section!=='training')return r;const n=Number(r.subtopic??0),map={'sinh-vien':[0,1,2,3,7],'hoat-dong':[0,4,5,6]};return map[r.topic]?{...r,topic:'thong-tin-hoc-tap',subtopic:map[r.topic][n]??0}:r};
+const training=()=>groups.find(g=>g.key==='training');
+/* Mục đã xóa giữ nguyên mã/chỉ số và chuyển tiếp tới nơi nhận; xem assets/structure-model.js. */
+const follow=r=>{for(let n=0;r&&n<50;n++){const m=groups.find(g=>g.key===r.section)?.items.find(x=>x[0]===r.topic)?.[4],to=m?.deleted||m?.deletedTabs?.[r.subtopic??0];if(!to)break;r={...r,...to}}return r};
+const canonical=r=>follow(legacyRoute(r));
+const moved=r=>{const from=legacyRoute(r),to=follow(from);return to===from?null:resolve(to)};
+const legacyRoute=r=>{if(r?.section==='research'&&r.topic==='huong-nghien-cuu')return {...r,subtopic:0};if(r?.section!=='training')return r;const n=Number(r.subtopic??0),map={'sinh-vien':[0,1,2,3,7],'hoat-dong':[0,4,5,6]};return map[r.topic]?{...r,topic:'thong-tin-hoc-tap',subtopic:map[r.topic][n]??0}:r};
 const sub=(p,g)=>{const t=norm(p.title),c=norm(p.category);const explicit=canonical(p);if(groups.find(x=>x.key===g)?.items.some(i=>i[0]===explicit.topic))return explicit.topic;if(g==='architecture')return works.get(p.path)?.kind||'other';if(g==='general'){if(c==='hop tac va doi ngoai')return 'hop-tac';if(c==='hoat dong')return 'hoat-dong';if(/hop tac|doi ngoai|du hoc|doi tac/.test(t))return 'hop-tac';if(/ky niem|ky niem|hoi nghi|chuc mung|hoat dong|le ky niem|mot chang duong/.test(t)&&!/nam moi/.test(t))return 'hoat-dong';return 'hoat-dong'}if(g==='training'){if(c==='bai tap va do an')return 'bai-tap';if(c==='tai lieu giang day')return 'tai-lieu';if(c==='hoat dong hoc tap')return 'thong-tin-hoc-tap';if(/tham quan|bao cao xuyen viet|khao sat|workshop/.test(t)||c==='ve ghi')return 'thong-tin-hoc-tap';if(/giao trinh|bai giang|tai lieu tham khao|hoa cu/.test(t))return 'tai-lieu';if(/bai tap|san pham|trien lam/.test(t)&&!/thong bao|lich|ke hoach/.test(t))return 'bai-tap';return 'thong-tin-hoc-tap'}if(/sinh vien|nckh sv/.test(t))return 'sinh-vien';if(/co so du lieu|atlas|ban do gis/.test(t))return 'du-lieu';if(/huong nghien cuu/.test(t))return 'huong-nghien-cuu';if(/hoi thao|toa dam/.test(t))return 'hoi-thao';if(/de tai|du an nghien cuu/.test(t))return 'de-tai';return 'cong-bo'};
 
 function tabMatch(p,g,i,t){if(t===0)return true;if(g.key==='training'&&i[0]==='thong-tin-hoc-tap'&&t===7)return ![1,2,3,4,5,6].some(n=>tabMatch(p,g,i,n));const s=norm([p.title,p.summary,p.category].join(' ')), label=norm(i[4]?.originalLabels?.[t]||i[3][t]); if(g.key==='architecture'&&t<=2)return t===2?/tong hop|tuyen tap|[0-9]+ cong trinh|[0-9]+ mau/.test(s):!/tong hop|tuyen tap|[0-9]+ cong trinh|[0-9]+ mau/.test(s);
 const patterns={'sinh hoat chuyen mon':'hop|sinh hoat|chuyen mon','su kien va ky niem':'ky niem|chuc mung|le |su kien','thong tin khac':'thong bao|nam moi|ke hoach','trong nuoc':'viet nam|ha noi|trong nuoc','quoc te':'quoc te|nuoc ngoai|anh|phap|nga|duc|nhat ban|hoa ky','bai giang':'bai giang','tai lieu tham khao':'tai lieu|hoa cu|tham khao','bai tap':'bai tap','do an':'do an','do an tot nghiep':'tot nghiep','tham quan va khao sat':'tham quan|khao sat|xuyen viet|ve ghi','workshop':'workshop','thuc hanh':'thuc hanh|ve ghi','lich hoc va thi':'lich hoc|lich thi|thi ket thuc','lich cham':'lich cham','thuc tap va tot nghiep':'thuc tap|ttcbkt|tot nghiep|datn|tttn','ly thuyet kien truc':'ly thuyet|ly luan','lich su va di san':'lich su|di san','dang thuc hien':'dang thuc hien|khoi dong','da hoan thanh':'hoan thanh|nghiem thu','bai bao':'bai bao|tap chi|cong bo','sach va an pham':'sach|an pham','luan an':'luan an|lats|ncs','hoi thao':'hoi thao','toa dam':'toa dam','de tai sinh vien':'de tai','ket qua va giai thuong':'ket qua|giai thuong','tu lieu':'tu lieu','ban do va gis':'ban do|gis|atlas'};return patterns[label]?new RegExp(patterns[label]).test(s):s.includes(label)}
 
-function locate(p){p=canonical(p);const g=groups.find(x=>x.key===group(p))||groups[1],i=g.items.find(x=>x[0]===sub(p,g.key))||g.items[0];let t=Number.isInteger(p.subtopic)&&p.subtopic>=0&&p.subtopic<i[3].length?p.subtopic:0;if(!p.section&&i[3].length>1){const order=g.key==='training'&&i[0]==='thong-tin-hoc-tap'?[3,2,1,5,4,6,7]:Array.from({length:i[3].length-1},(_,j)=>i[3].length-1-j);for(const n of order)if(tabMatch(p,g,i,n)){t=n;break}}return {section:g.key,topic:i[0],subtopic:t}}
+function locate(p){p=canonical(p);const g=groups.find(x=>x.key===group(p))||training(),i=g.items.find(x=>x[0]===sub(p,g.key))||g.items[0];let t=Number.isInteger(p.subtopic)&&p.subtopic>=0&&p.subtopic<i[3].length?p.subtopic:0;if(!p.section&&i[3].length>1){const order=g.key==='training'&&i[0]==='thong-tin-hoc-tap'?[3,2,1,5,4,6,7]:Array.from({length:i[3].length-1},(_,j)=>i[3].length-1-j);for(const n of order)if(!i[4]?.deletedTabs?.[n]&&tabMatch(p,g,i,n)){t=n;break}}return {section:g.key,topic:i[0],subtopic:t}}
 function resolve(r){r=canonical(r);const g=groups.find(x=>x.key===r?.section),i=g?.items.find(x=>x[0]===r?.topic),t=Number(r?.subtopic);return g&&i&&Number.isInteger(t)&&t>=0&&t<i[3].length?{g,i,t}:null}
 function legacy(r){const {g,i,t}=resolve(r);if(g.key==='general')return i[0]==='hoat-dong'||i[0]==='hop-tac'?'Hoạt động':'Thông báo';if(g.key==='research'||g.key==='architecture')return 'Nghiên cứu';if(i[0]==='bai-tap')return t===3?'Tốt nghiệp':'Đồ án';if(i[0]==='thong-tin-hoc-tap')return t===2?'Lịch chấm':t===3?'Tốt nghiệp':t>=4&&t<=6?'Đào tạo':'Thông báo';if(i[0]==='hoc-phan'&&t===5)return 'Vẽ ghi';return 'Đào tạo'}
 function routes(p){const primary=resolve(p)?canonical(p):locate(p);const list=[primary,...(Array.isArray(p.routes)?p.routes:[])];const seen=new Set();return list.map(canonical).filter(r=>{const x=resolve(r);if(!x||x.i[0]==='tong-quan')return false;const k=[r.section,r.topic,r.subtopic].join('/');if(seen.has(k))return false;seen.add(k);return true}).map(({section,topic,subtopic})=>({section,topic,subtopic}))}
 function inGroup(p,key){return routes(p).some(r=>r.section===key)}
 function explicitRoutes(p){return resolve(p)||Array.isArray(p.routes)&&p.routes.length?routes(p):[]}
 const orderedTabs=i=>{const ids=i[3].map((_,j)=>j),order=i[4]?.order||[];return [...order.filter(j=>ids.includes(j)),...ids.filter(j=>!order.includes(j))]};
-const visibleTabs=(i,current=-1)=>orderedTabs(i).filter(j=>j===current||!i[4]?.hiddenTabs?.includes(j));
-const visibleItems=(g,current='')=>g.items.filter(i=>!i[4]?.parent&&(i[0]===current||!i[4]?.hidden));
+const visibleTabs=(i,current=-1)=>orderedTabs(i).filter(j=>!i[4]?.deletedTabs?.[j]&&(j===current||!i[4]?.hiddenTabs?.includes(j)));
+const visibleItems=(g,current='')=>g.items.filter(i=>!i[4]?.parent&&!i[4]?.deleted&&(i[0]===current||!i[4]?.hidden));
 const directions=g=>g.items.filter(i=>i[4]?.parent==='huong-nghien-cuu'&&!i[4]?.hidden);
-window.LTLSKTTaxonomy={visibleTabs,visibleItems,directions,routes,inGroup,explicitRoutes,groups,courses,works,norm,group,sub,tabMatch,locate,resolve,legacy,canonical};
+const courseMatch=(p,t)=>{const i=training().items.find(i=>i[0]==='hoc-phan'),name=norm(i[4]?.originalLabels?.[t]||i[3][t]),title=norm(p.title);const pos=title.indexOf(name);return !!name&&pos>=0&&!/[0-9]/.test(title[pos+name.length]||'')||t===5&&norm(p.category)==='ve ghi'};
+/* Bài xuất hiện tại một trang chuyên mục. Trang công khai và số đếm trong trang quản lý dùng chung quy tắc này.
+   auto=false: trang có nội dung soạn riêng chỉ nhận bài đã gán chuyên mục. */
+function listed(p,g,item,t,auto=true){
+ if(!inGroup(p,g.key))return false;
+ const explicit=explicitRoutes(p);
+ if(explicit.length)return explicit.some(r=>r.section===g.key&&(g.key==='architecture'&&item[0]==='all'||r.topic===item[0]||item[0]==='huong-nghien-cuu'&&directions(g).some(d=>d[0]===r.topic))&&(item[3][0]==='Tất cả'&&t===0||r.subtopic===t));
+ if(!auto)return false;
+ if(g.key==='training'&&item[0]==='hoc-phan')return t===0?courses.some((c,n)=>courseMatch(p,n+1)):courseMatch(p,t);
+ if(!(g.key==='architecture'&&item[0]==='all')&&sub(p,g.key)!==item[0])return false;
+ if(g.key==='training'&&item[0]==='tai-lieu')return t===1?/bai giang/.test(norm(p.title)):t===2?/tai lieu|hoa cu|tham khao/.test(norm(p.title)):false;
+ return item[0]==='thong-tin-hoc-tap'&&g.key==='training'?(t===0||locate(p).subtopic===t):tabMatch(p,g,item,t);
+}
+window.LTLSKTTaxonomy={courseMatch,listed,visibleTabs,visibleItems,directions,routes,inGroup,explicitRoutes,groups,courses,works,norm,group,sub,tabMatch,locate,resolve,legacy,canonical,moved};
 })();
 
 

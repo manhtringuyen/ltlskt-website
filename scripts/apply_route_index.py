@@ -18,11 +18,22 @@ site='https://manhtringuyen.github.io/ltlskt-website/'
 groups=json.loads((root/'data/taxonomy.json').read_text(encoding='utf-8'))
 by_path={urlsplit(site+g['slug']+'/').path:g for g in groups}
 aliases={'sinh-vien':[0,1,2,3,7],'hoat-dong':[0,4,5,6]}
+def follow(section,topic,t):
+    # Deleted items keep their id/index and forward to the chosen destination (see assets/structure-model.js).
+    for _ in range(50):
+        item=next((i for g in groups if g['key']==section for i in g['items'] if i[0]==topic),None)
+        meta=item[4] if item and len(item)>4 else {}
+        to=meta.get('deleted') or meta.get('deletedTabs',{}).get(str(t))
+        if not to: break
+        section,topic,t=to['section'],to['topic'],to['subtopic']
+    return section,topic,t
+
 def canonical(section,topic,t):
     if section=='training' and topic in aliases:
         t=aliases[topic][t] if 0<=t<len(aliases[topic]) else 0
         topic='thong-tin-hoc-tap'
     if section=='research' and topic=='huong-nghien-cuu': t=0
+    section,topic,t=follow(section,topic,t)
     return {'section':section,'topic':topic,'subtopic':t}
 
 def valid_date(s):
@@ -101,6 +112,7 @@ class Classifier(HTMLParser):
                 self.schedule=validate_schedule(json.loads(base64.urlsafe_b64decode(raw+'='*(-len(raw)%4))))
             elif u.fragment=='ltlskt-routing':
                 r=canonical(g['key'],q.get('muc',[''])[0],int(q.get('tab',['0'])[0]))
+                g=next(x for x in groups if x['key']==r['section'])
                 item=next((i for i in g['items'] if i[0]==r['topic'] and i[0]!='tong-quan'),None)
                 if item and 0<=r['subtopic']<len(item[3]) and r not in self.routes: self.routes.append(r)
         except (ValueError,TypeError,UnicodeError,KeyError):
@@ -114,8 +126,8 @@ count=0
 for post in posts:
     rel=post.get('path','')
     if not re.fullmatch(r'20\d{2}/\d{2}/\d{2}/[a-z0-9][a-z0-9-]*/index\.html',rel): continue
-    if (post.get('section')=='training' and post.get('topic') in aliases) or (post.get('section')=='research' and post.get('topic')=='huong-nghien-cuu'):
-        post.update(canonical(post['section'],post['topic'],int(post.get('subtopic',0))))
+    if post.get('section') and post.get('topic'):
+        post.update(canonical(post['section'],post['topic'],int(post.get('subtopic') or 0)))
     file=root/rel
     if not file.is_file(): continue
     html=file.read_text(encoding='utf-8')

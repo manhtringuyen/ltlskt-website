@@ -1,5 +1,6 @@
 import {MemberRegistry,memberCall,MEMBER_ROUTES} from './members.mjs';
-export {MemberRegistry};
+import {AuditLog,auditCall,audited,describeMember,AUDIT_ROUTES} from './audit.mjs';
+export {MemberRegistry,AuditLog};
 import {actionsStorageToken} from './actions-auth.mjs';
 import {checkGitHub} from './github.mjs';
 import {cms,CMS_ROUTES} from './cms.mjs';
@@ -83,7 +84,7 @@ export async function checkSession(token,env,getKey=googleKeys,now=Math.floor(Da
     }
     if(!entry||!['admin','editor'].includes(entry.role)||entry.sub!==identity.sub)
       fail(403,'Tài khoản chưa được cấp quyền quản trị.');
-    return {email:identity.email,role:entry.role,expires:identity.expires,publishingAvailable:true,editorFeatures:['table-album-v1','banner-v1','text-format-v1','faculty-v1','faculty-v2','structure-v1','section-v1','storage-v1','facebook-publish-v1',...(env.MEMBERS?['members-v1']:[])]};
+    return {email:identity.email,role:entry.role,expires:identity.expires,publishingAvailable:true,editorFeatures:['table-album-v1','banner-v1','text-format-v1','faculty-v1','faculty-v2','structure-v1','structure-v2','section-v1','storage-v1','facebook-publish-v1',...(env.MEMBERS?['members-v1']:[]),...(env.AUDIT?['audit-v1']:[])]};
   }
   if(!env.PILOT_ENROLL_EMAIL) fail(503,'Cần cấu hình email khởi tạo trong Cloudflare.');
   if(typeof env.PILOT_ENROLL_EMAIL!=='string') fail(503,'Biến PILOT_ENROLL_EMAIL không phải chuỗi văn bản (ENROLL_CONFIG).','ENROLL_CONFIG');
@@ -97,27 +98,32 @@ export default {
     const headers={'Cache-Control':'no-store','Content-Type':'application/json; charset=utf-8','X-Content-Type-Options':'nosniff','Vary':'Origin'};
     const respond=(status,data)=>new Response(JSON.stringify(data),{status,headers});
     if(new URL(req.url).pathname==='/health'&&req.method==='GET'){
-      if(env.MEMBERS_REQUIRED==='1'&&!env.MEMBERS)return respond(503,{service:'huce-auth-pilot',version:'20',publishingAvailable:false});
-      if(env.MEMBERS){try{await memberCall(env,'health');}catch{return respond(503,{service:'huce-auth-pilot',version:'20',publishingAvailable:false});}}
-      return respond(200,{service:'huce-auth-pilot',version:'20',publishingAvailable:true,...(env.MEMBERS?{memberRegistryReady:true}:{})});
+      if(env.MEMBERS_REQUIRED==='1'&&!env.MEMBERS)return respond(503,{service:'huce-auth-pilot',version:'21',publishingAvailable:false});
+      if(env.MEMBERS){try{await memberCall(env,'health');}catch{return respond(503,{service:'huce-auth-pilot',version:'21',publishingAvailable:false});}}
+      if(env.AUDIT_REQUIRED==='1'||env.AUDIT){try{await auditCall(env,'health');}catch{return respond(503,{service:'huce-auth-pilot',version:'21',publishingAvailable:false});}}
+      return respond(200,{service:'huce-auth-pilot',version:'21',publishingAvailable:true,...(env.MEMBERS?{memberRegistryReady:true}:{}),...(env.AUDIT?{auditReady:true}:{})});
     }
     if(new URL(req.url).pathname==='/storage/actions-token'){try{return respond(200,await actionsStorageToken(req,env))}catch(e){return respond(e.status||503,{error:e.status?e.message:'Không thể cấp quyền kho.'})}}
     if(!env.SITE_ORIGIN||origin!==env.SITE_ORIGIN) return respond(403,{error:'Nguồn truy cập không được phép.'});
     Object.assign(headers,{'Access-Control-Allow-Origin':origin,'Access-Control-Allow-Methods':'POST, OPTIONS','Access-Control-Allow-Headers':'Authorization, Content-Type'});
     const route=new URL(req.url).pathname;
-    if(!['/session','/github-check',...CMS_ROUTES,...Object.keys(MEMBER_ROUTES)].includes(route)) return respond(404,{error:'Không tìm thấy.'});
+    if(!['/session','/github-check',...CMS_ROUTES,...Object.keys(MEMBER_ROUTES),...Object.keys(AUDIT_ROUTES)].includes(route)) return respond(404,{error:'Không tìm thấy.'});
     if(req.method==='OPTIONS') return new Response(null,{status:204,headers});
     if(req.method!=='POST') return respond(405,{error:'Phương thức không hợp lệ.'});
     try {
       const auth=req.headers.get('Authorization')||'';
       if(!auth.startsWith('Bearer ')) fail(401,'Hãy đăng nhập Google.');
-      if(Object.hasOwn(MEMBER_ROUTES,route)){
+      if(Object.hasOwn(MEMBER_ROUTES,route)||Object.hasOwn(AUDIT_ROUTES,route)){
         const actor=await verifyIdentity(auth.slice(7),env);
-        if(actor.role!=='admin')fail(403,'Chỉ Admin được quản lý thành viên.');
+        if(actor.role!=='admin')fail(403,AUDIT_ROUTES[route]?'Chỉ Admin được xem nhật ký.':'Chỉ Admin được quản lý thành viên.');
         let data;try{const raw=await req.text();if(raw.length>4096)fail(413,'Yêu cầu quá lớn.');data=JSON.parse(raw);}
         catch(e){if(e.status)throw e;fail(400,'Yêu cầu không hợp lệ.');}
         if(!data||typeof data!=='object'||Array.isArray(data))fail(400,'Yêu cầu không hợp lệ.');
-        return respond(200,await memberCall(env,MEMBER_ROUTES[route],actor,data));
+        if(AUDIT_ROUTES[route])return respond(200,await auditCall(env,AUDIT_ROUTES[route],{before:data.before,limit:data.limit,from:data.from}));
+        const op=MEMBER_ROUTES[route],call=()=>memberCall(env,op,actor,data);
+        if(op==='list')return respond(200,await call());
+        const current=typeof data.email==='string'&&env.MEMBERS?await memberCall(env,'lookup',{email:data.email.trim().toLowerCase()}):null;
+        return respond(200,await audited(env,actor,()=>describeMember(op,data,current),call));
       }
       if(CMS_ROUTES.includes(route)) {
         const actor=await verifyIdentity(auth.slice(7),env);

@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs';
 import {cms} from './cms.mjs';
 const initial='a'.repeat(40),key='general/gioi-thieu/0';
 const content=JSON.parse(readFileSync(new URL('../data/section-content.json',import.meta.url),'utf8'));
-const taxonomy=readFileSync(new URL('../data/taxonomy.json',import.meta.url),'utf8');
+const taxonomy=readFileSync(new URL('./taxonomy-fixture.json',import.meta.url),'utf8');
 function fixture(){
  let head=initial,writes=0;const snap=new Map([[head,new Map([['data/taxonomy.json',taxonomy],['data/section-content.json',JSON.stringify(content)]])]]);
  const g={head:async()=>head,file:async(p,h,optional=false)=>{const s=snap.get(h)?.get(p);if(s===undefined&&!optional)throw Object.assign(Error('missing'),{status:404});return s===undefined?null:{text:s}},api:async()=>({sha:'e'.repeat(40)}),commit:async(h,entries)=>{assert.equal(h,head);const files=new Map(snap.get(h));for(const e of entries)files.set(e.path,e.content??e.sha);head=String(++writes).padStart(40,'0');snap.set(head,files);return head}};
