@@ -1,0 +1,23 @@
+name: Stage phase 3 media URLs
+on:
+  push:
+    branches: [phase3-media-migration-20270102]
+    paths: [.github/workflows/stage-phase3.yml]
+permissions:
+  contents: write
+jobs:
+  stage:
+    if: github.ref == 'refs/heads/phase3-media-migration-20270102'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 scripts/stage-phase3.py .
+          git add -u
+          git add phase3-url-report.json
+          git diff --cached --quiet && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Stage external media URLs without deleting original media"
+          git push origin HEAD:phase3-media-migration-20270102
