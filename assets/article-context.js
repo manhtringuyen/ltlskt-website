@@ -23,10 +23,10 @@ faculty().then(f=>f.article(body,path)).catch(()=>{});
 const back=main.querySelector('a.back');if(back){back.href=route(i,t);back.textContent='← Quay lại danh sách'}
 const typ=heading.querySelector('.type');if(typ)typ.remove();
 const band=document.createElement('div');band.className='article-section-tabs';
-const tabs=document.createElement('nav');tabs.className='section-tabs';tabs.setAttribute('aria-label','Chuyên mục');for(const item of g.items)tabs.append(link(item[1],route(item),item===i));band.append(tabs);main.insertBefore(band,heading);
+const tabs=document.createElement('nav');tabs.className='section-tabs';tabs.setAttribute('aria-label','Chuyên mục');for(const item of T.visibleItems(g,i[4]?.parent?'':i[0]))tabs.append(link(item[1],route(item),item===i||item[0]===i[4]?.parent));band.append(tabs);main.insertBefore(band,heading);
 const old=layout.querySelector('aside.source');const topics=document.createElement('nav');topics.className='article-topics';topics.setAttribute('aria-label','Chủ đề');
 if(old){const external=[...old.querySelectorAll('a[href]')].filter(a=>new URL(a.href).origin!==root.origin);if(external.length){const sources=document.createElement('div');sources.className='article-original-sources';for(const a of external)sources.append(a);body.append(sources)}old.remove()}
-if(i[3].length>1){i[3].forEach((label,j)=>topics.append(link(label,route(i,j),t===j)));layout.append(topics)}else layout.classList.add('no-topics')
+if(i[3].length>1){T.visibleTabs(i,t).forEach(j=>topics.append(link(i[3][j],route(i,j),t===j)));layout.append(topics)}else layout.classList.add('no-topics')
 window.LTLSKTInfo?.revealCurrent();
 }catch(e){console.warn('Không tải được điều hướng bài viết',e)}
 })();

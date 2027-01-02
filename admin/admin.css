@@ -162,3 +162,31 @@ body>.admin-footer{background:#70241f;color:#fff;border:0;padding:18px 0;font-si
 .members-table select{font-size:13px;min-width:78px}.members-table td button{font-size:12px;padding:6px 8px;margin:3px 4px 3px 0}.members-table .members-revoke{color:#a1202c;border-color:#ecb0b6}#members-status{font-size:14px;min-height:1.4em}
 @media(max-width:780px){.members-role-guide{grid-template-columns:1fr}#members-form{grid-template-columns:1fr 1fr}#members-form label[for="members-email"],#members-email{grid-column:1/-1}#members-form label[for="members-role"]{grid-row:3;grid-column:1/-1}#members-role{grid-row:4;grid-column:1}#members-form button{grid-row:4;grid-column:2}}
 .sync-sources{display:grid;gap:16px}.sync-sources[hidden]{display:none}.sync-sources .dashboard-recent-head{margin-bottom:0}.sync-source{display:grid;grid-template-columns:minmax(0,1fr) minmax(180px,280px);gap:22px;padding:22px;background:white;border:1px solid #d4d0ca;border-top:3px solid #94332b;border-radius:5px}.sync-source h3{font-size:22px;margin:0 0 10px}.sync-source p{font-size:14px;line-height:1.55}.sync-source .auth-controls a{font-weight:700;text-decoration:underline}.sync-source .status.warning{color:#a14a00}.sync-source .status.ok{color:#17683c}@media(max-width:780px){.sync-source{grid-template-columns:1fr;padding:16px;gap:8px}}
+
+/* Sắp xếp và xóa trong sơ đồ cấu trúc */
+.structure-group-row{display:flex;align-items:stretch;gap:4px}.structure-group-row>button:not(.structure-handle){padding:9px 8px}.structure-group-row>.structure-handle+button{flex:1;min-width:0;padding-inline:12px}.structure-group-row button{white-space:normal;line-height:1.35}.structure-layout{grid-template-columns:minmax(230px,290px) minmax(0,1fr)}
+.structure-handle{flex:none;display:grid;place-items:center;width:40px;min-height:40px;padding:0;border:1px solid transparent;background:transparent;color:#6b665e;font-size:20px;line-height:1;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.structure-handle:hover:not(:disabled){background:#efece5;color:#a82d26}.structure-handle:disabled{opacity:.3;cursor:default}
+.structure-handle:focus-visible,.structure-actions button:focus-visible,.structure-group-row button:focus-visible{outline:3px solid #a82d26;outline-offset:1px}
+.structure-sorting,.structure-sorting *{cursor:grabbing!important;user-select:none;-webkit-user-select:none}
+.structure-dragging{opacity:.35;outline:2px dashed #a82d26;outline-offset:-2px}
+.structure-compact>.structure-branch>.structure-children,.structure-compact>.structure-archive{display:none}
+.structure-drop-line{height:4px;margin:4px 0;border-radius:2px;background:#a82d26;pointer-events:none}.structure-drop-line.unchanged{background:#bdb7ad}
+.structure-ghost{position:fixed;left:0;top:0;z-index:1000;max-width:min(320px,70vw);padding:9px 14px;background:#fff;border:1px solid #a82d26;box-shadow:0 4px 14px rgba(0,0,0,.22);font-size:14px;font-weight:700;pointer-events:none}
+.structure-delete{color:#a82d26;border-color:#a82d26}
+.structure-archive{margin-top:18px;border:1px solid #dedbd5;background:#f8f7f4}.structure-archive summary{padding:12px;font-weight:700;cursor:pointer}
+.structure-preview-menu{display:flex;flex-wrap:wrap;gap:6px 20px;padding:10px 0;border-bottom:1px solid #d4d1ca;font-size:14px;font-weight:700}.structure-preview-menu .current{color:#a82d26;border-bottom:3px solid #a82d26}
+#structure-changes ol{margin:8px 0;padding-left:24px;line-height:1.6}
+#structure-remove-dialog{width:min(620px,94vw);max-height:90vh;overflow:auto;border:1px solid #d4d1ca;border-top:4px solid #a82d26;padding:22px}
+#structure-remove-dialog h2{margin:0 0 12px;overflow-wrap:anywhere}#structure-remove-dialog ul{margin:8px 0;padding-left:22px;line-height:1.6}#structure-remove-posts ul{max-height:180px;overflow:auto}#structure-remove-posts summary{cursor:pointer}
+#structure-remove-dialog fieldset{border:1px solid #d4d1ca;padding:12px 14px;margin:12px 0}#structure-remove-dialog fieldset>label{display:block;margin:8px 0;font-weight:400;line-height:1.5}#structure-remove-dialog input[type=radio]{width:auto;margin-right:6px}
+#structure-target{display:grid;gap:5px;margin:4px 0 14px 24px}#structure-target select{width:100%;min-width:0}#structure-remove-dialog [hidden]{display:none!important}
+@media(max-width:760px){.structure-layout{grid-template-columns:1fr}.structure-groups{display:flex}.structure-row{align-items:center}.structure-row>.structure-label{flex:1 1 55%}.structure-row>.structure-actions{flex:1 1 100%}.structure-actions button{min-width:40px;min-height:40px}}
+
+/* Nhật ký sửa đổi */
+.audit-tools{display:flex;gap:8px;flex-wrap:wrap}.audit-filters{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:12px;margin:14px 0}.audit-filters input,.audit-filters select{width:100%;min-width:0}
+.audit-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:14px}.audit-table th{padding:12px 10px;background:#efece5;text-align:left;font-size:13px}.audit-table th:nth-child(1){width:11%}.audit-table th:nth-child(2){width:15%}.audit-table th:nth-child(3){width:18%}.audit-table th:nth-child(4){width:28%}.audit-table th:nth-child(5){width:16%}.audit-table th:nth-child(6){width:12%}
+.audit-table td{vertical-align:top;overflow-wrap:anywhere;padding:12px 10px;border-top:1px solid #dedbd5;line-height:1.5}.audit-table td>*{display:block}.audit-table td>small,.audit-table td>a{margin-top:4px}
+.audit-change{margin-bottom:8px;line-height:1.45}.audit-change>*{display:block}.audit-change del{color:#8a1f1a;background:#fbefed;text-decoration-thickness:1px}.audit-change ins{color:#17583a;background:#edf6f0;text-decoration:none}
+.audit-changes summary{cursor:pointer;color:#a82d26;margin-bottom:6px}.audit-parts{margin:0;padding-left:16px}.audit-ok{color:#17683c;font-weight:700}.audit-bad{color:#a1202c;font-weight:700}#audit-more{margin-top:14px}
+@media(max-width:900px){.audit-filters{grid-template-columns:1fr}.audit-table thead{display:none}.audit-table,.audit-table tbody,.audit-table tr,.audit-table td{display:block;width:100%}.audit-table tr{border-bottom:2px solid #d4d1ca;padding:10px 0}.audit-table td{border:0;padding:6px 4px}.audit-table td[data-label]:before{content:attr(data-label);display:block;color:#6b665e;font-size:12px;font-weight:700}}

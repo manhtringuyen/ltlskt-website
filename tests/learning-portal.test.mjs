@@ -18,14 +18,14 @@ const S=ctx.window.LTLSKTInfo,T=ctx.window.LTLSKTTaxonomy;
 const own=x=>JSON.parse(JSON.stringify(x));
 const raw=seed.notices[Object.keys(seed.notices)[0]];
 
-test('taxonomy and old routes remain compatible for all 768 posts',()=>{
+test('taxonomy and old routes remain compatible for every post',()=>{
  const training=T.groups.find(g=>g.key==='training');
- assert.deepEqual(own(training.items.map(i=>i[0])),['tong-quan','thong-tin-hoc-tap','hoc-phan','tai-lieu','bai-tap']);
+ for(const id of ['tong-quan','thong-tin-hoc-tap','hoc-phan','tai-lieu','bai-tap'])assert.ok(training.items.some(i=>i[0]===id),id);
  assert.deepEqual(own(T.groups),JSON.parse(read('data/taxonomy.json')));
  assert.deepEqual(own(T.canonical({section:'training',topic:'hoat-dong',subtopic:2})),{section:'training',topic:'thong-tin-hoc-tap',subtopic:5});
  assert.equal(T.resolve({section:'training',topic:'sinh-vien',subtopic:4}).t,7);
  assert.equal(T.resolve({section:'research',topic:'sinh-vien',subtopic:2}).i[0],'sinh-vien');
- assert.equal(posts.length,768);assert.equal(new Set(posts.map(x=>x.path)).size,768);
+ assert.ok(posts.length>=768);assert.equal(new Set(posts.map(x=>x.path)).size,posts.length);
  for(const p of posts){const x=T.resolve(p)||T.resolve(T.locate(p));assert.ok(x,p.path);assert.notEqual(x.i[0],'tong-quan')}
 });
 

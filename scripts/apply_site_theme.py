@@ -38,10 +38,10 @@ for p in files:
     prefix='../' * (len(p.relative_to(root).parts)-1)
     html=re.sub(r'(assets/site-theme\.css)\?v=[\w.-]+',r'\g<1>?v=structure-20270101',html)
     html=re.sub(r'<a class="admin-login"[^>]*>[^<]*</a>','',html,count=1)
-    if 'assets/article-context.js?v=faculty-2' not in html:
-        html=html.replace('</head>',f'<script defer src="{prefix}assets/taxonomy.js?v=pin-highlight-2"></script><script defer src="{prefix}assets/student-info.js?v=structure-20270101"></script><script defer src="{prefix}assets/article-context.js?v=faculty-2"></script></head>',1)
+    if 'assets/article-context.js?v=structure-20270102' not in html:
+        html=html.replace('</head>',f'<script defer src="{prefix}assets/taxonomy.js?v=pin-highlight-2"></script><script defer src="{prefix}assets/student-info.js?v=structure-20270101"></script><script defer src="{prefix}assets/article-context.js?v=structure-20270102"></script></head>',1)
     for asset in ('taxonomy.js','student-info.js','article-context.js'):
-        html=re.sub(r'(assets/'+re.escape(asset)+r')\?v=[\w.-]+',lambda m: m.group(1)+'?v='+('faculty-2' if asset=='article-context.js' else 'structure-20270101'),html)
+        html=re.sub(r'(assets/'+re.escape(asset)+r')\?v=[\w.-]+',lambda m: m.group(1)+'?v='+('structure-20270102' if asset=='article-context.js' else 'structure-20270101'),html)
     if 'assets/student-info.js' not in html:
         html=html.replace('</head>',f'<script defer src="{prefix}assets/student-info.js?v=structure-20270101"></script></head>',1)
     p.write_text(html,encoding='utf-8')
@@ -62,9 +62,24 @@ for rel in ('index.html','thong-tin-chung/index.html','dao-tao/index.html','nghi
     if not file.is_file(): continue
     html=file.read_text(encoding='utf-8')
     for asset in ('site-theme.css','taxonomy.js','student-info.js','portal.js'):
-        version='section-20270101' if asset in ('admin.js','admin.css','portal.js') else 'structure-20270101'
+        version='structure-20270102' if asset in ('admin.js','admin.css','portal.js') else 'structure-20270101'
         html=re.sub(r'('+re.escape(asset)+r')\?v=[\w.-]+',lambda m: m.group(1)+'?v='+version,html)
     file.write_text(html,encoding='utf-8')
+
+# Module order is data-driven: menus, footers and home tabs follow data/taxonomy.json.
+module_order=[(g['key'],g['slug']) for g in json.loads((root/'data/taxonomy.json').read_text(encoding='utf-8'))]
+slugs='|'.join(re.escape(s) for _,s in module_order)
+keys='|'.join(re.escape(k) for k,_ in module_order)
+menu_link=rf'<a\b[^>]*\bhref="(?:\.\./)*({slugs})/"[^>]*>[^<]*</a>'
+home_tab=rf'<button\b[^>]*\bdata-filter="({keys})"[^>]*>[^<]*</button>'
+def order_modules(html):
+    for pattern,rank in ((menu_link,[s for _,s in module_order]),(home_tab,[k for k,_ in module_order])):
+        run='(?:'+re.sub(r'\((?!\?)','(?:',pattern)+')'
+        def arrange(m):
+            parts=sorted(re.finditer(pattern,m.group(0)),key=lambda x:rank.index(x.group(1)))
+            return ''.join(x.group(0) for x in parts)
+        html=re.sub(run+'{2,}',arrange,html)
+    return html
 
 # Keep the shared footer styles fresh for every published HTML template.
 # Preserve all article content and only update linked stylesheet versions.
@@ -72,6 +87,7 @@ for file in root.rglob('index.html'):
     html=file.read_text(encoding='utf-8')
     updated=re.sub(r'(assets/(?:site-theme|articles)\.css)(?:\?v=[\w.-]+)?(?=")',lambda m: m.group(1)+'?v='+('mobile-list-20270102' if m.group(1).endswith('site-theme.css') else 'footer-20270101'),html)
     updated=re.sub(r'(assets/taxonomy\.js)(?:\?v=[\w.-]+)?(?=")',lambda m:m.group(1)+'?v='+taxonomy_version,updated)
+    updated=order_modules(updated)
     if updated!=html:
         file.write_text(updated,encoding='utf-8')
 

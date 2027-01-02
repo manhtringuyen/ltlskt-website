@@ -1,0 +1,241 @@
+[
+  {
+    "key": "general",
+    "slug": "thong-tin-chung",
+    "title": "Thông tin chung",
+    "desc": "Lịch sử, con người và các hoạt động của Nhóm chuyên môn.",
+    "items": [
+      [
+        "gioi-thieu",
+        "Giới thiệu chung",
+        "Lịch sử hình thành, chức năng và nhiệm vụ.",
+        [
+          "Tổng quan",
+          "Lãnh đạo",
+          "Hình ảnh",
+          "Liên hệ"
+        ]
+      ],
+      [
+        "doi-ngu",
+        "Đội ngũ giảng viên",
+        "Đội ngũ giảng viên và giảng viên thỉnh giảng.",
+        [
+          "Giảng viên",
+          "Giảng viên thỉnh giảng"
+        ]
+      ],
+      [
+        "hoat-dong",
+        "Hoạt động của bộ môn",
+        "Sinh hoạt chuyên môn, sự kiện, kỷ niệm và thông tin chung.",
+        [
+          "Tất cả",
+          "Sinh hoạt chuyên môn",
+          "Sự kiện và kỷ niệm",
+          "Thông tin khác"
+        ]
+      ],
+      [
+        "hop-tac",
+        "Hợp tác và đối ngoại",
+        "Hoạt động hợp tác với các đơn vị và đối tác.",
+        [
+          "Tất cả",
+          "Trong nước",
+          "Quốc tế"
+        ]
+      ]
+    ]
+  },
+  {
+    "key": "training",
+    "slug": "dao-tao",
+    "title": "Đào tạo",
+    "desc": "Học phần, tài liệu giảng dạy và hoạt động học tập.",
+    "items": [
+      [
+        "tong-quan",
+        "Tổng quan",
+        "Thông tin mới, mốc thời gian và tiến độ học tập.",
+        [
+          "Tổng quan"
+        ]
+      ],
+      [
+        "thong-tin-hoc-tap",
+        "Thông tin học tập",
+        "Thông báo và các hoạt động học tập.",
+        [
+          "Tất cả",
+          "Lịch học và thi",
+          "Lịch chấm",
+          "Thực tập và tốt nghiệp",
+          "Tham quan và khảo sát",
+          "Workshop",
+          "Thực hành",
+          "Thông tin khác"
+        ]
+      ],
+      [
+        "hoc-phan",
+        "Hệ thống học phần",
+        "Tra cứu nội dung theo học phần.",
+        [
+          "Tất cả",
+          "Lịch sử kiến trúc 1",
+          "Lịch sử kiến trúc 2",
+          "Lý thuyết kiến trúc",
+          "Diễn họa kiến trúc",
+          "Vẽ ghi kiến trúc"
+        ]
+      ],
+      [
+        "tai-lieu",
+        "Tài liệu giảng dạy",
+        "Giáo trình, bài giảng và tài liệu tham khảo.",
+        [
+          "Giáo trình",
+          "Bài giảng",
+          "Tài liệu tham khảo"
+        ]
+      ],
+      [
+        "bai-tap",
+        "Bài tập và đồ án",
+        "Bài tập và sản phẩm học tập của sinh viên.",
+        [
+          "Tất cả",
+          "Bài tập",
+          "Đồ án",
+          "Đồ án tốt nghiệp"
+        ]
+      ]
+    ]
+  },
+  {
+    "key": "research",
+    "slug": "nghien-cuu",
+    "title": "Nghiên cứu khoa học",
+    "desc": "Hướng nghiên cứu, dự án và sản phẩm học thuật.",
+    "items": [
+      [
+        "huong-nghien-cuu",
+        "Hướng nghiên cứu",
+        "Các chủ đề nghiên cứu của Nhóm chuyên môn.",
+        [
+          "Tất cả"
+        ]
+      ],
+      [
+        "de-tai",
+        "Đề tài và dự án",
+        "Đề tài và dự án nghiên cứu khoa học.",
+        [
+          "Tất cả",
+          "Đang thực hiện",
+          "Đã hoàn thành"
+        ]
+      ],
+      [
+        "cong-bo",
+        "Công bố khoa học",
+        "Bài viết, sách và công bố học thuật.",
+        [
+          "Tất cả",
+          "Bài báo",
+          "Sách và ấn phẩm",
+          "Luận án"
+        ]
+      ],
+      [
+        "hoi-thao",
+        "Hội thảo và tọa đàm",
+        "Sự kiện và trao đổi học thuật.",
+        [
+          "Tất cả",
+          "Hội thảo",
+          "Tọa đàm"
+        ]
+      ],
+      [
+        "sinh-vien",
+        "Nghiên cứu khoa học sinh viên",
+        "Hoạt động và kết quả nghiên cứu của sinh viên.",
+        [
+          "Tất cả",
+          "Đề tài sinh viên",
+          "Kết quả và giải thưởng"
+        ]
+      ],
+      [
+        "du-lieu",
+        "Cơ sở dữ liệu nghiên cứu",
+        "Tư liệu, bản đồ và dữ liệu nghiên cứu.",
+        [
+          "Tất cả",
+          "Tư liệu",
+          "Bản đồ và GIS"
+        ]
+      ]
+    ]
+  },
+  {
+    "key": "architecture",
+    "slug": "kien-truc-muon-noi",
+    "title": "Kiến trúc muôn nơi",
+    "desc": "Giới thiệu các công trình kiến trúc ở Việt Nam và trên thế giới.",
+    "items": [
+      [
+        "all",
+        "Tất cả công trình",
+        "Khám phá các công trình kiến trúc.",
+        [
+          "Tất cả",
+          "Bài giới thiệu",
+          "Bài tổng hợp"
+        ]
+      ],
+      [
+        "housing",
+        "Nhà ở",
+        "Nhà ở, chung cư và không gian cư trú.",
+        [
+          "Tất cả",
+          "Bài giới thiệu",
+          "Bài tổng hợp"
+        ]
+      ],
+      [
+        "public",
+        "Công trình công cộng",
+        "Các công trình phục vụ cộng đồng.",
+        [
+          "Tất cả",
+          "Bài giới thiệu",
+          "Bài tổng hợp"
+        ]
+      ],
+      [
+        "culture",
+        "Văn hóa và tôn giáo",
+        "Công trình văn hóa, tín ngưỡng và di sản.",
+        [
+          "Tất cả",
+          "Bài giới thiệu",
+          "Bài tổng hợp"
+        ]
+      ],
+      [
+        "other",
+        "Tổng hợp và công trình khác",
+        "Các công trình và chủ đề kiến trúc khác.",
+        [
+          "Tất cả",
+          "Bài giới thiệu",
+          "Bài tổng hợp"
+        ]
+      ]
+    ]
+  }
+]

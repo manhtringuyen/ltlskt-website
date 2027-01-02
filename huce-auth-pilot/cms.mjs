@@ -1,6 +1,7 @@
 import {legacyURL,rewriteLegacyHTML} from './legacy.mjs';
 import {storageURL,storeAttachments,storageStatus,rewriteAttachmentURLs} from './storage.mjs';
 import {structureRequest} from './structure.mjs';
+import {audited,describeCMS} from './audit.mjs';
 import {gh,installationToken,REPO} from './github.mjs';
 import {facultyRequest} from './faculty.mjs';
 import {bannerRequest} from './banners.mjs';
@@ -68,7 +69,8 @@ async function session(env,access,fetcher=fetch){const token=await installationT
   const head=async()=>{const h=(await api('git/ref/heads/main')).object?.sha;if(!sha(h))fail(503,'Không đọc được nhánh main.');return h};
   const file=async(p,h,optional=false)=>{let r;try{r=await gh(routeFor(p,h),token,'GET',undefined,fetcher)}catch(e){if(optional&&e.status===404)return null;throw e}if(r.encoding!=='base64'||typeof r.content!=='string'||!sha(r.sha))fail(503,'Không đọc được tệp.');return {text:decoder.decode(Uint8Array.from(atob(r.content.replace(/\s/g,'')),c=>c.charCodeAt(0))),sha:r.sha}};
   const commit=async(h,entries,message)=>{const base=await api('git/commits/'+h);if(!sha(base.tree?.sha))fail(503,'Không đọc được cây thư mục.');const t=await api('git/trees','POST',{base_tree:base.tree.sha,tree:entries});const c=await api('git/commits','POST',{tree:t.sha,parents:[h],message});if(await head()!==h)fail(409,'Website vừa thay đổi. Tải lại trước khi lưu.');await api('git/refs/heads/main','PATCH',{sha:c.sha,force:false});return c.sha};
-  return {api,head,file,commit,store:a=>storeAttachments(env,a),storage:()=>storageStatus(env)};
+  const published=async()=>{const r=await fetcher(ROOT+'data/posts.json?cms='+Date.now(),{headers:{'Cache-Control':'no-cache'}});if(!r.ok)fail(503,'Không đọc được chỉ mục bài viết công khai.');return r.json()};
+  return {api,head,file,commit,published,store:a=>storeAttachments(env,a),storage:()=>storageStatus(env)};
 }
 async function bodyJSON(req){const max=36*1024*1024;if(Number(req.headers.get('Content-Length')||0)>max)fail(413,'Yêu cầu quá lớn.');const reader=req.body?.getReader();if(!reader)fail(400,'Thiếu nội dung.');let size=0;const chunks=[];for(;;){const {value,done}=await reader.read();if(done)break;size+=value.length;if(size>max){await reader.cancel();fail(413,'Yêu cầu quá lớn.')}chunks.push(value)}let b=new Uint8Array(size),i=0;for(const c of chunks){b.set(c,i);i+=c.length}try{return JSON.parse(decoder.decode(b))}catch{fail(400,'Dữ liệu không hợp lệ.')}}
 
@@ -80,6 +82,7 @@ async function sectionRequest(g,h,actor,route,data){
  if(typeof key!=='string'||!/^([a-z-]+)\/([a-z0-9-]+)\/(0|[1-9][0-9]?)$/.test(key))fail(400,'Mã trang không hợp lệ.');
  const [group,topic,tab]=key.split('/'), gr=groups.find(x=>x.key===group),i=gr?.items.find(x=>x[0]===topic),t=Number(tab);
  if(!i||t>=i[3].length)fail(404,'Trang không tồn tại.');
+ if(route==='/cms/section-save'&&(i[4]?.deleted||i[4]?.deletedTabs?.[t]))fail(409,'Trang đã bị xóa khỏi cấu trúc. Tải lại sơ đồ.');
  const dynamic=group==='general'&&topic==='doi-ngu'||group==='training'&&['tong-quan','hoc-phan'].includes(topic)||group==='research'&&topic==='huong-nghien-cuu';
  const [bodyFile,settingsFile]=await Promise.all([g.file(SECTION_PATH,h),g.file(SECTION_SETTINGS,h,true)]);
  const content=JSON.parse(bodyFile.text),settings=settingsFile?JSON.parse(settingsFile.text):{};
@@ -119,18 +122,27 @@ async function sectionRequest(g,h,actor,route,data){
  return {head:newHead,key,body,heading,mode,history:settings[key].history,dynamic,publicPath:gr.slug+'/?muc='+topic+'&tab='+t};
 }
 
-export const CMS_ROUTES=['/cms/head','/cms/storage-status','/cms/read','/cms/publish','/cms/trash','/cms/restore','/cms/purge','/cms/sync','/cms/banner-read','/cms/banner-save','/cms/faculty-read','/cms/faculty-save','/cms/structure-read','/cms/structure-save','/cms/section-list','/cms/section-read','/cms/section-save'];
+/* Mọi thay đổi đều đi qua commit(), nên nhật ký được ghi tại đây cho tất cả chức năng. */
+function withAudit(repo,env,actor,route,data){
+  const seen=new Map();
+  const file=async(p,h,optional)=>{const r=await repo.file(p,h,optional);seen.set(h+':'+p,r);return r};
+  const commit=(h,entries,message)=>audited(env,actor,()=>describeCMS(route,data,entries,p=>seen.has(h+':'+p)?seen.get(h+':'+p):repo.file(p,h,true)),
+    start=>repo.commit(h,entries,message+(start?'\n\nNhật ký quản trị: #'+start.seq+' '+start.hash:'')));
+  return {...repo,file,commit};
+}
+
+export const CMS_ROUTES=['/cms/head','/cms/storage-status','/cms/read','/cms/publish','/cms/trash','/cms/restore','/cms/purge','/cms/sync','/cms/banner-read','/cms/banner-save','/cms/faculty-read','/cms/faculty-save','/cms/structure-read','/cms/structure-usage','/cms/structure-save','/cms/section-list','/cms/section-read','/cms/section-save'];
 export async function cms(req,env,actor,route,connect=session){
   if(!['admin','editor'].includes(actor.role))fail(403,'Không có quyền.');
-  const write=!['/cms/head','/cms/storage-status','/cms/read','/cms/banner-read','/cms/faculty-read','/cms/structure-read','/cms/section-list','/cms/section-read'].includes(route);
-  if(['/cms/purge','/cms/sync','/cms/banner-read','/cms/banner-save','/cms/structure-read','/cms/structure-save'].includes(route)&&actor.role!=='admin')fail(403,'Chỉ quản trị viên có quyền này.');
+  const write=!['/cms/head','/cms/storage-status','/cms/read','/cms/banner-read','/cms/faculty-read','/cms/structure-read','/cms/structure-usage','/cms/section-list','/cms/section-read'].includes(route);
+  if(['/cms/purge','/cms/sync','/cms/banner-read','/cms/banner-save','/cms/structure-read','/cms/structure-usage','/cms/structure-save'].includes(route)&&actor.role!=='admin')fail(403,'Chỉ quản trị viên có quyền này.');
   const data=await bodyJSON(req);if(!data||typeof data!=='object'||Array.isArray(data))fail(400,'Yêu cầu không hợp lệ.');
-  const g=await connect(env,write?'write':'read'),h=await g.head();
+  const repo=await connect(env,write?'write':'read'),g=write?withAudit(repo,env,actor,route,data):repo,h=await g.head();
   if(route==='/cms/head')return {head:h};
   if(route==='/cms/storage-status')return g.storage();
   if(data.expectedHead!==h)fail(409,'Website vừa thay đổi. Tải lại trước khi tiếp tục.');
   if(route.startsWith('/cms/section-'))return sectionRequest(g,h,actor,route,data);
-  if(route==='/cms/structure-read'||route==='/cms/structure-save')return structureRequest(g,h,actor,route,data);
+  if(route.startsWith('/cms/structure-'))return structureRequest(g,h,actor,route,data);
   if(route==='/cms/faculty-read'||route==='/cms/faculty-save')return facultyRequest(g,h,actor,route,data);
   if(route==='/cms/banner-read'||route==='/cms/banner-save')return bannerRequest(g,h,actor,route,data);
   if(route==='/cms/read'){
