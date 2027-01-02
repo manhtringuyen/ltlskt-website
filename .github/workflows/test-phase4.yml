@@ -1,0 +1,23 @@
+name: Phase 4 storage regression tests
+on:
+  push:
+    branches: [phase4-storage-routing-20270102]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --test huce-auth-pilot/*test.mjs
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install requests==2.32.5 lxml==6.0.2
+          cd scripts
+          python -m unittest test_sync test_storage_router -v

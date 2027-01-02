@@ -17,6 +17,7 @@ jobs:
     timeout-minutes: 90
     permissions:
       contents: write
+      id-token: write
     outputs:
       deploy: ${{ steps.prepare.outputs.deploy }}
     steps:
@@ -38,7 +39,7 @@ jobs:
           if [ "$BACKFILL" = true ]; then batches=10; fi
           for ((i=1; i<=batches; i++)); do
             python scripts/sync_wordpress.py
-            git add -- data index.html tin-tuc/index.html assets/uploads
+            git add -- data index.html tin-tuc/index.html
             git add -- ':(glob)20*/**/index.html'
             if git diff --cached --quiet; then break; fi
             git config user.name 'github-actions[bot]'

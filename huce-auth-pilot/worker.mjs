@@ -1,3 +1,4 @@
+import {actionsStorageToken} from './actions-auth.mjs';
 import {checkGitHub} from './github.mjs';
 import {cms,CMS_ROUTES} from './cms.mjs';
 // Pilot only: identity and role verification. No GitHub write endpoint.
@@ -76,7 +77,7 @@ export async function checkSession(token,env,getKey=googleKeys,now=Math.floor(Da
       return {...identity,enrollmentOnly:true,enrollmentRole:'editor',publishingAvailable:false};
     if(!entry||!['admin','editor'].includes(entry.role)||entry.sub!==identity.sub)
       fail(403,'Tài khoản chưa được cấp quyền quản trị.');
-    return {email:identity.email,role:entry.role,expires:identity.expires,publishingAvailable:true,editorFeatures:['table-album-v1','banner-v1','text-format-v1','faculty-v1','faculty-v2','structure-v1','section-v1']};
+    return {email:identity.email,role:entry.role,expires:identity.expires,publishingAvailable:true,editorFeatures:['table-album-v1','banner-v1','text-format-v1','faculty-v1','faculty-v2','structure-v1','section-v1','storage-v1']};
   }
   if(!env.PILOT_ENROLL_EMAIL) fail(503,'Cần cấu hình email khởi tạo trong Cloudflare.');
   if(typeof env.PILOT_ENROLL_EMAIL!=='string') fail(503,'Biến PILOT_ENROLL_EMAIL không phải chuỗi văn bản (ENROLL_CONFIG).','ENROLL_CONFIG');
@@ -89,7 +90,8 @@ export default {
     const origin=req.headers.get('Origin');
     const headers={'Cache-Control':'no-store','Content-Type':'application/json; charset=utf-8','X-Content-Type-Options':'nosniff','Vary':'Origin'};
     const respond=(status,data)=>new Response(JSON.stringify(data),{status,headers});
-    if(new URL(req.url).pathname==='/health'&&req.method==='GET') return respond(200,{service:'huce-auth-pilot',version:'15',publishingAvailable:true});
+    if(new URL(req.url).pathname==='/health'&&req.method==='GET') return respond(200,{service:'huce-auth-pilot',version:'16',publishingAvailable:true});
+    if(new URL(req.url).pathname==='/storage/actions-token'){try{return respond(200,await actionsStorageToken(req,env))}catch(e){return respond(e.status||503,{error:e.status?e.message:'Không thể cấp quyền kho.'})}}
     if(!env.SITE_ORIGIN||origin!==env.SITE_ORIGIN) return respond(403,{error:'Nguồn truy cập không được phép.'});
     Object.assign(headers,{'Access-Control-Allow-Origin':origin,'Access-Control-Allow-Methods':'POST, OPTIONS','Access-Control-Allow-Headers':'Authorization, Content-Type'});
     const route=new URL(req.url).pathname;

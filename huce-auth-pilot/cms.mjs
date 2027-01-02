@@ -1,3 +1,4 @@
+import {storageURL,storeAttachments,storageStatus,rewriteAttachmentURLs} from './storage.mjs';
 import {structureRequest} from './structure.mjs';
 import {gh,installationToken,REPO} from './github.mjs';
 import {facultyRequest} from './faculty.mjs';
@@ -20,7 +21,7 @@ const allowed=new Set('p div span br h2 h3 h4 ul ol li b strong i em u s strike 
 const voids=new Set(['br','hr','img']);
 const uploadPath=p=>typeof p==='string'&&/^assets\/uploads\/[a-f0-9]{16}-[a-z0-9][a-z0-9-]{0,80}\.(pdf|jpe?g|png|webp|gif|docx?|xlsx?|pptx?|dwg|zip|csv)$/.test(p);
 function string(v,max,required=false){if(typeof v!=='string'||v.length>max||required&&!v.trim())fail(400,'Nội dung không hợp lệ hoặc vượt giới hạn.');return v.trim()}
-function safeURL(raw,tag,section=false){if(typeof raw!=='string'||raw.length>4000)return null;try{const u=new URL(raw,ROOT);if(u.username||u.password)return null;if(tag==='a'&&u.protocol==='mailto:')return u.href;if(u.protocol!=='https:'&&!(section&&tag==='a'&&u.protocol==='http:'))return null;if(tag==='iframe'&&(!u.href.startsWith(ROOT+'assets/uploads/')||!u.pathname.toLowerCase().endsWith('.pdf')))return null;return u.href}catch{return null}}
+function safeURL(raw,tag,section=false){if(typeof raw!=='string'||raw.length>4000)return null;try{const u=new URL(raw,ROOT);if(u.username||u.password)return null;if(tag==='a'&&u.protocol==='mailto:')return u.href;if(u.protocol!=='https:'&&!(section&&tag==='a'&&u.protocol==='http:'))return null;if(tag==='iframe'&&(!(u.href.startsWith(ROOT+'assets/uploads/')||storageURL(u.href,'pdf'))||!u.pathname.toLowerCase().endsWith('.pdf')))return null;return u.href}catch{return null}}
 export function renderBody(nodes,path,{section=false}={}){
   let total=0, visible=false;
   const visit=(n,depth=0)=>{
@@ -66,7 +67,7 @@ async function session(env,access,fetcher=fetch){const token=await installationT
   const head=async()=>{const h=(await api('git/ref/heads/main')).object?.sha;if(!sha(h))fail(503,'Không đọc được nhánh main.');return h};
   const file=async(p,h,optional=false)=>{let r;try{r=await gh(routeFor(p,h),token,'GET',undefined,fetcher)}catch(e){if(optional&&e.status===404)return null;throw e}if(r.encoding!=='base64'||typeof r.content!=='string'||!sha(r.sha))fail(503,'Không đọc được tệp.');return {text:decoder.decode(Uint8Array.from(atob(r.content.replace(/\s/g,'')),c=>c.charCodeAt(0))),sha:r.sha}};
   const commit=async(h,entries,message)=>{const base=await api('git/commits/'+h);if(!sha(base.tree?.sha))fail(503,'Không đọc được cây thư mục.');const t=await api('git/trees','POST',{base_tree:base.tree.sha,tree:entries});const c=await api('git/commits','POST',{tree:t.sha,parents:[h],message});if(await head()!==h)fail(409,'Website vừa thay đổi. Tải lại trước khi lưu.');await api('git/refs/heads/main','PATCH',{sha:c.sha,force:false});return c.sha};
-  return {api,head,file,commit};
+  return {api,head,file,commit,store:a=>storeAttachments(env,a),storage:()=>storageStatus(env)};
 }
 async function bodyJSON(req){const max=36*1024*1024;if(Number(req.headers.get('Content-Length')||0)>max)fail(413,'Yêu cầu quá lớn.');const reader=req.body?.getReader();if(!reader)fail(400,'Thiếu nội dung.');let size=0;const chunks=[];for(;;){const {value,done}=await reader.read();if(done)break;size+=value.length;if(size>max){await reader.cancel();fail(413,'Yêu cầu quá lớn.')}chunks.push(value)}let b=new Uint8Array(size),i=0;for(const c of chunks){b.set(c,i);i+=c.length}try{return JSON.parse(decoder.decode(b))}catch{fail(400,'Dữ liệu không hợp lệ.')}}
 
@@ -96,7 +97,7 @@ async function sectionRequest(g,h,actor,route,data){
  const heading=string(data.heading||'',160),mode=data.mode;
  if(!['content','combined'].includes(mode)||dynamic&&mode!=='combined')fail(400,'Chế độ hiển thị không hợp lệ.');
  if(!Array.isArray(data.nodes))fail(400,'Nội dung trang không hợp lệ.');
- const body=data.nodes.length?renderBody(data.nodes,gr.slug+'/index.html',{section:true}):'';
+ let body=data.nodes.length?renderBody(data.nodes,gr.slug+'/index.html',{section:true}):'';
  if(!body&&!heading&&mode==='content')fail(400,'Nội dung trang không được để trống.');
  if(!Array.isArray(data.attachments)||data.attachments.length>12)fail(400,'Danh sách ảnh không hợp lệ.');
  let bytes=0;const seen=new Set(),entries=[];
@@ -105,8 +106,9 @@ async function sectionRequest(g,h,actor,route,data){
    const size=Math.floor(a.content.length*3/4)-(a.content.endsWith('==')?2:a.content.endsWith('=')?1:0);
    bytes+=size;if(size>10*1024*1024||bytes>20*1024*1024)fail(400,'Ảnh vượt giới hạn 10 MB/ảnh hoặc 20 MB tổng.');
    if(!body.includes(esc(a.path))||await g.file(a.path,h,true))fail(400,'Ảnh không được sử dụng hoặc đã tồn tại.');
-   seen.add(a.path);const b=await g.api('git/blobs','POST',{encoding:'base64',content:a.content});if(!sha(b.sha))fail(503,'Không lưu được ảnh.');entries.push(blobRef(a.path,b.sha));
+   seen.add(a.path);if(!g.store){const b=await g.api('git/blobs','POST',{encoding:'base64',content:a.content});if(!sha(b.sha))fail(503,'Không lưu được ảnh.');entries.push(blobRef(a.path,b.sha));}
  }
+ if(g.store)body=rewriteAttachmentURLs(body,await g.store(data.attachments));
  // Store the old commit, not a second copy of the publicly visible HTML. Drafts never go to GitHub.
  const now=new Date().toISOString();
  settings[key]={heading,mode,updated:now,history:[{ref:h,date:current.updated||null},...history.filter(v=>v.ref!==h)].slice(0,20)};
@@ -116,14 +118,15 @@ async function sectionRequest(g,h,actor,route,data){
  return {head:newHead,key,body,heading,mode,history:settings[key].history,dynamic,publicPath:gr.slug+'/?muc='+topic+'&tab='+t};
 }
 
-export const CMS_ROUTES=['/cms/head','/cms/read','/cms/publish','/cms/trash','/cms/restore','/cms/purge','/cms/sync','/cms/banner-read','/cms/banner-save','/cms/faculty-read','/cms/faculty-save','/cms/structure-read','/cms/structure-save','/cms/section-list','/cms/section-read','/cms/section-save'];
+export const CMS_ROUTES=['/cms/head','/cms/storage-status','/cms/read','/cms/publish','/cms/trash','/cms/restore','/cms/purge','/cms/sync','/cms/banner-read','/cms/banner-save','/cms/faculty-read','/cms/faculty-save','/cms/structure-read','/cms/structure-save','/cms/section-list','/cms/section-read','/cms/section-save'];
 export async function cms(req,env,actor,route,connect=session){
   if(!['admin','editor'].includes(actor.role))fail(403,'Không có quyền.');
-  const write=!['/cms/head','/cms/read','/cms/banner-read','/cms/faculty-read','/cms/structure-read','/cms/section-list','/cms/section-read'].includes(route);
+  const write=!['/cms/head','/cms/storage-status','/cms/read','/cms/banner-read','/cms/faculty-read','/cms/structure-read','/cms/section-list','/cms/section-read'].includes(route);
   if(['/cms/purge','/cms/sync','/cms/banner-read','/cms/banner-save','/cms/structure-read','/cms/structure-save'].includes(route)&&actor.role!=='admin')fail(403,'Chỉ quản trị viên có quyền này.');
   const data=await bodyJSON(req);if(!data||typeof data!=='object'||Array.isArray(data))fail(400,'Yêu cầu không hợp lệ.');
   const g=await connect(env,write?'write':'read'),h=await g.head();
   if(route==='/cms/head')return {head:h};
+  if(route==='/cms/storage-status')return g.storage();
   if(data.expectedHead!==h)fail(409,'Website vừa thay đổi. Tải lại trước khi tiếp tục.');
   if(route.startsWith('/cms/section-'))return sectionRequest(g,h,actor,route,data);
   if(route==='/cms/structure-read'||route==='/cms/structure-save')return structureRequest(g,h,actor,route,data);
@@ -136,7 +139,7 @@ export async function cms(req,env,actor,route,connect=session){
   }
   if(route==='/cms/sync'){if(typeof data.enabled!=='boolean')fail(400,'Cấu hình không hợp lệ.');const cfg=JSON.parse((await g.file('data/wp-sync-config.json',h)).text);cfg.enabled=data.enabled;return {head:await g.commit(h,[blob('data/wp-sync-config.json',json(cfg))],'HUCE CMS: cấu hình đồng bộ'),config:cfg};}
   const [ps,ts,home,archive]=await Promise.all([g.file('data/posts.json',h),g.file('data/trash.json',h,true),g.file('index.html',h),g.file('tin-tuc/index.html',h)]);
-  let posts=validatePosts(JSON.parse(ps.text)),trash=validateTrash(ts?JSON.parse(ts.text):{items:[],purged:[]}),entries=[],post=null;
+  let posts=validatePosts(JSON.parse(ps.text)),trash=validateTrash(ts?JSON.parse(ts.text):{items:[],purged:[]}),entries=[],post=null,attachmentURLs={};
   const reserved=new Set([...posts.map(p=>p.path),...trash.items.map(x=>x.post.path),...trash.purged.map(x=>x.path)]);
   if(route==='/cms/publish'){
     const d=data.post;if(!d||typeof d!=='object')fail(400,'Thiếu bài viết.');
@@ -147,10 +150,12 @@ export async function cms(req,env,actor,route,connect=session){
     if(!CATS.includes(category)&&category!==old?.category)fail(400,'Chuyên mục không hợp lệ.');
     if(!old){const base=date.replace(/-/g,'/')+'/'+slug(title);path=base+'/index.html';for(let i=2;reserved.has(path)||await g.file(path,h,true);i++){if(i>100)fail(409,'Không tạo được đường dẫn.');path=base+'-'+i+'/index.html'}}
     post={...(old||{}),title,date,category,shortTitle,summary,path,updated:new Date().toISOString(),...(old?.wpId?{syncLocked:actor.role==='admin'?d.syncLocked!==false:true}:{source:'github'})};
-    const body=renderBody(data.nodes,path),page=pageTemplate(post,body);
+    let body=renderBody(data.nodes,path);
     if(!Array.isArray(data.attachments)||data.attachments.length>25)fail(400,'Danh sách tệp không hợp lệ.');
     let bytes=0;const seen=new Set();
-    for(const a of data.attachments){if(!uploadPath(a?.path)||seen.has(a.path)||typeof a.content!=='string'||a.content.length>14*1024*1024||!a.content.length||(a.content.length%4!==0||!/^[A-Za-z0-9+/]+={0,2}$/.test(a.content)))fail(400,'Tệp đính kèm không hợp lệ.');const size=Math.floor(a.content.length*3/4)-(a.content.endsWith("==")?2:a.content.endsWith("=")?1:0);if(size>10*1024*1024)fail(400,"Tệp vượt 10 MB.");bytes+=size;if(bytes>25*1024*1024)fail(400,'Vượt giới hạn 25 MB.');if(await g.file(a.path,h,true))fail(409,'Tệp đã tồn tại.');if(!body.includes(esc(a.path)))fail(400,'Tệp không được sử dụng trong bài.');seen.add(a.path);const b=await g.api('git/blobs','POST',{content:a.content,encoding:'base64'});entries.push(blobRef(a.path,b.sha));}
+    for(const a of data.attachments){if(!uploadPath(a?.path)||seen.has(a.path)||typeof a.content!=='string'||a.content.length>14*1024*1024||!a.content.length||(a.content.length%4!==0||!/^[A-Za-z0-9+/]+={0,2}$/.test(a.content)))fail(400,'Tệp đính kèm không hợp lệ.');const size=Math.floor(a.content.length*3/4)-(a.content.endsWith("==")?2:a.content.endsWith("=")?1:0);if(size>10*1024*1024)fail(400,"Tệp vượt 10 MB.");bytes+=size;if(bytes>25*1024*1024)fail(400,'Vượt giới hạn 25 MB.');if(await g.file(a.path,h,true))fail(409,'Tệp đã tồn tại.');if(!body.includes(esc(a.path)))fail(400,'Tệp không được sử dụng trong bài.');seen.add(a.path);if(!g.store){const b=await g.api('git/blobs','POST',{content:a.content,encoding:'base64'});entries.push(blobRef(a.path,b.sha));}}
+    if(g.store){attachmentURLs=await g.store(data.attachments);body=rewriteAttachmentURLs(body,attachmentURLs)}
+    const page=pageTemplate(post,body);
     entries.push(blob(path,page));posts=sortPosts([...posts.filter(p=>p.path!==path),post]);
     if(post.wpId&&!post.syncLocked){const state=JSON.parse((await g.file('data/wp-sync-state.json',h)).text);if(!state.posts[String(post.wpId)])fail(409,'Thiếu trạng thái đồng bộ. Hãy khóa bài.');const raw=enc.encode(page),prefix=enc.encode('blob '+raw.length+'\0'),joined=new Uint8Array(prefix.length+raw.length);joined.set(prefix);joined.set(raw,prefix.length);state.posts[String(post.wpId)].localBlob=[...new Uint8Array(await crypto.subtle.digest('SHA-1',joined))].map(x=>x.toString(16).padStart(2,'0')).join('');entries.push(blob('data/wp-sync-state.json',json(state)));}
   } else {
@@ -165,7 +170,7 @@ export async function cms(req,env,actor,route,connect=session){
   }
   if(route!=='/cms/purge'){const lists=updateLists(home.text,archive.text,posts);entries.push(blob('data/posts.json',json(posts)),blob('index.html',lists.home),blob('tin-tuc/index.html',lists.archive));}
   const newHead=await g.commit(h,entries,'HUCE CMS: '+({'/cms/publish':'lưu bài','/cms/trash':'chuyển vào thùng rác','/cms/restore':'khôi phục bài','/cms/purge':'bỏ khỏi thùng rác'}[route]||'cập nhật'));
-  return {head:newHead,posts,trash,post};
+  return {head:newHead,posts,trash,post,attachmentURLs};
 }
 
 
