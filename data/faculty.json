@@ -396,14 +396,20 @@
     },
     {
       "facultyId": "truong-ngoc-lan",
-      "path": "2018/10/21/lich-su-kien-truc-hien-dai-ha-noi/index.html",
+      "path": "2025/01/16/fb-xuat-ban-sach-maseana-tran-trong-kien-truc-hien-dai-dong-nam-a-2515865/index.html",
+      "type": "project",
+      "role": "author"
+    },
+    {
+      "facultyId": "truong-ngoc-lan",
+      "path": "2019/11/15/di-san-canh-quan-ha-noi/index.html",
       "type": "publication",
       "role": "author"
     },
     {
       "facultyId": "truong-ngoc-lan",
-      "path": "2025/01/16/fb-xuat-ban-sach-maseana-tran-trong-kien-truc-hien-dai-dong-nam-a-2515865/index.html",
-      "type": "project",
+      "path": "2020/02/02/kien-truc-hien-dai-ha-noi-di-san-cua-mot-thoi-gian-kho/index.html",
+      "type": "publication",
       "role": "author"
     }
   ]
