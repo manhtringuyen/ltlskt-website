@@ -154,3 +154,10 @@ body>.admin-footer{background:#70241f;color:#fff;border:0;padding:18px 0;font-si
 .storage-table tbody tr.storage-warning,.storage-table tbody tr.storage-full{background:var(--storage-bg)}
 .storage-badge{display:inline-block;border:1px solid var(--storage-border);background:var(--storage-bg);color:var(--storage-color);padding:5px 8px;border-radius:4px;font-size:13px;font-weight:700;line-height:1.35}
 @media(max-width:900px){.storage-chart-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px 12px}.storage-chart-label{grid-column:1/-1;flex-direction:row;justify-content:space-between}.storage-track{grid-column:1/-1}.storage-chart-note{grid-column:1/-1}.storage-chart{padding:12px}}
+
+.members-panel{margin-top:0}.members-role-guide{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px}.members-role-guide>div{border:1px solid #d5d1cb;border-radius:5px;background:#fff;padding:14px}.members-role-guide p{font-size:14px;margin:6px 0 0;color:#555;line-height:1.5}
+#members-form{display:grid;grid-template-columns:minmax(170px,2fr) minmax(110px,1fr) auto;gap:8px 12px;align-items:end}
+#members-form label[for="members-email"]{grid-row:1;grid-column:1}#members-email{grid-row:2;grid-column:1}#members-form label[for="members-role"]{grid-row:1;grid-column:2}#members-role{grid-row:2;grid-column:2}#members-form button{grid-row:2;grid-column:3}
+.members-table th:nth-child(1){width:33%}.members-table th:nth-child(2){width:18%}.members-table th:nth-child(3){width:21%}.members-table th:nth-child(4){width:28%}
+.members-table select{font-size:13px;min-width:78px}.members-table td button{font-size:12px;padding:6px 8px;margin:3px 4px 3px 0}.members-table .members-revoke{color:#a1202c;border-color:#ecb0b6}#members-status{font-size:14px;min-height:1.4em}
+@media(max-width:780px){.members-role-guide{grid-template-columns:1fr}#members-form{grid-template-columns:1fr 1fr}#members-form label[for="members-email"],#members-email{grid-column:1/-1}#members-form label[for="members-role"]{grid-row:3;grid-column:1/-1}#members-role{grid-row:4;grid-column:1}#members-form button{grid-row:4;grid-column:2}}
