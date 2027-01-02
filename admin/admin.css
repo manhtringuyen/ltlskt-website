@@ -202,3 +202,4 @@ body>.admin-footer{background:#70241f;color:#fff;border:0;padding:18px 0;font-si
 @media(max-width:760px){.structure-publish{margin:14px -14px -14px;padding:10px 14px;gap:8px}.structure-publish button{padding:10px 12px}#structure-changes{flex-basis:100%}}
 .structure-publish[hidden]{display:none}#structure-status{position:sticky;top:0;z-index:21;margin-inline:-24px;padding:10px 24px;background:#fff}#structure-status:empty{display:none}.structure-preview-panel{top:56px;max-height:calc(100vh - 160px)}
 @media(max-width:760px){#structure-status{margin-inline:-14px;padding-inline:14px}.structure-publish button{flex:1 1 auto;padding:10px 6px;font-size:13px}}
+.login-fallback[hidden]{display:none}
