@@ -2,5 +2,5 @@
   "status": "connection-error",
   "posts": {},
   "lastResult": null,
-  "diagnostic": "read-page: transport"
+  "diagnostic": "read-page: identity transport InvalidHeader"
 }
