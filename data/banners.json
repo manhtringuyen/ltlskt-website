@@ -20,18 +20,23 @@
         },
         {
           "path": "assets/banners/802b300141f5453bab3b061be5719e04.webp",
-          "title": "",
+          "title": "Phối cảnh nhà Quốc hội năm 1962 cạnh Hồ Tây, Hà Nội",
           "alt": "26A05044-2"
         },
         {
           "path": "assets/banners/1144592c370d415082cc94e145344c64.webp",
-          "title": "",
+          "title": "Dinh Độc Lập, TP. Hồ Chí Minh",
           "alt": "2025_02_13 11_02 a.m. Office Lens"
         },
         {
           "path": "assets/banners/7463ab3c47d241e1a6c16b4b8902b11d.webp",
-          "title": "",
+          "title": "Từ Cấm Thành, Huế",
           "alt": "20250210_094433"
+        },
+        {
+          "path": "assets/banners/c470bff6d0744ce889a90d4f1379394e.webp",
+          "title": "Chi tiết vì kèo đền Cổ Chất, Ninh Bình",
+          "alt": "20260821_113519"
         }
       ]
     },
@@ -187,6 +192,16 @@
           "path": "assets/banners/802b300141f5453bab3b061be5719e04.webp",
           "title": "",
           "alt": "26A05044-2"
+        },
+        {
+          "path": "assets/banners/1144592c370d415082cc94e145344c64.webp",
+          "title": "",
+          "alt": "2025_02_13 11_02 a.m. Office Lens"
+        },
+        {
+          "path": "assets/banners/7463ab3c47d241e1a6c16b4b8902b11d.webp",
+          "title": "",
+          "alt": "20250210_094433"
         }
       ]
     },
@@ -239,6 +254,7 @@
     "assets/banners/cd825a81aa8d4cef98da86565134359a.webp",
     "assets/banners/2910487261d646018e1f1ef65c7f5a2d.webp",
     "assets/banners/9f93de7525d748c48d41cf3af0492709.webp",
-    "assets/banners/567a4f1b8f2f4db19160478dee743160.webp"
+    "assets/banners/567a4f1b8f2f4db19160478dee743160.webp",
+    "assets/banners/c470bff6d0744ce889a90d4f1379394e.webp"
   ]
 }
