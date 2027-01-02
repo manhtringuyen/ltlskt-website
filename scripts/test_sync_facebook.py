@@ -1,11 +1,14 @@
 import datetime as dt,json,tempfile,unittest,shutil
 from pathlib import Path
-from sync_facebook import PAGE,CONFIG,STATE,classify,wordpress_link,synchronize,build_body,TZ
+from sync_facebook import PAGE,CONFIG,STATE,classify,wordpress_link,synchronize,build_body,TZ,clean_token
 from storage_router import route,sha
 HERE=Path(__file__).resolve().parent.parent
 def p(**kwargs):
     return {'id':PAGE+'_12345','message':'Bài công khai gốc','created_time':'2027-01-02T01:00:00+00:00','permalink_url':'https://www.facebook.com/'+PAGE+'/posts/12345','from':{'id':PAGE},'is_published':True,'is_hidden':False,'privacy':{'value':'EVERYONE'},**kwargs}
 class FacebookTests(unittest.TestCase):
+    def test_token_cleaning(self):
+        self.assertEqual(clean_token('  EAAfake\r\nTest  '),'EAAfakeTest')
+        self.assertEqual(clean_token('{"access_token":"abc"}'),'')
     def test_wordpress_exclusion(self):
         for val in ['https://ltlskt-dhxd.com/bai','WWW.LTLSKT.WORDPRESS.COM/a','https://l.facebook.com/l.php?u=https%3A%2F%2Fltlskt-dhxd.com%2Fabc','https://i0.wp.com/ltlskt.files.wordpress.com/a','https://manhtringuyen.github.io/ltlskt-website/2027/01/02/bai-moi/']:
             self.assertTrue(wordpress_link(val));self.assertEqual(classify(p(message=val)),'wordpress')
