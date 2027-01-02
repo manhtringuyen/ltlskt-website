@@ -38,13 +38,14 @@ export async function gh(path,token,method='GET',body,fetcher=fetch){
   if(!r.ok)fail([404,409,422].includes(r.status)?r.status:503,'GH_HTTP_'+r.status,'GitHub API trả lỗi HTTP '+r.status+'.');
   try{return await r.json();}catch{fail(503,'GH_RESPONSE','GitHub trả dữ liệu không hợp lệ.');}
 }
-export async function installationToken(env,access='read',fetcher=fetch){
+export async function installationToken(env,access='read',fetcher=fetch,repository=REPOSITORY){
   if(!['read','write'].includes(access))fail(403,'GH_SCOPE','Phạm vi truy cập không hợp lệ.');
+  if(!/^(ltlskt-website|ltlskt-media-0[1-2]|ltlskt-documents)$/.test(repository))fail(403,'GH_SCOPE','Kho lưu trữ không được phép.');
   const jwt=await makeAppJWT(env);
-  const installation=await gh('/repos/'+REPO+'/installation',jwt,'GET',undefined,fetcher);
+  const installation=await gh('/repos/'+OWNER+'/'+repository+'/installation',jwt,'GET',undefined,fetcher);
   if(!Number.isSafeInteger(installation.id)||installation.id<=0)fail(503,'GH_INSTALL','Chưa tìm thấy cài đặt GitHub App cho repository.');
   if(installation.permissions?.contents!=='write')fail(403,'GH_PERMISSIONS','GitHub App chưa có quyền Contents: Read and write.');
-  const result=await gh('/app/installations/'+installation.id+'/access_tokens',jwt,'POST',{repositories:[REPOSITORY],permissions:{contents:access}},fetcher);
+  const result=await gh('/app/installations/'+installation.id+'/access_tokens',jwt,'POST',{repositories:[repository],permissions:{contents:access}},fetcher);
   if(typeof result.token!=='string'||!result.token)fail(503,'GH_ACCESS','Không tạo được mã truy cập GitHub App.');
   return result.token;
 }
