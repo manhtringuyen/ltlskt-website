@@ -58,6 +58,9 @@ def classify(p):
             # Native external links are allowed; a link to another Facebook post is not.
             if fb_permalink(target):return 'shared'
     return 'eligible'
+def clean_token(value):
+    token=re.sub(r'\s+', '', value)
+    return token if re.fullmatch(r'[A-Za-z0-9_.-]+', token) else ''
 class GraphError(RuntimeError):pass
 def graph(token,path,params):
     try:
@@ -176,8 +179,10 @@ def main():
     cfg=read(root,CONFIG);state=read(root,STATE)
     if cfg.get('pageId')!=PAGE:raise SystemExit('Unauthorized Page configuration')
     if not cfg.get('enabled'):print('Facebook sync disabled');return
-    token=os.environ.get('FACEBOOK_PAGE_ACCESS_TOKEN','')
-    if not token:write_status(root,'not-connected');return
+    raw=os.environ.get('FACEBOOK_PAGE_ACCESS_TOKEN','')
+    if not raw:write_status(root,'not-connected');return
+    token=clean_token(raw)
+    if not token:write_status(root,'connection-error','invalid-token-format');return
     now=dt.datetime.now(TZ);cutoff=dt.datetime.combine(dt.date.fromisoformat(cfg['cutoff']),dt.time(),TZ)
     since=cutoff
     if state.get('lastSuccess'):
