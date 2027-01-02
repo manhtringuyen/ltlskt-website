@@ -20,7 +20,7 @@ footer .department-contact{margin:8px 0 0}footer .department-contact a{text-deco
 .cms-album.cms-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.cms-album.cms-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}
 .cms-album figure,.body .cms-album figure,#editor .cms-album figure{margin:0;min-width:0;overflow:hidden}
 .cms-album figure a{display:block;color:inherit}
-.cms-album img,.body .cms-album img,#editor .cms-album img,.preview-content .cms-album img{display:block;width:100%;max-width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;background:#f0efeb;margin:0}
+.cms-album img,.body .cms-album img,#editor .cms-album img,.preview-content .cms-album img{display:block;width:100%;max-width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;margin:0}
 .cms-album figcaption{padding:7px 0 10px;font-size:13px;line-height:1.45}.cms-album .cms-caption,.cms-album .cms-credit{display:block;overflow-wrap:anywhere}.cms-album .cms-credit{color:#64615e;font-size:11px}
 .cms-feature figure:first-child{grid-column:1/-1}.cms-feature figure:first-child img{aspect-ratio:16/9}
 .cms-album.cms-slide{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;scrollbar-width:thin}
@@ -30,7 +30,14 @@ footer .department-contact{margin:8px 0 0}footer .department-contact a{text-deco
 /* Album chỉ có một ảnh: rộng bằng phần chữ, giữ tỉ lệ gốc, không có khung xám. */
 .cms-album.cms-album>figure:only-child{grid-column:1/-1}
 .cms-album.cms-album>figure:only-child img,#editor .cms-album>figure:only-child img{width:100%;height:auto;max-height:90vh;aspect-ratio:auto;object-fit:contain;background:none}
-@media(max-width:640px){.cms-album.cms-cols-3,.cms-album.cms-cols-4{grid-template-columns:repeat(2,minmax(0,1fr))}.cms-album{gap:7px}.body .cms-table{min-width:100%;width:max-content;max-width:none}}
+/* Album nhiều ảnh: album.js xếp mỗi hàng cùng chiều cao theo tỉ lệ gốc. */
+.cms-album.cms-album.is-justified{display:flex;flex-wrap:wrap;align-items:flex-start;gap:10px}.cms-album.is-justified>figure{flex:none}.cms-album.cms-album>figure{margin:0!important}
+/* Ảnh đơn: kích thước và vị trí chọn trong trình soạn thảo. */
+figure.cms-image{display:block;width:100%;overflow:visible;margin:1.2em auto!important;padding:0}figure.cms-image:first-child{margin-top:0!important}
+figure.cms-image.cms-size-medium{width:66.667%}figure.cms-image.cms-size-small{width:40%}figure.cms-image.cms-place-left{margin-left:0!important}figure.cms-image.cms-place-right{margin-right:0!important}
+figure.cms-image.cms-image img,.portal .detail-content figure.cms-image img{display:block;width:100%;max-width:100%;height:auto;margin:0}figure.cms-image a{display:block}
+figure.cms-image figcaption{padding:7px 0 0;font-size:13px;line-height:1.45}.cms-image .cms-caption,.cms-image .cms-credit{display:block;overflow-wrap:anywhere}.cms-image .cms-credit{color:#64615e;font-size:11px}
+@media(max-width:640px){figure.cms-image.cms-size-medium,figure.cms-image.cms-size-small{width:100%}.cms-album.cms-cols-3,.cms-album.cms-cols-4{grid-template-columns:repeat(2,minmax(0,1fr))}.cms-album{gap:7px}.body .cms-table{min-width:100%;width:max-content;max-width:none}}
 
 /* Text formatting approved by CMS. Applies to editor, preview and public article. */
 .cms-text-left{text-align:left}
